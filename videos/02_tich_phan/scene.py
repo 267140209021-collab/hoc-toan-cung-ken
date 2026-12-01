@@ -132,7 +132,8 @@ class TichPhanBanChat(KenScene):
 
         ct_cot = chu("mỗi cột = cao × rộng", co=42).move_to(TANG_DUOI + UP * 0.5)
         self.play(FadeIn(ct_cot, shift=UP * 0.2),
-                  Indicate(cot[2], color=VANG, scale_factor=1.0), run_time=1.2)
+                  cot[2].animate.set_fill(VANG, opacity=0.85), run_time=0.6)
+        self.play(cot[2].animate.set_fill(XANH, opacity=0.45), run_time=0.6)
 
         tong_4 = VGroup(
             chu("tổng = ", co=42),
@@ -269,9 +270,9 @@ class TichPhanBanChat(KenScene):
         # CẢNH 8 (55–60s): quy luật 1/2, 1/3, … và câu hỏi mở
         # =================================================================
         mau_hinh = VGroup(
-            MathTex(r"\int_0^1 x\,dx", "=", r"\frac{1}{2}", font_size=54),
-            MathTex(r"\int_0^1 x^2\,dx", "=", r"\frac{1}{3}", font_size=54),
-            MathTex(r"\int_0^1 x^3\,dx", "=", "?", font_size=54),
+            MathTex(r"\int_0^1 x\,dx", "=", r"\frac{1}{2}", font_size=62),
+            MathTex(r"\int_0^1 x^2\,dx", "=", r"\frac{1}{3}", font_size=62),
+            MathTex(r"\int_0^1 x^3\,dx", "=", "?", font_size=62),
         ).arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to(UP * 1.0)
         mau_hinh[2][2].set_color(VANG).scale(1.5)
 

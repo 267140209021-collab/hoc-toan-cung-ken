@@ -74,15 +74,18 @@ def main():
     run(["ffmpeg", "-y", "-ss", "1", "-i", dst, "-frames:v", "1", dist / f"{name}_{quality}_cover.png"])
     run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/4,scale=270:-1,tile=5x3",
          "-frames:v", "1", dist / f"{name}_{quality}_sheet.png"])
-    run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/10,scale=360:-1,tile=3x2",
-         "-frames:v", "1", dist / f"{name}_{quality}_detail.png"])
+    run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/2,scale=180:-1,tile=6x5",
+         "-frames:v", "1", dist / f"{name}_{quality}_dense.png"])
 
     # 4) Caption sẵn để dán khi đăng
     caption = meta["caption"] + "\n\n" + " ".join(meta.get("hashtags", []))
     (dist / f"{name}_caption.txt").write_text(caption, encoding="utf-8")
 
+    thoi_luong = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(dst)], capture_output=True, text=True).stdout.strip()
     size = dst.stat().st_size / 1e6
-    print(f"\nXONG: {dst}  ({size:.1f} MB)")
+    print(f"\nXONG: {dst}  ({size:.1f} MB, {thoi_luong} giay)")
 
 
 if __name__ == "__main__":
