@@ -384,7 +384,7 @@ class MontyHall(KenScene):
         k = min(7.0 / B.width, 4.6 / B.height)
         self.play(FadeOut(VGroup(U, nhan_U, A, nhan_A)),
                   nhom_B.animate.scale(k).move_to(UP * 3.3), run_time=1.6)
-        nhan_AB = chu("A\ntrong B", co=40, mau=NEN, dam=True)
+        nhan_AB = VGroup(chu("A", co=40, mau=NEN, dam=True), chu("trong B", co=40, mau=NEN, dam=True)).arrange(DOWN, buff=0.1)
         nhan_AB.scale_to_fit_width(min(nhan_AB.width, AB.width - 0.3)).move_to(AB).set_z_index(1)
         self.play(FadeIn(nhan_AB), run_time=0.5)
 
@@ -415,9 +415,9 @@ class MontyHall(KenScene):
         # Bốn ô đều nhau
         self.den(125.0)
         o = VGroup(o_hai_con("G", "G"), o_hai_con("G", "T"), o_hai_con("T", "G"), o_hai_con("T", "T"))
-        o.arrange_in_grid(rows=2, cols=2, buff=0.25).move_to(UP * 3.3)
-        dau = VGroup(chu("lớn", co=28, mau=XAM).move_to(o[0][1].get_center() + UP * 1.75),
-                     chu("bé", co=28, mau=XAM).move_to(o[0][2].get_center() + UP * 1.75))
+        o.arrange_in_grid(rows=2, cols=2, buff=0.25).move_to(UP * 3.0)
+        dau = VGroup(chu("lớn", co=28, mau=XAM).move_to(o[0][1].get_center() + UP * 1.6),
+                     chu("bé", co=28, mau=XAM).move_to(o[0][2].get_center() + UP * 1.6))
         self.play(FadeOut(VGroup(hai, nhan)), run_time=0.4)
         self.play(LaggedStart(*[FadeIn(x, scale=0.9) for x in o], lag_ratio=0.35), FadeIn(dau), run_time=2.4)
         self.play(LaggedStart(*[Indicate(x.o, color=TRANG, scale_factor=1.04) for x in o], lag_ratio=0.3),
@@ -435,7 +435,7 @@ class MontyHall(KenScene):
         dap1.arrange(RIGHT, buff=0.3).move_to(UP * -2.2)
         self.play(FadeTransform(hoi, dap1), run_time=0.7)
         self.den(135.5)
-        khong = self.dong("không phải 1/2", -3.2, co=36, mau=XAM)
+        khong = self.dong("không phải 1/2", -3.5, co=36, mau=XAM)
         self.play(FadeIn(khong), run_time=0.5)
 
         # Cách biết thứ hai
@@ -585,7 +585,7 @@ class MontyHall(KenScene):
         self.play(Create(vien), luoi[CHON].animate.set_fill(VANG, 0.9), FadeIn(n1), run_time=0.8)
 
         self.den(220.0)
-        n2 = self.dong("Người dẫn mở 98 cửa DÊ", -2.7, co=40)
+        n2 = self.dong("Người dẫn mở 98 cửa DÊ", -2.9, co=40)
         self.play(FadeIn(n2), run_time=0.5)
         mo = [i for i in range(100) if i not in (CHON, CON)]
         self.play(LaggedStart(*[luoi[i].animate.set_fill(NEN, 1).set_stroke(XAM, 1) for i in mo],
@@ -593,7 +593,7 @@ class MontyHall(KenScene):
         self.den(227.0)
         vien2 = SurroundingRectangle(luoi[CON], color=TRANG, buff=0.05, stroke_width=5)
         n3 = VGroup(chu("cửa còn lại:", co=40), MathTex(r"\frac{99}{100}", font_size=64, color=VANG))
-        n3.arrange(RIGHT, buff=0.3).move_to(UP * -3.7)
+        n3.arrange(RIGHT, buff=0.3).move_to(UP * -4.1)
         self.play(Create(vien2), Flash(luoi[CON], color=VANG, line_length=0.3),
                   FadeIn(n3, shift=UP * 0.2), run_time=1.0)
         self.den(230.5)
