@@ -54,7 +54,9 @@ def tao_cua(so, the_sau="DÊ", rong=2.1, cao=3.1):
     canh = Rectangle(width=rong - 0.18, height=cao - 0.18, fill_color=CANH_CUA,
                      fill_opacity=1, stroke_width=0).move_to(khung)
     so_ = chu(str(so), co=72, dam=True).move_to(canh).shift(UP * 0.3)
-    nam = Dot(canh.get_right() + LEFT * 0.25, radius=0.08, color=VANG)
+    nam = Dot(canh.get_right() + LEFT * 0.25 + DOWN * 0.45, radius=0.08, color=VANG)
+    so_.set_z_index(2)
+    nam.set_z_index(2)
     g = VGroup(khung, the_, canh, so_, nam)
     g.khung, g.the_, g.canh, g.so_, g.nam = khung, the_, canh, so_, nam
     return g
@@ -89,22 +91,22 @@ def mat_xuc_xac(n, canh=1.05):
         6: [(-1, 1), (1, 1), (-1, 0), (1, 0), (-1, -1), (1, -1)],
     }[n]
     cham = VGroup(*[Dot(o.get_center() + RIGHT * x * d + UP * y * d, radius=canh * 0.075, color=TRANG)
-                    for x, y in vi_tri])
+                    for x, y in vi_tri]).set_z_index(1)
     return VGroup(o, cham)
 
 
 def be(gioi, r):
     mau = HONG if gioi == "G" else XANH
     tron = Circle(radius=r, fill_color=mau, fill_opacity=0.9, stroke_width=0)
-    return VGroup(tron, chu(gioi, co=int(70 * r), mau=NEN, dam=True).move_to(tron))
+    return VGroup(tron, chu(gioi, co=int(70 * r), mau=NEN, dam=True).move_to(tron)).set_z_index(1)
 
 
-def o_hai_con(lon, nho, rong=2.5, cao=2.05):
+def o_hai_con(lon, nho, rong=3.2, cao=2.6):
     o = RoundedRectangle(corner_radius=0.12, width=rong, height=cao, fill_color=O_TOI,
                          fill_opacity=1, stroke_color=TRANG, stroke_width=2.5)
-    a = be(lon, 0.52).move_to(o.get_center() + LEFT * 0.5 + UP * 0.15)
-    b = be(nho, 0.38).move_to(o.get_center() + RIGHT * 0.62 + UP * 0.05)
-    phan = MathTex(r"\tfrac{1}{4}", font_size=34, color=XAM).move_to(o.get_bottom() + UP * 0.3)
+    a = be(lon, 0.64).move_to(o.get_center() + LEFT * 0.65 + UP * 0.25)
+    b = be(nho, 0.47).move_to(o.get_center() + RIGHT * 0.8 + UP * 0.15)
+    phan = MathTex(r"\frac{1}{4}", font_size=40, color=XAM).move_to(o.get_bottom() + UP * 0.38)
     g = VGroup(o, a, b, phan)
     g.o, g.phan, g.ten = o, phan, lon + nho
     return g
@@ -120,7 +122,7 @@ def manh(x0, y0, x1, y1, mau, nhan, co=30, do_mo=0.55):
     t = chu(nhan, co=co, dam=True)
     if t.width > r.width - 0.15:
         t.scale_to_fit_width(r.width - 0.15)
-    t.move_to(r)
+    t.move_to(r).set_z_index(1)
     g = VGroup(r, t)
     g.r, g.t = r, t
     return g
@@ -227,13 +229,14 @@ class MontyHall(KenScene):
             self.play(FadeOut(so, scale=1.6), run_time=0.55)
         self.den(CHUONG[1])
         self.nut = nut
+        self.nhan_chon = nhan_chon
 
     # ================= 1. Trực giác 50–50 (22–60) =================
     def chuong_1(self):
         cua = self.cua
         p1 = chu("50%", co=50, mau=XANH, dam=True).next_to(cua[0], DOWN, buff=0.35)
         p2 = chu("50%", co=50, mau=XANH, dam=True).next_to(cua[1], DOWN, buff=0.35)
-        self.play(FadeOut(self.nut), VGroup(cua[2].khung, cua[2].the_, cua[2].canh).animate.set_opacity(0.3),
+        self.play(FadeOut(self.nut), FadeOut(self.nhan_chon), VGroup(cua[2].khung, cua[2].the_, cua[2].canh).animate.set_opacity(0.3),
                   self.tieu_de("1/8 · Trực giác"), run_time=0.7)
         self.play(FadeIn(p1, shift=UP * 0.2), FadeIn(p2, shift=UP * 0.2), run_time=0.7)
         nam_muoi = self.dong("Còn 2 cửa → 50–50?", -2.4, co=54, dam=True)
@@ -282,7 +285,7 @@ class MontyHall(KenScene):
         self.den(47.0)
         self.don()
         ten = self.dong("Paul Erdős", 5.0, co=60, dam=True)
-        mo_ta = self.dong("một trong những nhà toán học viết nhiều nhất", 4.0, co=32, mau=XAM)
+        mo_ta = chu("một trong những nhà toán học\ncông bố nhiều nhất lịch sử", co=34, mau=XAM).move_to(UP * 3.7)
         self.play(FadeIn(ten, shift=UP * 0.2), FadeIn(mo_ta), run_time=0.8)
         self.den(49.8)
         nhan_mp = self.dong("máy tính mô phỏng: ĐỔI cửa thắng", 2.4, co=34)
@@ -315,9 +318,9 @@ class MontyHall(KenScene):
                   LaggedStart(*[FadeIn(m, shift=DOWN * 0.3) for m in mat], lag_ratio=0.15),
                   run_time=1.4)
         self.den(62.5)
-        phan6 = MathTex(r"\tfrac{1}{6}", font_size=56, color=VANG).next_to(mat[5], DOWN, buff=0.3)
+        phan6 = MathTex(r"\frac{1}{6}", font_size=56, color=VANG).next_to(mat[5], DOWN, buff=0.3)
         self.play(mat[5][0].animate.set_stroke(VANG, 6), FadeIn(phan6), run_time=0.7)
-        cau = VGroup(chu("xác suất ra 6:", co=40), MathTex(r"\tfrac{1}{6}", font_size=64)).arrange(RIGHT, buff=0.25)
+        cau = VGroup(chu("xác suất ra 6:", co=40), MathTex(r"\frac{1}{6}", font_size=64)).arrange(RIGHT, buff=0.25)
         cau.move_to(UP * 1.0)
         self.play(FadeIn(cau), run_time=0.5)
 
@@ -333,7 +336,7 @@ class MontyHall(KenScene):
         self.den(72.8)
         self.play(chan.animate.arrange(RIGHT, buff=0.45).scale(1.65).move_to(UP * 3.6), run_time=1.2)
         self.den(75.0)
-        ba = VGroup(*[MathTex(r"\tfrac{1}{3}", font_size=54, color=XANH).next_to(m, DOWN, buff=0.3)
+        ba = VGroup(*[MathTex(r"\frac{1}{3}", font_size=54, color=XANH).next_to(m, DOWN, buff=0.3)
                       for m in chan])
         self.play(LaggedStart(*[FadeIn(b) for b in ba], lag_ratio=0.3), run_time=1.0)
         self.den(78.0)
@@ -381,7 +384,8 @@ class MontyHall(KenScene):
         k = min(7.0 / B.width, 4.6 / B.height)
         self.play(FadeOut(VGroup(U, nhan_U, A, nhan_A)),
                   nhom_B.animate.scale(k).move_to(UP * 3.3), run_time=1.6)
-        nhan_AB = chu("A trong B", co=40, mau=NEN, dam=True).move_to(AB)
+        nhan_AB = chu("A\ntrong B", co=40, mau=NEN, dam=True)
+        nhan_AB.scale_to_fit_width(min(nhan_AB.width, AB.width - 0.3)).move_to(AB).set_z_index(1)
         self.play(FadeIn(nhan_AB), run_time=0.5)
 
         self.den(105.0)
@@ -411,9 +415,9 @@ class MontyHall(KenScene):
         # Bốn ô đều nhau
         self.den(125.0)
         o = VGroup(o_hai_con("G", "G"), o_hai_con("G", "T"), o_hai_con("T", "G"), o_hai_con("T", "T"))
-        o.arrange_in_grid(rows=2, cols=2, buff=0.25).move_to(UP * 3.5)
-        dau = VGroup(chu("lớn", co=28, mau=XAM).move_to(o[0][1].get_center() + UP * 1.45),
-                     chu("bé", co=28, mau=XAM).move_to(o[0][2].get_center() + UP * 1.45))
+        o.arrange_in_grid(rows=2, cols=2, buff=0.25).move_to(UP * 3.3)
+        dau = VGroup(chu("lớn", co=28, mau=XAM).move_to(o[0][1].get_center() + UP * 1.75),
+                     chu("bé", co=28, mau=XAM).move_to(o[0][2].get_center() + UP * 1.75))
         self.play(FadeOut(VGroup(hai, nhan)), run_time=0.4)
         self.play(LaggedStart(*[FadeIn(x, scale=0.9) for x in o], lag_ratio=0.35), FadeIn(dau), run_time=2.4)
         self.play(LaggedStart(*[Indicate(x.o, color=TRANG, scale_factor=1.04) for x in o], lag_ratio=0.3),
@@ -423,11 +427,11 @@ class MontyHall(KenScene):
         gach = Cross(o[3], stroke_color=XAM, stroke_width=6)
         self.play(o[3].animate.set_opacity(0.2), Create(gach), run_time=0.8)
         self.den(133.0)
-        ba = MathTex(r"\tfrac{1}{3}", font_size=72, color=VANG)
+        ba = MathTex(r"\frac{1}{3}", font_size=72, color=VANG)
         self.play(o[0].o.animate.set_stroke(VANG, 7),
                   *[x.phan.animate.set_opacity(0) for x in o[:3]], run_time=0.7)
         ba.move_to(o[0].phan)
-        dap1 = VGroup(chu("cả hai gái:", co=42), MathTex(r"\tfrac{1}{3}", font_size=70, color=VANG))
+        dap1 = VGroup(chu("cả hai gái:", co=42), MathTex(r"\frac{1}{3}", font_size=70, color=VANG))
         dap1.arrange(RIGHT, buff=0.3).move_to(UP * -2.2)
         self.play(FadeTransform(hoi, dap1), run_time=0.7)
         self.den(135.5)
@@ -446,15 +450,15 @@ class MontyHall(KenScene):
                   run_time=0.8)
         self.den(142.5)
         self.play(o[0].o.animate.set_stroke(VANG, 7), run_time=0.5)
-        dap2 = VGroup(chu("cả hai gái:", co=42), MathTex(r"\tfrac{1}{2}", font_size=70, color=VANG))
+        dap2 = VGroup(chu("cả hai gái:", co=42), MathTex(r"\frac{1}{2}", font_size=70, color=VANG))
         dap2.arrange(RIGHT, buff=0.3).move_to(UP * -2.2)
         self.play(FadeIn(dap2), run_time=0.6)
 
         # So sánh
         self.den(145.5)
         bang = VGroup(
-            VGroup(chu("ít nhất một gái", co=38), chu("→", co=38), MathTex(r"\tfrac13", font_size=60, color=VANG)),
-            VGroup(chu("đứa lớn là gái", co=38), chu("→", co=38), MathTex(r"\tfrac12", font_size=60, color=VANG)),
+            VGroup(chu("ít nhất một gái", co=38), chu("→", co=38), MathTex(r"\frac13", font_size=60, color=VANG)),
+            VGroup(chu("đứa lớn là gái", co=38), chu("→", co=38), MathTex(r"\frac12", font_size=60, color=VANG)),
         )
         for d in bang:
             d.arrange(RIGHT, buff=0.3)
@@ -492,7 +496,7 @@ class MontyHall(KenScene):
 
         self.den(163.0)
         cot, dau, (x0, y0, x1, y1, w) = self.mo_hinh((0, 3.0), 7.2, 5.4, co=32)
-        ba = VGroup(*[MathTex(r"\tfrac13", font_size=60).move_to(c) for c in cot])
+        ba = VGroup(*[MathTex(r"\frac13", font_size=60).move_to(c) for c in cot])
         self.play(FadeOut(VGroup(r1, r2, r3)), run_time=0.4)
         self.play(LaggedStart(*[FadeIn(VGroup(c, d)) for c, d in zip(cot, dau)], lag_ratio=0.3), run_time=1.4)
         self.play(FadeIn(ba), run_time=0.6)
@@ -509,8 +513,8 @@ class MontyHall(KenScene):
         self.den(174.0)
         p1a = manh(x0, ym, x0 + w, y1, XAM, "mở 2", co=32, do_mo=0.4)
         p1b = manh(x0, y0, x0 + w, ym, XANH, "mở 3", co=32)
-        s1a = MathTex(r"\tfrac16", font_size=46).next_to(p1a.t, DOWN, buff=0.2)
-        s1b = MathTex(r"\tfrac16", font_size=46).next_to(p1b.t, DOWN, buff=0.2)
+        s1a = MathTex(r"\frac16", font_size=46).next_to(p1a.t, DOWN, buff=0.2)
+        s1b = MathTex(r"\frac16", font_size=46).next_to(p1b.t, DOWN, buff=0.2)
         lydo = self.dong("xe ở 1 → tự do → chia đôi", -2.9, co=40, mau=XANH)
         self.play(FadeOut(ba[0]), FadeOut(cot[0]), FadeIn(p1a), FadeIn(p1b), FadeIn(lydo), run_time=1.0)
         self.play(FadeIn(s1a), FadeIn(s1b), run_time=0.5)
@@ -536,12 +540,12 @@ class MontyHall(KenScene):
         self.play(lam_mo(p1a), lam_mo(p3), s1a.animate.set_opacity(0.15), b3.animate.set_opacity(0.15),
                   run_time=1.0)
         self.den(193.0)
-        s2 = MathTex(r"\tfrac26", font_size=60, color=VANG).move_to(b2)
-        self.play(s1b.animate.set_color(VANG).scale(1.3), FadeTransform(b2, s2),
+        s2 = MathTex(r"\frac26", font_size=46, color=VANG).next_to(p2.t, DOWN, buff=0.2)
+        self.play(s1b.animate.set_color(VANG).scale(1.2), FadeTransform(b2, s2),
                   Indicate(p1b.r, color=VANG, scale_factor=1.02),
                   Indicate(p2.r, color=VANG, scale_factor=1.02), run_time=1.2)
-        giu_lai = VGroup(chu("giữ lại:", co=40), MathTex(r"\tfrac16", font_size=60, color=VANG),
-                         chu("và", co=40), MathTex(r"\tfrac26", font_size=60, color=VANG)).arrange(RIGHT, buff=0.3)
+        giu_lai = VGroup(chu("giữ lại:", co=40), MathTex(r"\frac16", font_size=60, color=VANG),
+                         chu("và", co=40), MathTex(r"\frac26", font_size=60, color=VANG)).arrange(RIGHT, buff=0.3)
         giu_lai.move_to(UP * -2.0)
         self.play(FadeIn(giu_lai, shift=UP * 0.2), run_time=0.6)
 
@@ -576,7 +580,7 @@ class MontyHall(KenScene):
                   LaggedStart(*[FadeIn(c) for c in luoi], lag_ratio=0.01), run_time=1.4)
         self.den(216.2)
         vien = SurroundingRectangle(luoi[CHON], color=VANG, buff=0.05, stroke_width=5)
-        n1 = VGroup(chu("cửa bạn chọn:", co=40), MathTex(r"\tfrac{1}{100}", font_size=60, color=VANG))
+        n1 = VGroup(chu("cửa bạn chọn:", co=40), MathTex(r"\frac{1}{100}", font_size=60, color=VANG))
         n1.arrange(RIGHT, buff=0.3).move_to(UP * -1.6)
         self.play(Create(vien), luoi[CHON].animate.set_fill(VANG, 0.9), FadeIn(n1), run_time=0.8)
 
@@ -588,7 +592,7 @@ class MontyHall(KenScene):
                               lag_ratio=0.04), run_time=5.0)
         self.den(227.0)
         vien2 = SurroundingRectangle(luoi[CON], color=TRANG, buff=0.05, stroke_width=5)
-        n3 = VGroup(chu("cửa còn lại:", co=40), MathTex(r"\tfrac{99}{100}", font_size=64, color=VANG))
+        n3 = VGroup(chu("cửa còn lại:", co=40), MathTex(r"\frac{99}{100}", font_size=64, color=VANG))
         n3.arrange(RIGHT, buff=0.3).move_to(UP * -3.7)
         self.play(Create(vien2), Flash(luoi[CON], color=VANG, line_length=0.3),
                   FadeIn(n3, shift=UP * 0.2), run_time=1.0)
@@ -618,37 +622,36 @@ class MontyHall(KenScene):
         self.den(247.0)
         self.don(run_time=0.5)
         R, H = 7.0, 2.4
-        cot_t, dau_t, (x0, y0, x1, y1, w) = self.mo_hinh((0, 4.4), R, H, co=24)
+        cot_t, dau_t, (x0, y0, x1, y1, w) = self.mo_hinh((0, 4.0), R, H, co=24)
         ym = (y0 + y1) / 2
-        nhan_t = chu("Người dẫn BIẾT", co=32, mau=XANH, dam=True).move_to(UP * 6.3)
+        nhan_t = chu("Người dẫn BIẾT", co=34, mau=XANH, dam=True).move_to(UP * 6.25)
         T = VGroup(
             manh(x0, ym, x0 + w, y1, XAM, "mở 2", co=24, do_mo=0.4),
             manh(x0, y0, x0 + w, ym, XANH, "mở 3", co=24),
             manh(x0 + w, y0, x0 + 2 * w, y1, XANH, "mở 3", co=26),
             manh(x0 + 2 * w, y0, x1, y1, XAM, "mở 2", co=26, do_mo=0.4),
         )
-        dy = -3.8
-        nhan_d = chu("Người dẫn KHÔNG BIẾT", co=32, mau=VANG, dam=True).move_to(UP * 2.75)
+        dy = -3.75
+        nhan_d = chu("Người dẫn KHÔNG BIẾT", co=34, mau=VANG, dam=True).move_to(UP * 1.85)
         D = VGroup(
             manh(x0, ym + dy, x0 + w, y1 + dy, XAM, "mở 2", co=24, do_mo=0.4),
             manh(x0, y0 + dy, x0 + w, ym + dy, XANH, "mở 3", co=24),
             manh(x0 + w, y0 + dy, x0 + 2 * w, y1 + dy, XANH, "mở 3", co=26),
             manh(x0 + 2 * w, y0 + dy, x1, y1 + dy, XAM, "mở 2", co=26, do_mo=0.4),
         )
-        dau_d = dau_t.copy().shift(UP * dy)
         self.play(FadeIn(VGroup(nhan_t, dau_t, T)), run_time=0.8)
-        self.play(FadeIn(VGroup(nhan_d, dau_d, D)), run_time=0.8)
+        self.play(FadeIn(VGroup(nhan_d, D)), run_time=0.8)
 
         self.den(249.5)
         d2a = manh(x0 + w, ym + dy, x0 + 2 * w, y1 + dy, DO, "mở 2: lộ XE", co=22)
         d2b = manh(x0 + w, y0 + dy, x0 + 2 * w, ym + dy, XANH, "mở 3", co=24)
         d3a = manh(x0 + 2 * w, ym + dy, x1, y1 + dy, XAM, "mở 2", co=24, do_mo=0.4)
         d3b = manh(x0 + 2 * w, y0 + dy, x1, ym + dy, DO, "mở 3: lộ XE", co=22)
-        ghi = self.dong("không bắt buộc nữa: có thể mở trúng XE", -1.4, co=34, mau=DO)
+        ghi = self.dong("không bắt buộc nữa: có thể mở trúng XE", -1.6, co=34, mau=DO)
         self.play(FadeOut(D[2]), FadeOut(D[3]), FadeIn(VGroup(d2a, d2b, d3a, d3b)), FadeIn(ghi), run_time=1.0)
 
         self.den(254.0)
-        thay = the_chu("Thấy: mở cửa 3, ra DÊ", VANG, co=34).move_to(UP * -1.4)
+        thay = the_chu("Thấy: mở cửa 3, ra DÊ", VANG, co=34).move_to(UP * -1.6)
         self.play(FadeTransform(ghi, thay), run_time=0.6)
         self.den(255.5)
         self.play(lam_mo(T[0]), lam_mo(T[3]), lam_mo(D[0]), lam_mo(d2a), lam_mo(d3a), lam_mo(d3b),
@@ -658,14 +661,14 @@ class MontyHall(KenScene):
         k2 = VGroup(chu("Không biết:", co=38, mau=VANG, dam=True), chu("giữ 1/2 · đổi 1/2", co=38))
         for k in (k1, k2):
             k.arrange(RIGHT, buff=0.3)
-        VGroup(k1, k2).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(UP * -2.9)
+        VGroup(k1, k2).arrange(DOWN, buff=0.35, aligned_edge=LEFT).move_to(UP * -3.0)
         self.play(FadeIn(k1, shift=UP * 0.2), Indicate(T[1].r, color=VANG), Indicate(T[2].r, color=VANG),
                   run_time=1.0)
         self.den(260.5)
         self.play(FadeIn(k2, shift=UP * 0.2), Indicate(D[1].r, color=VANG), Indicate(d2b.r, color=VANG),
                   run_time=1.0)
         self.den(264.0)
-        hai = self.dong("Cùng một hình ảnh, hai đáp số.", -4.4, co=38, mau=VANG, dam=True)
+        hai = self.dong("Cùng một hình ảnh, hai đáp số.", -4.5, co=38, mau=VANG, dam=True)
         self.play(FadeIn(hai, shift=UP * 0.2), run_time=0.6)
 
         self.den(270.0)
@@ -683,11 +686,11 @@ class MontyHall(KenScene):
     def chuong_8(self):
         self.don()
         y = [
-            chu("1. Thông tin mới làm thế giới co lại.", co=38),
-            chu("2. Không chỉ co lại: còn đổi trọng số.", co=38),
-            chu("3. Hỏi: thông tin đến từ đâu?", co=38, mau=VANG, dam=True),
+            chu("1. Thông tin mới\n    làm thế giới co lại.", co=50),
+            chu("2. Không chỉ co lại:\n    còn đổi trọng số.", co=50),
+            chu("3. Luôn hỏi: thông tin\n    đến từ đâu?", co=50, mau=VANG, dam=True),
         ]
-        VGroup(*y).arrange(DOWN, buff=0.6, aligned_edge=LEFT).move_to(UP * 3.6)
+        VGroup(*y).arrange(DOWN, buff=0.8, aligned_edge=LEFT).move_to(UP * 2.8)
         self.play(self.tieu_de("8/8 · Tóm lại"), FadeIn(y[0], shift=UP * 0.2), run_time=0.7)
         self.den(282.5)
         self.play(FadeIn(y[1], shift=UP * 0.2), run_time=0.6)
@@ -696,14 +699,14 @@ class MontyHall(KenScene):
 
         self.den(293.0)
         self.don()
-        the_ = RoundedRectangle(corner_radius=0.2, width=7.6, height=5.4, stroke_color=XANH,
+        the_ = RoundedRectangle(corner_radius=0.2, width=8.2, height=5.4, stroke_color=XANH,
                                 stroke_width=3).move_to(UP * 3.4)
         dau = chu("Câu hỏi cho video sau", co=30, mau=XANH).next_to(the_, UP, buff=0.2)
         b = [
-            chu("Bệnh hiếm: 1/1000 người mắc.", co=40),
-            chu("Xét nghiệm đúng 99%.", co=40),
-            chu("Bạn dương tính.", co=40),
-            chu("Khả năng thật sự mắc bệnh?", co=40, mau=VANG, dam=True),
+            chu("Bệnh hiếm: 1/1000 người mắc.", co=44),
+            chu("Xét nghiệm đúng 99%.", co=44),
+            chu("Bạn dương tính.", co=44),
+            chu("Khả năng thật sự mắc bệnh?", co=44, mau=VANG, dam=True),
         ]
         VGroup(*b).arrange(DOWN, buff=0.45).move_to(the_)
         self.play(self.tieu_de("Câu hỏi tiếp theo"), Create(the_), FadeIn(dau), run_time=0.7)
