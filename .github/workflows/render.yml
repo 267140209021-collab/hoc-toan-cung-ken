@@ -13,6 +13,9 @@ on:
         options: [draft, final]
         default: draft
 
+permissions:
+  contents: write
+
 jobs:
   render:
     runs-on: ubuntu-24.04
@@ -35,6 +38,17 @@ jobs:
           FLAG=""
           if [ "$QUALITY" = "final" ]; then FLAG="--final"; fi
           python tools/build.py "$VIDEO" $FLAG
+
+      - name: Đẩy ảnh kiểm tra vào repo
+        run: |
+          mkdir -p previews
+          cp dist/*_sheet.png dist/*_detail.png dist/*_cover.png previews/
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add previews
+          git commit -m "Anh kiem tra tu dong [skip ci]" || echo "khong co thay doi"
+          git pull --rebase origin main
+          git push origin HEAD:main
 
       - name: Lưu kết quả
         uses: actions/upload-artifact@v4

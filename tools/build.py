@@ -72,8 +72,10 @@ def main():
 
     # 3) Ảnh bìa + bảng khung hình (1 khung mỗi 4 giây) để kiểm tra nhanh bằng mắt
     run(["ffmpeg", "-y", "-ss", "1", "-i", dst, "-frames:v", "1", dist / f"{name}_{quality}_cover.png"])
-    run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/4,scale=216:-1,tile=5x3",
+    run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/4,scale=270:-1,tile=5x3",
          "-frames:v", "1", dist / f"{name}_{quality}_sheet.png"])
+    run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/10,scale=360:-1,tile=3x2",
+         "-frames:v", "1", dist / f"{name}_{quality}_detail.png"])
 
     # 4) Caption sẵn để dán khi đăng
     caption = meta["caption"] + "\n\n" + " ".join(meta.get("hashtags", []))
