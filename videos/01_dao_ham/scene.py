@@ -60,9 +60,15 @@ def so_vn(x, le=2):
     return s.replace(".", ",")
 
 
+CHIEU_RONG_CHU_TOI_DA = 7.4   # khung rộng 9 -> chừa lề ~0.8 mỗi bên
+
+
 def chu(noi_dung, co=44, mau=TRANG, dam=False):
-    return Text(noi_dung, font=FONT, font_size=co, color=mau,
-                weight=BOLD if dam else NORMAL)
+    t = Text(noi_dung, font=FONT, font_size=co, color=mau,
+             weight=BOLD if dam else NORMAL)
+    if t.width > CHIEU_RONG_CHU_TOI_DA:
+        t.scale_to_fit_width(CHIEU_RONG_CHU_TOI_DA)
+    return t
 
 
 # =====================================================================
@@ -119,6 +125,14 @@ class DaoHamBanChat(MovingCameraScene):
         do_thi = truc.plot(f, x_range=[-0.3, 2.45, 0.001], color=TRANG, stroke_width=5)
         nhan_do_thi = MathTex("y = x^2", color=TRANG, font_size=46)
         nhan_do_thi.next_to(truc.c2p(2.3, 5.29), LEFT, buff=0.4)   # vùng trống phía trên parabol
+
+        # Khi camera phóng to, nét vẽ cũng phình theo -> bù lại để nét luôn mảnh như cũ
+        do_thi.add_updater(lambda m: m.set_stroke(width=5 * self.ti_le()))
+
+        # Trục và nhãn mờ dần khi phóng to (nếu không, vạch trục và số sẽ to khổng lồ)
+        nhom_truc = VGroup(truc, nhan_do_thi)
+        nhom_truc.add_updater(
+            lambda m: m.set_opacity(float(np.clip((self.ti_le() - 0.25) / 0.55, 0, 1))))
 
         # Điểm chính P chạy theo x_p (ban đầu x = 1); kích thước không đổi khi phóng to
         x_p = ValueTracker(1)
@@ -179,7 +193,7 @@ class DaoHamBanChat(MovingCameraScene):
             m = 2 + h.get_value()          # độ dốc = ((1+h)^2 - 1)/h = 2 + h
             x0, x1 = 1 - 0.45, 1 + h.get_value() + 0.35
             return Line(truc.c2p(x0, 1 + m * (x0 - 1)), truc.c2p(x1, 1 + m * (x1 - 1)),
-                        color=XANH, stroke_width=5)
+                        color=XANH, stroke_width=5 * self.ti_le())
 
         duong_cat = always_redraw(cat_tuyen)
         nhan_h = chu("bước h = 1", co=40, mau=XANH).move_to(TANG_DUOI + UP * 0.4)
@@ -278,6 +292,7 @@ class DaoHamBanChat(MovingCameraScene):
 
         tiep_tuyen = Line(truc.c2p(0.35, 1 + 2 * (0.35 - 1)), truc.c2p(2.1, 1 + 2 * (2.1 - 1)),
                           color=VANG, stroke_width=6)
+        tiep_tuyen.add_updater(lambda m: m.set_stroke(width=6 * self.ti_le()))
         self.ting()
         self.play(Create(tiep_tuyen), Indicate(ket[2], color=VANG, scale_factor=1.3),
                   FadeOut(duong_cat), FadeOut(cham_Q), run_time=1.2)
