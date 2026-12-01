@@ -5,7 +5,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 GOI="ffmpeg libcairo2-dev libpango1.0-dev pkg-config python3-dev build-essential \
 texlive-latex-base texlive-latex-recommended texlive-latex-extra \
-texlive-fonts-recommended texlive-fonts-extra texlive-science dvisvgm \
+texlive-fonts-recommended dvisvgm \
 fonts-dejavu-core fontconfig curl ca-certificates"
 
 # Kho gói của Ubuntu thỉnh thoảng lỗi 503 giữa chừng -> thử lại tối đa 4 lần

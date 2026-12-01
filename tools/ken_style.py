@@ -24,6 +24,15 @@ CHIEU_RONG_CHU_TOI_DA = 7.4   # khung rộng 9 -> chừa lề ~0.8 mỗi bên
 # Tránh đặt nội dung dưới y = -5: chỗ đó bị chú thích và nút Facebook che.
 
 
+# Manim mặc định nạp rất nhiều gói LaTeX (dsfont, calligra, physics...) kéo theo
+# hai gói texlive nặng. Video toán phổ thông chỉ cần amsmath và amssymb.
+MAU_LATEX = TexTemplate(
+    preamble=r"\usepackage[english]{babel}" "\n"
+             r"\usepackage{amsmath}" "\n"
+             r"\usepackage{amssymb}"
+)
+
+
 def dat_khung():
     """Đặt khung dọc 9:16. Trả về True nếu đang dựng bản nháp."""
     nhap = os.environ.get("KEN_QUALITY", "draft") != "final"
@@ -32,6 +41,7 @@ def dat_khung():
     config.frame_width = 9
     config.frame_height = 16
     config.background_color = NEN
+    config.tex_template = MAU_LATEX
     return nhap
 
 

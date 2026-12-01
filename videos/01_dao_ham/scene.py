@@ -34,6 +34,11 @@ XANH = "#7FA2FF"            # màu thứ hai: cát tuyến, tam giác Δx Δy
 VANG = "#FFC83D"            # màu nhấn: điểm chính, tiếp tuyến, kết quả
 XAM = "#6B7A99"             # chi tiết phụ
 config.background_color = NEN
+config.tex_template = TexTemplate(
+    preamble=r"\usepackage[english]{babel}" "\n"
+             r"\usepackage{amsmath}" "\n"
+             r"\usepackage{amssymb}"
+)
 
 FONT = "Be Vietnam Pro"     # tự cài trong tools/setup_env.sh (có dấu tiếng Việt)
 TING = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ting.wav")  # âm "ting" (không có thì bỏ qua)
