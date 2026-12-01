@@ -1,0 +1,44 @@
+name: Render video
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Thư mục video, ví dụ videos/01_dao_ham"
+        required: true
+        default: "videos/01_dao_ham"
+      quality:
+        description: "draft = xem thử nhanh, final = bản đăng 1080x1920"
+        type: choice
+        options: [draft, final]
+        default: draft
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cài môi trường (Manim, LaTeX, ffmpeg, font)
+        run: bash tools/setup_env.sh
+
+      - name: Render
+        env:
+          VIDEO: ${{ inputs.video }}
+          QUALITY: ${{ inputs.quality }}
+        run: |
+          FLAG=""
+          if [ "$QUALITY" = "final" ]; then FLAG="--final"; fi
+          python tools/build.py "$VIDEO" $FLAG
+
+      - name: Lưu kết quả
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ inputs.quality }}
+          path: dist/
+          retention-days: 30
