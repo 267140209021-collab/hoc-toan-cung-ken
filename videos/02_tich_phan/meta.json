@@ -1,0 +1,6 @@
+{
+  "scene": "TichPhanBanChat",
+  "title": "Bản chất của tích phân",
+  "caption": "Diện tích hình cong không có công thức. Nhưng lấp nó bằng các cột chữ nhật thì cột nào cũng tính được: cao nhân rộng. Chia càng nhỏ, tổng càng sát — và giới hạn của tổng đó chính là tích phân.\n\nDấu ∫ là chữ S kéo dài, viết tắt của chữ \"tổng\". f(x) là chiều cao mỗi cột, dx là bề rộng bé đến vô cùng.\n\nVậy tích phân của x³ từ 0 đến 1 bằng bao nhiêu? Bình luận đáp án nhé!",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#TíchPhân", "#ToánTHPT"]
+}
