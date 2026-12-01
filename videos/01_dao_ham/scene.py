@@ -130,9 +130,11 @@ class DaoHamBanChat(MovingCameraScene):
         do_thi.add_updater(lambda m: m.set_stroke(width=5 * self.ti_le()))
 
         # Trục và nhãn mờ dần khi phóng to (nếu không, vạch trục và số sẽ to khổng lồ)
-        nhom_truc = VGroup(truc, nhan_do_thi)
-        nhom_truc.add_updater(
-            lambda m: m.set_opacity(float(np.clip((self.ti_le() - 0.25) / 0.55, 0, 1))))
+        def mo_dan(m):
+            m.set_opacity(float(np.clip((self.ti_le() - 0.25) / 0.55, 0, 1)))
+
+        truc.add_updater(mo_dan)
+        nhan_do_thi.add_updater(mo_dan)
 
         # Điểm chính P chạy theo x_p (ban đầu x = 1); kích thước không đổi khi phóng to
         x_p = ValueTracker(1)
