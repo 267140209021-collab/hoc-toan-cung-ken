@@ -42,7 +42,7 @@ jobs:
       - name: Đẩy ảnh kiểm tra vào repo
         run: |
           mkdir -p previews
-          cp dist/*_sheet.png dist/*_detail.png dist/*_cover.png previews/
+          cp dist/*.png previews/
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add previews
