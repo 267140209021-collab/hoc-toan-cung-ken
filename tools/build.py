@@ -74,8 +74,18 @@ def main():
     run(["ffmpeg", "-y", "-ss", "1", "-i", dst, "-frames:v", "1", dist / f"{name}_{quality}_cover.png"])
     run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/4,scale=270:-1,tile=5x3",
          "-frames:v", "1", dist / f"{name}_{quality}_sheet.png"])
-    run(["ffmpeg", "-y", "-i", dst, "-vf", "fps=1/2,scale=180:-1,tile=6x5",
-         "-frames:v", "1", dist / f"{name}_{quality}_dense.png"])
+    # Bảng dày: mỗi phút một ảnh, 1 khung mỗi 2 giây, có đóng dấu thời gian
+    tong = float(subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "csv=p=0", str(dst)], capture_output=True, text=True).stdout.strip() or 0)
+    phong = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+    for i in range(max(1, int(-(-tong // 60)))):
+        hau_to = "" if tong <= 60 else f"_{i + 1}"
+        loc = (f"drawtext=fontfile={phong}:text='%{{pts\\:hms}}':x=12:y=12:fontsize=44:"
+               f"fontcolor=yellow:box=1:boxcolor=black@0.6,"
+               f"trim=start={i * 60}:end={(i + 1) * 60},fps=1/2,scale=180:-1,tile=6x5")
+        run(["ffmpeg", "-y", "-i", dst, "-vf", loc, "-frames:v", "1",
+             dist / f"{name}_{quality}_dense{hau_to}.png"])
 
     # 4) Caption sẵn để dán khi đăng
     caption = meta["caption"] + "\n\n" + " ".join(meta.get("hashtags", []))
