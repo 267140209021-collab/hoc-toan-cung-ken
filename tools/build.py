@@ -65,7 +65,9 @@ def main():
            "-crf", "17" if a.final else "23",
            "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart"]
     if has_audio(src):
-        cmd += ["-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+        # Chỉ chặn đỉnh, giữ nguyên mức âm đã chỉnh (loudnorm sẽ kéo hiệu ứng thưa lên quá to).
+        # Khi ghép giọng đọc sẽ chuẩn hóa độ lớn cho cả bản trộn.
+        cmd += ["-af", "alimiter=limit=0.9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
     else:
         cmd += ["-an"]
     run(cmd + [dst])
@@ -86,6 +88,12 @@ def main():
                f"trim=start={i * 60}:end={(i + 1) * 60},fps=1/2,scale=180:-1,tile=6x5")
         run(["ffmpeg", "-y", "-i", dst, "-vf", loc, "-frames:v", "1",
              dist / f"{name}_{quality}_dense{hau_to}.png"])
+
+    # Hình dạng sóng âm (để kiểm tra vị trí hiệu ứng âm thanh mà không cần nghe)
+    if has_audio(dst):
+        run(["ffmpeg", "-y", "-i", dst, "-filter_complex",
+             "aformat=channel_layouts=mono,showwavespic=s=2400x300:colors=yellow:scale=sqrt",
+             "-frames:v", "1", dist / f"{name}_{quality}_audio.png"])
 
     # 4) Caption sẵn để dán khi đăng
     caption = meta["caption"] + "\n\n" + " ".join(meta.get("hashtags", []))
