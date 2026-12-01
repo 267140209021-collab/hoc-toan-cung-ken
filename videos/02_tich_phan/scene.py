@@ -65,7 +65,7 @@ class TichPhanBanChat(KenScene):
         do_thi = truc.plot(f, x_range=[0, 1.09, 0.004], color=TRANG, stroke_width=5)
         nhan_f = MathTex("y = x^2", color=TRANG, font_size=46).move_to(truc.c2p(0.34, 1.02))
 
-        def vung_duoi(x0, x1, mau=VANG, do_mo=0.24, so_diem=160):
+        def vung_duoi(x0, x1, mau=TRANG, do_mo=0.20, so_diem=160):
             diem = [truc.c2p(x0, 0)]
             diem += [truc.c2p(x0 + (x1 - x0) * i / so_diem,
                               f(x0 + (x1 - x0) * i / so_diem)) for i in range(so_diem + 1)]
@@ -203,19 +203,27 @@ class TichPhanBanChat(KenScene):
         # =================================================================
         # CẢNH 6 (40–50s): đọc ký hiệu — ∫ là tổng, x² là cao, dx là rộng
         # =================================================================
-        x_cot, be_rong = 0.70, 0.09
-        cot_mau = cot_chu_nhat(1)[0].copy()        # chỉ mượn kiểu dáng
-        duoi_trai = truc.c2p(x_cot, 0)
-        tren_phai = truc.c2p(x_cot + be_rong, f(x_cot + be_rong))
-        cot_mau = Rectangle(
-            width=tren_phai[0] - duoi_trai[0], height=tren_phai[1] - duoi_trai[1],
-            fill_color=XANH, fill_opacity=0.55, stroke_color=TRANG, stroke_width=2,
-        ).move_to((duoi_trai + tren_phai) / 2)
+        x_cot = 0.70
+        be_rong = ValueTracker(0.13)
 
-        vach_cao = Line(truc.c2p(x_cot + be_rong, 0), tren_phai,
-                        color=VANG, stroke_width=7)
-        vach_rong = Line(truc.c2p(x_cot, -0.07), truc.c2p(x_cot + be_rong, -0.07),
-                         color=VANG, stroke_width=7)
+        def lam_cot(b):
+            duoi_trai = truc.c2p(x_cot, 0)
+            tren_phai = truc.c2p(x_cot + b, f(x_cot + b))
+            return Rectangle(
+                width=tren_phai[0] - duoi_trai[0], height=tren_phai[1] - duoi_trai[1],
+                fill_color=XANH, fill_opacity=0.55, stroke_color=TRANG, stroke_width=2,
+            ).move_to((duoi_trai + tren_phai) / 2)
+
+        def lam_vach_rong(b):
+            return Line(truc.c2p(x_cot, -0.06), truc.c2p(x_cot + b, -0.06),
+                        color=VANG, stroke_width=8)
+
+        cot_echo = cot_chu_nhat(24).set_opacity(0.3)
+        cot_mau = lam_cot(be_rong.get_value())
+        vach_cao = Line(truc.c2p(x_cot + be_rong.get_value(), 0),
+                        truc.c2p(x_cot + be_rong.get_value(), f(x_cot + be_rong.get_value())),
+                        color=VANG, stroke_width=8)
+        vach_rong = lam_vach_rong(be_rong.get_value())
 
         vi_tri_chu_thich = TANG_DUOI + DOWN * 1.3
         chu_thich = [
@@ -230,24 +238,22 @@ class TichPhanBanChat(KenScene):
             return [bieu_thuc[i].animate.set_color(VANG if i == sang else XAM)
                     for i in range(len(bieu_thuc))]
 
-        # nhịp 1: dấu tích phân
-        self.play(*to_mau(0), FadeIn(chu_thich[0], shift=UP * 0.2), run_time=0.8)
-        self.wait(2.3)
-        # nhịp 2: x² là chiều cao
+        # nhịp 1: dấu ∫ — nhiều cột mảnh hiện mờ phía trên để nhắc "cộng dồn"
+        self.play(*to_mau(0), FadeIn(chu_thich[0], shift=UP * 0.2),
+                  FadeIn(cot_echo), run_time=0.8)
+        self.wait(2.2)
+        # nhịp 2: x² là chiều cao của một cột
         self.play(*to_mau(1), FadeOut(chu_thich[0]), FadeIn(chu_thich[1], shift=UP * 0.2),
-                  FadeIn(cot_mau), Create(vach_cao), run_time=0.8)
-        self.wait(2.3)
-        # nhịp 3: dx là bề rộng
+                  FadeOut(cot_echo), FadeIn(cot_mau), Create(vach_cao), run_time=0.8)
+        self.wait(2.2)
+        # nhịp 3: dx là bề rộng — cho cột hẹp dần
         self.play(*to_mau(2), FadeOut(chu_thich[1]), FadeIn(chu_thich[2], shift=UP * 0.2),
-                  FadeOut(vach_cao), Create(vach_rong), run_time=0.8)
-        self.wait(2.3)
-
-        self.play(bieu_thuc[0].animate.set_color(TRANG),
-                  bieu_thuc[1].animate.set_color(TRANG),
-                  bieu_thuc[2].animate.set_color(TRANG),
-                  bieu_thuc[3].animate.set_color(TRANG),
-                  bieu_thuc[4].animate.set_color(VANG),
-                  run_time=T["c6"] - 3 * (0.8 + 2.3))
+                  FadeOut(vach_cao), FadeIn(vach_rong), run_time=0.8)
+        cot_mau.add_updater(lambda m: m.become(lam_cot(be_rong.get_value())))
+        vach_rong.add_updater(lambda m: m.become(lam_vach_rong(be_rong.get_value())))
+        self.play(be_rong.animate.set_value(0.03), run_time=1.2)
+        self.bo_ghim(cot_mau, vach_rong)
+        self.wait(1.3)
 
         # =================================================================
         # CẢNH 7 (50–55s): chốt lại bản chất
@@ -266,13 +272,15 @@ class TichPhanBanChat(KenScene):
             MathTex(r"\int_0^1 x\,dx", "=", r"\frac{1}{2}", font_size=54),
             MathTex(r"\int_0^1 x^2\,dx", "=", r"\frac{1}{3}", font_size=54),
             MathTex(r"\int_0^1 x^3\,dx", "=", "?", font_size=54),
-        ).arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to(TANG_DUOI + UP * 0.5)
+        ).arrange(DOWN, buff=0.5, aligned_edge=LEFT).move_to(UP * 1.0)
         mau_hinh[2][2].set_color(VANG).scale(1.5)
 
         cta = chu("Bình luận đáp án nhé!", co=36, mau=XAM)
         cta.next_to(mau_hinh, DOWN, buff=0.6)
 
-        self.play(FadeOut(chot), FadeIn(mau_hinh[0], shift=UP * 0.2), run_time=0.7)
+        hinh_ve = VGroup(truc, nhan_1x, nhan_1y, vung, do_thi, nhan_f)
+        self.play(FadeOut(chot), FadeOut(hinh_ve),
+                  FadeIn(mau_hinh[0], shift=UP * 0.2), run_time=0.7)
         self.play(FadeIn(mau_hinh[1], shift=UP * 0.2), run_time=0.5)
         self.play(FadeIn(mau_hinh[2], shift=UP * 0.2), FadeIn(cta), run_time=0.5)
         self.wait(1.0)
