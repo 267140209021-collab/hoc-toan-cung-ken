@@ -2,6 +2,60 @@
   "scene": "Logarit",
   "title": "Bản chất của logarit: chỉ là phép đếm",
   "caption": "Gấp một tờ giấy dày 0,1 mm bao nhiêu lần thì (về lý thuyết) chạm tới Mặt Trăng? Chỉ 42 lần!\n\nVideo này giải thích logarit từ gốc: log là đếm xem phải nhân bao nhiêu lần. Từ một ý đó, mọi công thức, điều kiện và cách đổi cơ số đều tự hiện ra, không cần học thuộc.\n\nNgoài đời thật, bạn nghĩ gấp được nhiều nhất mấy lần? Bình luận nhé!",
-  "hashtags": ["#HọcToánCùngKen", "#Logarit", "#Toán11", "#ToánTHPT", "#HiểuBảnChất"],
-  "giong": "giong.flac"
+  "hashtags": [
+    "#HọcToánCùngKen",
+    "#Logarit",
+    "#Toán11",
+    "#ToánTHPT",
+    "#HiểuBảnChất"
+  ],
+  "giong": "giong.flac",
+  "clips": [
+    {
+      "ten": "reel1_42_lan_gap_giay",
+      "doan": [
+        [
+          0,
+          16.9
+        ],
+        [
+          160.3,
+          181.5
+        ]
+      ],
+      "ket": [
+        "Xem bản đầy đủ trên trang",
+        "Bản chất của logarit"
+      ],
+      "caption": "Gấp một tờ giấy dày 0,1 mm bao nhiêu lần thì (về lý thuyết) chạm tới Mặt Trăng? Chỉ 42 lần! Bí mật nằm ở logarit.\n\nNgoài đời thật, bạn nghĩ gấp được mấy lần? Bình luận nhé! Bản đầy đủ có trên trang."
+    },
+    {
+      "ten": "reel2_logarit_la_dem",
+      "doan": [
+        [
+          38.7,
+          64.6
+        ]
+      ],
+      "ket": [
+        "Xem bản đầy đủ trên trang",
+        "Bản chất của logarit"
+      ],
+      "caption": "Logarit không khó, nó chỉ là phép ĐẾM: đếm xem phải nhân bao nhiêu lần.\n\nLưu lại để ôn nhé! Bản đầy đủ giải thích cả công thức và đổi cơ số có trên trang."
+    },
+    {
+      "ten": "reel3_cong_thuc_tu_hien_ra",
+      "doan": [
+        [
+          84.7,
+          122.4
+        ]
+      ],
+      "ket": [
+        "Xem bản đầy đủ trên trang",
+        "Bản chất của logarit"
+      ],
+      "caption": "Không cần học thuộc công thức logarit: hiểu logarit là đếm số lần nhân thì mọi công thức và điều kiện tự hiện ra.\n\nBạn từng nhầm điều kiện nào của logarit? Bình luận nhé!"
+    }
+  ]
 }

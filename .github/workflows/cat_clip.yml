@@ -1,0 +1,55 @@
+name: Cat Reels ngan
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Thư mục video, ví dụ videos/04_logarit"
+        required: true
+      run_id:
+        description: "Mã lần render final có video đầy đủ"
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  clips:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tải video đầy đủ
+        uses: actions/download-artifact@v4
+        with:
+          name: video-final
+          path: dist
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Cài ffmpeg và font
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          mkdir -p "$HOME/.fonts"
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/bevietnampro/BeVietnamPro-Bold.ttf" -o "$HOME/.fonts/BeVietnamPro-Bold.ttf"
+      - name: Cắt clip
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          SRC=$(ls dist/*_final.mp4 | head -1)
+          python tools/cat_clip.py "$VIDEO" "$SRC" clips
+      - name: Đẩy ảnh bìa clip vào repo
+        run: |
+          mkdir -p previews/clips && cp clips/*.png previews/clips/
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add previews/clips
+          git commit -m "Anh clip tu dong [skip ci]" || echo "khong co thay doi"
+          git pull --rebase origin main
+          git push origin HEAD:main
+      - name: Lưu clip
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels
+          path: clips/
+          retention-days: 30
