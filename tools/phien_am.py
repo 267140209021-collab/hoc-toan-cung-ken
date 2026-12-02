@@ -4,15 +4,24 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 src, out = sys.argv[1], sys.argv[2]
-model = WhisperModel("large-v3", device="cpu", compute_type="int8")
 with wave.open(src) as f:  # wav 16 kHz mono 16-bit
     pcm = f.readframes(f.getnframes())
 audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
-segs, info = model.transcribe(audio, language="vi", word_timestamps=True, beam_size=5,
-                              vad_filter=False)
-res = []
-for s in segs:
-    res.append({"start": s.start, "end": s.end, "text": s.text.strip(),
-                "words": [{"w": w.word, "s": w.start, "e": w.end} for w in s.words]})
-    print(f"[{s.start:6.2f}-{s.end:6.2f}] {s.text.strip()}", flush=True)
-json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+audio = audio / (np.abs(audio).max() + 1e-9) * 0.9
+
+ket_qua = {}
+for ten in ["large-v3", "medium"]:
+    model = WhisperModel(ten, device="cpu", compute_type="int8")
+    segs, info = model.transcribe(
+        audio, language="vi", word_timestamps=True, beam_size=5,
+        vad_filter=True, vad_parameters={"min_silence_duration_ms": 250},
+        condition_on_previous_text=False, temperature=0.0,
+        initial_prompt="Logarit, cơ số, lũy thừa, gấp tờ giấy, Mặt Trăng, xác suất.")
+    res = []
+    print("=====", ten, flush=True)
+    for s in segs:
+        res.append({"start": s.start, "end": s.end, "text": s.text.strip(),
+                    "words": [{"w": w.word, "s": w.start, "e": w.end} for w in s.words]})
+        print(f"[{s.start:6.2f}-{s.end:6.2f}] {s.text.strip()}", flush=True)
+    ket_qua[ten] = res
+json.dump(ket_qua, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
