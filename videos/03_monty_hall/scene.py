@@ -173,7 +173,9 @@ class MontyHall(KenScene):
         """Chờ tới mốc t (giây theo kịch bản, tuyệt đối)."""
         t = self.doi_gio(t)
         if KHOP and t >= KHOP["dung"]:
-            self.wait(max(0.0, KHOP["dung"] - self.renderer.time))
+            con = KHOP["dung"] - self.renderer.time
+            if con > 1 / 30:
+                self.wait(con)
             raise DungRender
         dt = t - self.renderer.time
         if dt > 1 / 30:
