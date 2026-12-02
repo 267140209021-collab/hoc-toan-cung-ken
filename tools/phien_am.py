@@ -1,5 +1,5 @@
 """Phiên âm file giọng thu, lấy mốc thời gian từng từ (chạy trên GitHub Actions)."""
-import json, sys, wave
+import json, os, sys, wave
 import numpy as np
 from faster_whisper import WhisperModel
 
@@ -10,7 +10,7 @@ audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
 audio = audio / (np.abs(audio).max() + 1e-9) * 0.9
 
 ket_qua = {}
-for ten in ["large-v3", "medium"]:
+for ten in os.environ.get("MO_HINH", "large-v3").split(","):
     model = WhisperModel(ten, device="cpu", compute_type="int8")
     segs, info = model.transcribe(
         audio, language="vi", word_timestamps=True, beam_size=5,

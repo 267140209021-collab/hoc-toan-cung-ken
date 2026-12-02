@@ -64,11 +64,12 @@ def main():
            "-c:v", "libx264", "-preset", "slow" if a.final else "veryfast",
            "-crf", "17" if a.final else "23",
            "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart"]
-    giong = meta.get("giong")
+    giong = meta.get("giong") or ("giong.flac" if (vdir / "giong.flac").exists() else None)
     if giong and os.environ.get("KEN_GIONG") == "1":
         # Trộn giọng thu: cắt khoảng lặng đầu, lọc ồn nhẹ, nén, chuẩn hóa -16 LUFS (mức Reels);
         # hiệu ứng âm thanh tự hạ xuống khi có giọng (sidechain).
-        khop = json.loads((vdir / "khop_giong.json").read_text(encoding="utf-8"))
+        f_khop = vdir / "khop_giong.json"
+        khop = json.loads((f_khop if f_khop.exists() else vdir / "moc.json").read_text(encoding="utf-8"))
         cmd = ["ffmpeg", "-y", "-i", src, "-i", vdir / giong] + cmd[4:]
         loc_giong = (f"[1:a]atrim=start={khop['cat_dau']},asetpts=PTS-STARTPTS,"
                      "highpass=f=80,afftdn=nf=-30,"

@@ -85,9 +85,17 @@ def tach_am_tiet(chuoi):
 def main():
     vdir = Path(sys.argv[1])
     mo_hinh = sys.argv[2] if len(sys.argv) > 2 else "large-v3"
-    cau = [d.strip() for d in (vdir / "cau.txt").read_text(encoding="utf-8").splitlines() if d.strip()]
+    if (vdir / "cau.txt").exists():
+        cau = [d.strip() for d in (vdir / "cau.txt").read_text(encoding="utf-8").splitlines() if d.strip()]
+    else:
+        # loi.txt: lời thu viết liền thành đoạn -> tự tách câu theo dấu . ? !
+        van = " ".join((vdir / "loi.txt").read_text(encoding="utf-8").split())
+        cau = [c.strip() for c in re.split(r"(?<=[.?!])\s+", van) if c.strip()]
+        (vdir / "cau.txt").write_text("\n".join(cau) + "\n", encoding="utf-8")
+        print(f"Tách loi.txt thành {len(cau)} câu -> cau.txt")
     pa = json.loads((vdir / "giong_16k_phien_am.json").read_text(encoding="utf-8"))
-    pa = pa.get(mo_hinh, pa) if isinstance(pa, dict) else pa
+    if isinstance(pa, dict):
+        pa = pa.get(mo_hinh) or next(iter(pa.values()))
 
     A, chi_so_cau = [], []
     for k, c in enumerate(cau):

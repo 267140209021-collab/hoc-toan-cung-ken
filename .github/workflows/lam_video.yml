@@ -1,0 +1,96 @@
+name: Lam video (1 nut)
+
+# Quy trình trọn gói: giọng thu -> phiên âm -> căn từng câu -> dựng hình -> trộn giọng + hiệu ứng.
+# Cần trong thư mục video: giong.mp3 (hoặc .m4a/.wav/.flac), loi.txt, scene.py, meta.json.
+# Xem HUONG_DAN.md.
+
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Thư mục video, ví dụ videos/06_xet_nghiem"
+        required: true
+      chat_luong:
+        description: "final = bản đăng 1080x1920, draft = bản nháp nhanh"
+        default: "final"
+      phien_am_lai:
+        description: "1 = phiên âm lại kể cả khi đã có moc.json (khi bạn thay file giọng)"
+        default: "0"
+
+permissions:
+  contents: write
+
+jobs:
+  lam-video:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 1. Cài môi trường (Manim, LaTeX, ffmpeg, font)
+        run: bash tools/setup_env.sh
+
+      - name: 2. Chuẩn bị file giọng
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          cd "$VIDEO"
+          GOC=$(ls giong.* 2>/dev/null | grep -v -E 'giong\.flac$' | head -1 || true)
+          if [ -n "$GOC" ]; then
+            echo "Dùng file giọng: $GOC"
+            ffmpeg -v error -y -i "$GOC" -ac 1 -c:a flac giong.flac
+          fi
+          if [ ! -f giong.flac ]; then
+            echo "::error::Không thấy file giọng (giong.mp3 / giong.m4a / giong.wav) trong $VIDEO"; exit 1
+          fi
+          ffmpeg -v error -y -i giong.flac -ac 1 -ar 16000 -c:a pcm_s16le giong_16k.wav
+          echo "Độ dài giọng: $(ffprobe -v error -show_entries format=duration -of csv=p=0 giong.flac) giây"
+
+      - name: 3. Phiên âm và căn từng câu
+        env:
+          VIDEO: ${{ inputs.video }}
+          LAI: ${{ inputs.phien_am_lai }}
+        run: |
+          if [ -f "$VIDEO/moc.json" ] && [ "$LAI" != "1" ]; then
+            echo "Đã có moc.json, bỏ qua phiên âm (đặt phien_am_lai = 1 để làm lại)."
+            exit 0
+          fi
+          pip install -q faster-whisper
+          MO_HINH=large-v3 python tools/phien_am.py "$VIDEO/giong_16k.wav" "$VIDEO/giong_16k_phien_am.json"
+          python tools/can_cau.py "$VIDEO" large-v3
+
+      - name: 4. Dựng video
+        env:
+          VIDEO: ${{ inputs.video }}
+          CL: ${{ inputs.chat_luong }}
+          KEN_GIONG: "1"
+        run: |
+          FLAG=""
+          if [ "$CL" = "final" ]; then FLAG="--final"; fi
+          python tools/build.py "$VIDEO" $FLAG
+
+      - name: 5. Lưu mốc thời gian và ảnh kiểm tra vào repo
+        if: always()
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          mkdir -p previews
+          cp dist/*.png previews/ 2>/dev/null || true
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add previews "$VIDEO/moc.json" "$VIDEO/cau.txt" "$VIDEO/khop_giong.json" \
+                  "$VIDEO/giong.flac" "$VIDEO/giong_16k_phien_am.json" 2>/dev/null || true
+          git commit -m "Lam video tu dong: $VIDEO [skip ci]" || echo "khong co thay doi"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: 6. Lưu video để tải về
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: dist/
+          retention-days: 30
