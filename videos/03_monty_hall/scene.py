@@ -164,7 +164,8 @@ class MontyHall(KenScene):
         return ys[-1] + (t - xs[-1]) * TOC
 
     def play(self, *args, **kwargs):
-        if KHOP:
+        # Scene.wait() cũng gọi play(Wait(...)): không được co thời gian chờ
+        if KHOP and not all(isinstance(a, Wait) for a in args):
             kwargs["run_time"] = kwargs.get("run_time", 1.0) * TOC
         super().play(*args, **kwargs)
 
