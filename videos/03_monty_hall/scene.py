@@ -12,6 +12,8 @@ Cách chạy:
     python tools/build.py videos/03_monty_hall --final    # bản đăng 1080x1920
 """
 
+import json
+import os
 import sys
 from pathlib import Path
 
@@ -29,7 +31,18 @@ CANH_CUA = "#2B4A9B"   # cánh cửa đóng
 TOI = "#0A1330"        # lòng khung cửa
 O_TOI = "#1A2A5C"      # ô / mặt xúc xắc
 
-# Mốc đầu mỗi chương (giây)
+# Khớp hình với giọng thu thật (nếu có file khop_giong.json và đặt KEN_GIONG=1)
+KHOP = None
+if os.environ.get("KEN_GIONG") == "1" and (Path(__file__).parent / "khop_giong.json").exists():
+    KHOP = json.loads((Path(__file__).parent / "khop_giong.json").read_text(encoding="utf-8"))
+TOC = 0.8  # giọng thật nhanh hơn kịch bản ~20%, hiệu ứng hình chạy nhanh theo
+
+
+class DungRender(Exception):
+    """Dừng dựng khi hết đoạn giọng đã thu."""
+
+
+# Mốc đầu mỗi chương (giây, theo kịch bản)
 CHUONG = [0, 22, 60, 92, 114, 156, 214, 236, 278, 316]
 
 
@@ -141,8 +154,26 @@ def lam_mo(g):
 class MontyHall(KenScene):
 
     # ---------------- tiện ích thời gian và bố cục ----------------
+    def doi_gio(self, t):
+        """Đổi mốc theo kịch bản sang mốc theo giọng thu thật (nội suy tuyến tính)."""
+        if not KHOP:
+            return t
+        xs, ys = zip(*KHOP["moc"])
+        if t <= xs[-1]:
+            return float(np.interp(t, xs, ys))
+        return ys[-1] + (t - xs[-1]) * TOC
+
+    def play(self, *args, **kwargs):
+        if KHOP:
+            kwargs["run_time"] = kwargs.get("run_time", 1.0) * TOC
+        super().play(*args, **kwargs)
+
     def den(self, t):
-        """Chờ tới mốc t (giây, tuyệt đối)."""
+        """Chờ tới mốc t (giây theo kịch bản, tuyệt đối)."""
+        t = self.doi_gio(t)
+        if KHOP and t >= KHOP["dung"]:
+            self.wait(max(0.0, KHOP["dung"] - self.renderer.time))
+            raise DungRender
         dt = t - self.renderer.time
         if dt > 1 / 30:
             self.wait(dt)
@@ -171,6 +202,12 @@ class MontyHall(KenScene):
     # ---------------- dựng ----------------
     def construct(self):
         self.chip = None
+        try:
+            self.dung_cac_chuong()
+        except DungRender:
+            pass
+
+    def dung_cac_chuong(self):
         self.chuong_0()
         self.chuong_1()
         self.chuong_2()

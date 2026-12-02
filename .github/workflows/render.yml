@@ -12,6 +12,9 @@ on:
         type: choice
         options: [draft, final]
         default: draft
+      giong:
+        description: "1 = trộn giọng thu thật (cần file khop_giong.json)"
+        default: "0"
 
 permissions:
   contents: write
@@ -34,6 +37,7 @@ jobs:
         env:
           VIDEO: ${{ inputs.video }}
           QUALITY: ${{ inputs.quality }}
+          KEN_GIONG: ${{ inputs.giong }}
         run: |
           FLAG=""
           if [ "$QUALITY" = "final" ]; then FLAG="--final"; fi

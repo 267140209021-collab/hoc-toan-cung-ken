@@ -64,7 +64,26 @@ def main():
            "-c:v", "libx264", "-preset", "slow" if a.final else "veryfast",
            "-crf", "17" if a.final else "23",
            "-pix_fmt", "yuv420p", "-r", "30", "-movflags", "+faststart"]
-    if has_audio(src):
+    giong = meta.get("giong")
+    if giong and os.environ.get("KEN_GIONG") == "1":
+        # Trộn giọng thu: cắt khoảng lặng đầu, lọc ồn nhẹ, nén, chuẩn hóa -16 LUFS (mức Reels);
+        # hiệu ứng âm thanh tự hạ xuống khi có giọng (sidechain).
+        khop = json.loads((vdir / "khop_giong.json").read_text(encoding="utf-8"))
+        cmd = ["ffmpeg", "-y", "-i", src, "-i", vdir / giong] + cmd[4:]
+        loc_giong = (f"[1:a]atrim=start={khop['cat_dau']},asetpts=PTS-STARTPTS,"
+                     "highpass=f=80,afftdn=nf=-30,"
+                     "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
+                     "loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,"
+                     "apad=pad_dur=3")
+        if has_audio(src):
+            loc = (loc_giong + ",asplit=2[g][sc];[0:a]aresample=48000,volume=1.6[fx];"
+                   "[fx][sc]sidechaincompress=threshold=0.03:ratio=4:attack=10:release=300[fxd];"
+                   "[g][fxd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
+        else:
+            loc = loc_giong + ",alimiter=limit=0.95[a]"
+        cmd += ["-filter_complex", loc, "-map", "0:v", "-map", "[a]", "-shortest",
+                "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
+    elif has_audio(src):
         # Chỉ chặn đỉnh, giữ nguyên mức âm đã chỉnh (loudnorm sẽ kéo hiệu ứng thưa lên quá to).
         # Khi ghép giọng đọc sẽ chuẩn hóa độ lớn cho cả bản trộn.
         cmd += ["-af", "alimiter=limit=0.9", "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]

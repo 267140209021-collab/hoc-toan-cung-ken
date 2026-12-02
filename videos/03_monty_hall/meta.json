@@ -2,5 +2,12 @@
   "scene": "MontyHall",
   "title": "Vì sao ai cũng sai bài Monty Hall? — Xác suất có điều kiện",
   "caption": "Đổi cửa hay giữ cửa?\n\nGần như ai cũng trả lời 50–50, và gần như ai cũng sai. Năm 1990, hàng nghìn người, trong đó có nhiều tiến sĩ, đã viết thư phản đối đáp án đúng.\n\nVideo này dùng hình để giải thích bản chất của xác suất có điều kiện: vì sao đổi cửa thắng 2/3, và vì sao đáp số lại thành 1/2 nếu người dẫn không biết cửa nào có xe.\n\nLúc chưa xem video, bạn chọn đổi hay giữ? Bình luận nhé!",
-  "hashtags": ["#HọcToánCùngKen", "#XácSuất", "#MontyHall", "#Toán12", "#ToánTHPT"]
+  "hashtags": [
+    "#HọcToánCùngKen",
+    "#XácSuất",
+    "#MontyHall",
+    "#Toán12",
+    "#ToánTHPT"
+  ],
+  "giong": "giong.m4a"
 }
