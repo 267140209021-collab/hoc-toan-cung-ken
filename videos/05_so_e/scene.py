@@ -186,13 +186,13 @@ class SoE(KenScene):
         tieu = chu("Chia nhỏ kỳ tính lãi", co=56, dam=True).move_to(UP * 6.6)
         dong = [("Năm", "1", "2"), ("Nửa năm", "2", "2,25"), ("Quý", "4", "2,441"),
                 ("Tháng", "12", "2,613"), ("Ngày", "365", "2,715"), ("Giây", "31 536 000", "2,71828")]
-        X = [-2.75, 0.15, 2.85]
+        X = [-3.0, -0.35, 2.85]
         dau = VGroup(chu("Kỳ", co=32, mau=XAM).move_to([X[0], 5.4, 0]),
                      chu("Số lần n", co=32, mau=XAM).move_to([X[1], 5.4, 0]),
                      chu("Cuối năm (tr)", co=32, mau=XAM).move_to([X[2], 5.4, 0]))
         hang = VGroup()
         for i, (ten, n, v) in enumerate(dong):
-            h = VGroup(chu(ten, co=44), chu(n, co=36, mau=XAM), chu(v, co=48, dam=True))
+            h = VGroup(chu(ten, co=44), chu(n, co=32, mau=XAM), chu(v, co=48, dam=True))
             for k in range(3):
                 h[k].move_to([X[k], 4.5 - 0.95 * i, 0])
             hang.add(h)
@@ -219,7 +219,7 @@ class SoE(KenScene):
 
         self.den("s15")
         khung = SurroundingRectangle(hang[5][2], color=VANG, buff=0.14)
-        bang = tex(r"= e", co=70, mau=VANG).next_to(khung, DOWN, buff=0.25).align_to(khung, RIGHT)
+        bang = tex(r"= e", co=70, mau=VANG).move_to([X[2], -1.35, 0])
         self.am("ding")
         self.play(Create(khung), FadeIn(bang, scale=1.3), run_time=0.5)
 
