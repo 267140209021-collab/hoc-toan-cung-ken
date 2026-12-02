@@ -1,0 +1,50 @@
+Một tờ giấy dày một phần mười milimét.
+Gấp đôi, nó dày gấp đôi.
+Gấp tiếp, lại gấp đôi.
+Hỏi: về lý thuyết, phải gấp bao nhiêu lần để chồng giấy chạm tới Mặt Trăng?
+Đáp án chỉ là bốn mươi hai.
+Và con số đó tính ra bằng một phép toán: logarit.
+Mỗi phép toán đều có phép ngược.
+Cộng có trừ, nhân có chia.
+Lũy thừa thì đặc biệt: hai số đứng ở hai vị trí khác nhau, nên có tới hai câu hỏi ngược.
+Giấu cơ số đi: số nào mũ ba bằng tám?
+Đó là căn bậc ba.
+Giấu số mũ đi: hai mũ mấy bằng tám?
+Đó là logarit.
+Ta viết: log cơ số hai của tám bằng ba.
+Bản chất của logarit chỉ là đếm.
+Log cơ số a của b nghĩa là: bắt đầu từ một, phải nhân với a bao nhiêu lần để được b.
+Từ một đến ba mươi hai, nhân đôi năm lần, nên log cơ số hai của ba mươi hai bằng năm.
+Với cơ số mười, logarit đếm số chữ số không: log của một nghìn bằng ba, log của một triệu bằng sáu.
+Vậy logarit cho ta biết một số lớn cỡ nào, mà không cần biết từng chữ số của nó.
+Thế còn log cơ số hai của mười?
+Tám cần ba lần nhân đôi, mười sáu cần bốn.
+Mười nằm giữa, nên cần khoảng ba phẩy ba lần.
+Nghe lạ, nhưng lũy thừa vốn đã được mở rộng cho số mũ thực: hai mũ ba phẩy ba hai xấp xỉ mười.
+Nếu vẽ một trục mà mỗi vạch là một lần nhân đôi, ta được thang logarit: cách đều nhau nghĩa là gấp đều nhau.
+Từ ý đếm, các công thức tự hiện ra.
+Nhân tám với bốn: đi ba bước, thêm hai bước, tổng năm bước, ra ba mươi hai.
+Vậy log của một tích bằng tổng các log.
+Chia là lùi bước, nên log của một thương bằng hiệu các log.
+Lũy thừa mũ k là lặp lại k lần, nên số mũ được đưa ra ngoài làm hệ số.
+Không nhân lần nào thì vẫn là một, nên log của một bằng không.
+Còn điều kiện: cơ số phải khác một, vì nhân với một thì đứng yên mãi.
+Cơ số phải dương, vì cơ số âm làm kết quả đổi dấu liên tục.
+Và b phải dương, vì nhân một số dương bao nhiêu lần thì vẫn dương.
+Đổi cơ số chỉ là đổi đơn vị bước.
+Một bước nhân tám dài bằng ba bước nhân đôi.
+Muốn đi tới bốn nghìn không trăm chín mươi sáu: đếm bằng bước nhân tám thì mất bốn bước, bằng bước nhân đôi thì mười hai bước.
+Giống đổi mét sang xăng-ti-mét, chỉ cần nhân với tỉ lệ giữa hai loại bước.
+Năm một sáu một bốn, John Napier công bố bảng logarit.
+Muốn nhân hai số lớn, chỉ cần tra log của từng số, cộng lại, rồi tra ngược.
+Phép nhân biến thành phép cộng, giúp các nhà thiên văn bớt hàng năm trời tính tay.
+Ngày nay logarit vẫn ở quanh ta: động đất mạnh thêm một độ Richter nghĩa là biên độ sóng gấp mười, năng lượng gấp khoảng ba mươi hai lần.
+Quay lại tờ giấy.
+Từ một phần mười milimét tới Mặt Trăng, khoảng ba trăm tám mươi tư nghìn ki-lô-mét, là gấp gần bốn nghìn tỉ lần.
+Phải nhân đôi bao nhiêu lần?
+Log cơ số hai của số đó, xấp xỉ bốn mươi mốt phẩy tám.
+Vậy là bốn mươi hai lần gấp.
+Đó là sức mạnh của logarit: biến những con số khổng lồ thành những con số ta đếm được.
+Video sau, mình sẽ nói về số e, cơ số đặc biệt nhất của logarit.
+Còn bây giờ: theo bạn, ngoài đời thật gấp được nhiều nhất mấy lần?
+Bình luận nhé!
