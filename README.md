@@ -23,3 +23,7 @@ Kết quả trong `dist/`; chuột phải file → Download.
 
 ## Thêm video mới
 Sao chép thư mục `videos/01_dao_ham` thành `videos/02_...`, sửa `scene.py` và `meta.json`.
+
+## Làm video mới
+
+Xem [HUONG_DAN.md](HUONG_DAN.md) (quy trình 1 nút) và [GEMINI_PROMPT.md](GEMINI_PROMPT.md) (prompt cho Gemini).
