@@ -70,20 +70,25 @@ def main():
         ket = tmp / f"{ten}_ket.mp4"
         the_ket(clip["ket"], w, h, fps, ket, tmp)
 
-        loc, nhan = [], []
+        # Cắt từng đoạn ra file riêng (tua nhanh tới đoạn), rồi nối: tránh dồn khung hình
+        phan = []
         for i, (a, b) in enumerate(clip["doan"]):
             d = b - a
-            loc.append(f"[0:v]trim={a}:{b},setpts=PTS-STARTPTS,fps={fps}[v{i}]")
-            loc.append(f"[0:a]atrim={a}:{b},asetpts=PTS-STARTPTS,aresample=48000,"
-                       f"aformat=channel_layouts=stereo,"
-                       f"afade=t=in:d=0.04,afade=t=out:st={d - 0.04:.3f}:d=0.04[a{i}]")
-            nhan.append(f"[v{i}][a{i}]")
-        n = len(clip["doan"])
-        loc.append(f"[1:v]fps={fps}[vk];[1:a]aresample=48000,aformat=channel_layouts=stereo[ak]")
-        loc.append("".join(nhan) + f"[vk][ak]concat=n={n + 1}:v=1:a=1[v][a]")
+            f = tmp / f"{ten}_{i}.mp4"
+            chay(["ffmpeg", "-v", "error", "-y", "-ss", f"{a}", "-i", src, "-t", f"{d}",
+                  "-vf", f"fps={fps}", "-af",
+                  f"aresample=48000,aformat=channel_layouts=stereo,"
+                  f"afade=t=in:d=0.04,afade=t=out:st={d - 0.04:.3f}:d=0.04",
+                  "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
+                  "-c:a", "aac", "-b:a", "192k", f])
+            phan.append(f)
+        phan.append(ket)
+        vao = []
+        for f in phan:
+            vao += ["-i", f]
+        noi = "".join(f"[{i}:v][{i}:a]" for i in range(len(phan))) + f"concat=n={len(phan)}:v=1:a=1[v][a]"
         mp4 = out_dir / f"{ten}.mp4"
-        chay(["ffmpeg", "-v", "error", "-y", "-i", src, "-i", ket,
-              "-filter_complex", ";".join(loc), "-map", "[v]", "-map", "[a]",
+        chay(["ffmpeg", "-v", "error", "-y"] + vao + ["-filter_complex", noi, "-map", "[v]", "-map", "[a]",
               "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt", "yuv420p",
               "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", mp4])
         chay(["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", mp4, "-frames:v", "1",
