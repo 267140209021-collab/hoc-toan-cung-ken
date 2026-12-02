@@ -30,7 +30,7 @@ TOI = "#0A1330"        # lòng khung cửa
 O_TOI = "#1A2A5C"      # ô / mặt xúc xắc
 
 # Mốc đầu mỗi chương (giây)
-CHUONG = [0, 22, 60, 92, 114, 156, 214, 236, 278, 314]
+CHUONG = [0, 22, 60, 92, 114, 156, 214, 236, 278, 316]
 
 
 # =====================================================================
@@ -192,7 +192,7 @@ class MontyHall(KenScene):
         self.add(cua, vien, nhan_chon, h1, h2)
         self.am("cach", 0.2)
         self.play(mo_cua(cua[2]), run_time=0.8)
-        self.den(2.0)
+        self.den(3.6)
         hoi = self.dong("ĐỔI hay GIỮ?", -3.0, co=88, mau=VANG, dam=True)
         self.am("pop")
         self.play(FadeIn(hoi, scale=1.3), run_time=0.6)
@@ -335,7 +335,7 @@ class MontyHall(KenScene):
         cau.move_to(UP * 1.0)
         self.play(FadeIn(cau), run_time=0.5)
 
-        self.den(66.5)
+        self.den(68.6)
         nho = the_chu("Biết thêm: kết quả là số CHẴN", XANH, co=36).move_to(UP * -1.0)
         self.play(FadeIn(nho, shift=UP * 0.2), FadeOut(cau), run_time=0.7)
 
@@ -390,7 +390,7 @@ class MontyHall(KenScene):
         self.den(96.8)
         self.play(Write(ct), run_time=1.4)
 
-        self.den(100.5)
+        self.den(104.0)
         v1 = self.dong("lấy B làm vũ trụ mới", -3.1, co=42, mau=XANH, dam=True)
         self.play(FadeIn(v1, shift=UP * 0.2), run_time=0.6)
         nhom_B = VGroup(B, AB, nhan_B)
@@ -402,7 +402,7 @@ class MontyHall(KenScene):
         nhan_AB.scale_to_fit_width(min(nhan_AB.width, AB.width - 0.3)).move_to(AB).set_z_index(1)
         self.play(FadeIn(nhan_AB), run_time=0.5)
 
-        self.den(105.0)
+        self.den(106.8)
         v2 = self.dong("A chiếm bao nhiêu phần?", -3.1, co=42)
         self.play(FadeTransform(v1, v2), run_time=0.6)
         self.den(108.5)
@@ -600,13 +600,13 @@ class MontyHall(KenScene):
         CHON, CON = 23, 76
         self.play(self.tieu_de("6/8 · Một trăm cánh cửa"),
                   LaggedStart(*[FadeIn(c) for c in luoi], lag_ratio=0.01), run_time=1.4)
-        self.den(216.2)
+        self.den(218.0)
         vien = SurroundingRectangle(luoi[CHON], color=VANG, buff=0.05, stroke_width=5)
         n1 = VGroup(chu("cửa bạn chọn:", co=40), MathTex(r"\frac{1}{100}", font_size=60, color=VANG))
         n1.arrange(RIGHT, buff=0.3).move_to(UP * -1.6)
         self.play(Create(vien), luoi[CHON].animate.set_fill(VANG, 0.9), FadeIn(n1), run_time=0.8)
 
-        self.den(220.0)
+        self.den(221.3)
         n2 = self.dong("Người dẫn mở 98 cửa DÊ", -2.9, co=40)
         self.play(FadeIn(n2), run_time=0.5)
         mo = [i for i in range(100) if i not in (CHON, CON)]
@@ -741,7 +741,7 @@ class MontyHall(KenScene):
         ]
         VGroup(*b).arrange(DOWN, buff=0.45).move_to(the_)
         self.play(self.tieu_de("Câu hỏi tiếp theo"), Create(the_), FadeIn(dau), run_time=0.7)
-        for vat, t in zip(b, (294.5, 296.8, 300.0, 302.0)):
+        for vat, t in zip(b, (295.3, 298.2, 302.9, 304.0)):
             self.den(t)
             self.am("pop")
             self.play(FadeIn(vat, shift=UP * 0.2), run_time=0.6)
@@ -750,13 +750,14 @@ class MontyHall(KenScene):
         self.play(FadeIn(hoi, scale=1.5), run_time=0.6)
         self.play(Indicate(hoi, color=VANG, scale_factor=1.2), run_time=1.0)
 
-        self.den(305.5)
+        self.den(307.0)
         sau = self.dong("Video sau mình giải thích.", -2.3, co=36, mau=XAM)
         self.play(FadeIn(sau), run_time=0.6)
-        self.den(308.0)
+        self.den(308.8)
         cta = self.dong("Lúc đầu bạn chọn ĐỔI hay GIỮ?", -3.4, co=42, mau=VANG, dam=True)
         cta2 = self.dong("Bình luận nhé!", -4.3, co=36)
         self.am("pop")
         self.play(FadeIn(cta, shift=UP * 0.2), run_time=0.6)
+        self.den(312.7)
         self.play(FadeIn(cta2), run_time=0.5)
         self.den(CHUONG[9])
