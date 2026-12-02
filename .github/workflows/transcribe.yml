@@ -1,0 +1,37 @@
+name: Phien am giong thu
+
+on:
+  workflow_dispatch:
+    inputs:
+      file:
+        description: "File giọng, ví dụ videos/04_logarit/giong.m4a"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  transcribe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài faster-whisper
+        run: pip install faster-whisper
+      - name: Phiên âm
+        env:
+          FILE: ${{ inputs.file }}
+        run: python tools/phien_am.py "$FILE" "${FILE%.*}_phien_am.json"
+      - name: Đẩy kết quả vào repo
+        env:
+          FILE: ${{ inputs.file }}
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git add "${FILE%.*}_phien_am.json"
+          git commit -m "Phien am tu dong [skip ci]" || echo "khong co thay doi"
+          git pull --rebase origin main
+          git push origin HEAD:main
