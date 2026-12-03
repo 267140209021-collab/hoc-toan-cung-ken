@@ -119,3 +119,49 @@ class KenVideo(KenScene):
 
     def noi_dung(self):
         raise NotImplementedError("Viết nội dung video trong hàm noi_dung()")
+
+
+class KenKhongLoi(KenVideo):
+    """Lớp nền cho video KHÔNG LỜI (không thu giọng): chỉ hình, chữ ngắn và hiệu ứng âm thanh.
+    Không có moc.json; nhịp do self.cho(giay) quyết định. Nhạc nền chọn khi đăng trên Facebook."""
+
+    def setup(self):
+        KenScene.setup(self)
+        self.MOC = {"cau": {}, "het": 0}
+
+    def cho(self, giay):
+        """Dừng cho người xem đọc/nhìn. Quy ước: khoảng 1 giây cho mỗi 4 chữ trên màn hình."""
+        if giay > 1 / 30:
+            self.wait(giay)
+
+    def dem_nguoc(self, n=3, vi_tri=ORIGIN, mau=VANG):
+        """Đồng hồ đếm ngược n giây có tiếng tick (cho người xem tự nghĩ trước khi ra đáp án)."""
+        vong = Circle(radius=0.62, color=mau, stroke_width=7).move_to(vi_tri)
+        so = chu(str(n), co=64, mau=mau, dam=True).move_to(vi_tri)
+        self.play(Create(vong), FadeIn(so), run_time=0.25)
+        for i in range(n, 0, -1):
+            self.am("tick")
+            moi = chu(str(i), co=64, mau=mau, dam=True).move_to(vi_tri)
+            self.remove(so)
+            so = moi
+            self.add(so)
+            self.wait(0.92)
+        self.play(FadeOut(vong), FadeOut(so), run_time=0.2)
+
+    def ket_hoi(self, dong, cong_thuc=None):
+        """Màn kết: câu hỏi cho người xem + nhãn 'Bình luận nhé!'."""
+        self.sang()
+        hoi = khoi(dong, co=58, dam=True).move_to(UP * 3.2)
+        self.hien(hoi)
+        y = 1.0
+        if cong_thuc is not None:
+            ct = tex(cong_thuc, co=60, mau=VANG).move_to(UP * 0.8)
+            self.play(Write(ct), run_time=0.8)
+            y = -1.2
+        self.cho(0.6)
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(UP * y), am="ding")
+        self.cho(2.5)
+
+    def construct(self):
+        self.noi_dung()
+        self.wait(0.8)
