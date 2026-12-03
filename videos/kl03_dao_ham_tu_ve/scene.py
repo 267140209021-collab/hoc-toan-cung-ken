@@ -88,7 +88,7 @@ class DaoHamTuVe(KenKhongLoi):
         self.play(FadeOut(tieu, shift=UP * 0.2), run_time=0.3)
         tieu = khoi(["Đồ thị vừa vẽ ra", "chính là đạo hàm"], co=50, dam=True).move_to(UP * 5.7)
         self.hien(tieu, am=None)
-        dh = tex(r"y'=x^2-1", co=40, mau=VANG).move_to(duoi.c2p(-0.85, 3.3))
+        dh = tex(r"y'=x^2-1", co=40, mau=VANG).move_to(duoi.c2p(0, 2.9)).add_background_rectangle(color=NEN, opacity=1, buff=0.08)
         self.am("bup")
         self.play(Write(dh), run_time=0.7)
         self.cho(2.2)
