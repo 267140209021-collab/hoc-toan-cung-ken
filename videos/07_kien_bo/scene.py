@@ -5,8 +5,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from ken_video import *     # noqa: E402,F403
 
-C = 2.3                          # cạnh hộp trên màn hình
-TAM = np.array([0, 1.0, 0])      # tâm hình trên màn hình
+C = 3.0                          # cạnh hộp trên màn hình
+TAM = np.array([0, 1.2, 0])      # tâm hình trên màn hình
 
 A = np.array([0., 0., 0.])       # con kiến xuất phát
 G = np.array([1., 1., 1.])       # góc đối diện
@@ -107,14 +107,14 @@ class KienBo(KenVideo):
         self.hien(tieu, am="bup", run_time=0.3)
 
         self.den("s03")
-        canh = chu("cạnh = 1 m", co=42, mau=XAM).move_to(DOWN * 2.6)
+        canh = chu("cạnh = 1 m", co=44, mau=XAM).move_to(DOWN * 3.3)
         self.hien(canh, am=None, run_time=0.3)
 
         # Cách 1: theo cạnh
         self.den("s04")
         d1 = self.chay(CANH, XAM, 1.8)
         self.den("s05")
-        k1 = VGroup(chu("Theo cạnh:", co=42), tex("3", co=50)).arrange(RIGHT, buff=0.3).move_to(DOWN * 3.5)
+        k1 = VGroup(chu("Theo cạnh:", co=44), tex("3", co=52)).arrange(RIGHT, buff=0.3).move_to(DOWN * 3.3)
         self.play(FadeOut(canh), run_time=0.2)
         self.hien(k1, am="pop", run_time=0.3)
 
@@ -122,8 +122,8 @@ class KienBo(KenVideo):
         self.den("s07")
         d2 = self.chay(CHEO, XANH, 1.6)
         self.den("s08")
-        k2 = VGroup(chu("Chéo + cạnh:", co=42, mau=XANH), tex(r"\sqrt2+1\approx 2{,}41", co=50, mau=XANH)
-                    ).arrange(RIGHT, buff=0.3).move_to(DOWN * 4.4)
+        k2 = VGroup(chu("Chéo + cạnh:", co=44, mau=XANH), tex(r"\sqrt2+1\approx 2{,}41", co=46, mau=XANH)
+                    ).arrange(RIGHT, buff=0.25).move_to(DOWN * 4.4)
         self.hien(k2, am="ding", run_time=0.3)
 
         self.den("s10")
@@ -154,7 +154,7 @@ class KienBo(KenVideo):
         self.den("s14")
         d3 = self.chay(NGAN, VANG, 1.0)
         self.den("s15")
-        pt = tex(r"\sqrt{2^2+1^2}=\sqrt5\approx 2{,}24", co=54, mau=VANG).move_to(DOWN * 3.4)
+        pt = tex(r"\sqrt{2^2+1^2}=\sqrt5\approx 2{,}24", co=50, mau=VANG).move_to(DOWN * 4.1)
         self.am("ding")
         self.play(Write(pt), run_time=0.9)
 
@@ -173,7 +173,7 @@ class KienBo(KenVideo):
         self.hien(nhan, am=None, run_time=0.3)
 
         self.den("s18")
-        y_ = chu("Nhắm vào giữa cạnh, không nhắm đỉnh", co=42).move_to(DOWN * 3.2)
+        y_ = khoi(["Nhắm vào giữa cạnh,", "không nhắm vào đỉnh"], co=44).move_to(DOWN * 3.0)
         self.hien(y_, am="pop", run_time=0.3)
 
         # Đường chéo lúc nãy khi trải ra là đường gãy
@@ -187,8 +187,8 @@ class KienBo(KenVideo):
         gay = chu("đường gãy", co=46, mau=XANH, dam=True).move_to(UP * 5.7)
         self.hien(gay, am="pop", run_time=0.3)
         self.den("s20")
-        ss = VGroup(chu("đường gãy", co=44, mau=XANH), tex(">", co=50), chu("đoạn thẳng", co=44, mau=VANG)
-                    ).arrange(RIGHT, buff=0.3).move_to(DOWN * 3.4)
+        ss = VGroup(chu("đường gãy", co=46, mau=XANH), tex(">", co=50), chu("đoạn thẳng", co=46, mau=VANG)
+                    ).arrange(RIGHT, buff=0.3).move_to(DOWN * 3.2)
         self.hien(ss, am="bup", run_time=0.3)
 
         # 6 đường ngắn nhất
@@ -216,35 +216,35 @@ class KienBo(KenVideo):
         for m in cac + [d3]:
             m.clear_updaters()
         self.sang()
-        bai = khoi(["Đường ngắn nhất", "trên bề mặt một vật?"], co=52, dam=True).move_to(UP * 4.2)
+        bai = khoi(["Đường ngắn nhất", "trên bề mặt một vật?"], co=52, dam=True).move_to(UP * 3.2)
         self.hien(bai, am="pop")
         self.den("s26", 0.45)
-        b2_ = chu("Trải bề mặt ra phẳng", co=52, mau=VANG, dam=True).move_to(UP * 1.8)
+        b2_ = chu("Trải bề mặt ra phẳng", co=52, mau=VANG, dam=True).move_to(UP * 0.8)
         self.hien(b2_, am="ding")
         self.den("s27")
-        b3 = chu("→ chỉ còn là một đoạn thẳng", co=46).move_to(UP * 0.4)
+        b3 = chu("→ chỉ còn là một đoạn thẳng", co=46).move_to(DOWN * 0.6)
         self.hien(b3, am="pop")
         self.den("s28")
-        b4 = khoi(["Áp dụng cho cả bài", "đường ngắn nhất quanh trụ, nón"], co=40, mau=XAM).move_to(DOWN * 1.6)
+        b4 = khoi(["Áp dụng cho cả bài", "đường ngắn nhất quanh trụ, nón"], co=42, mau=XAM).move_to(DOWN * 2.6)
         self.hien(b4, am=None)
 
         self.den("s29")
         self.sang()
-        can = chu("Cẩn thận!", co=62, mau=DO, dam=True).move_to(UP * 4.0)
+        can = chu("Cẩn thận!", co=64, mau=DO, dam=True).move_to(UP * 2.8)
         self.hien(can, am="bup")
         self.den("s30")
         c2 = khoi(["Hộp chữ nhật: nhiều cách trải,", "mỗi cách một độ dài.", "Phải so sánh!"],
-                  co=44).move_to(UP * 1.4)
+                  co=46).move_to(UP * 0.2)
         self.hien(c2, am="pop")
 
         # Câu hỏi
         self.den("s31")
         self.sang()
-        o = np.array([-2.6, -1.2, 0])
+        o = np.array([-3.1, -1.6, 0])
         ux, uy, uz = np.array([1.35, 0, 0]), np.array([0.55, 0.35, 0]), np.array([0, 1.35, 0])
         a, b, c = 3, 2, 1
         def p(x, y, z):
-            return o + ux * x * 0.9 + uy * y * 0.9 + uz * z * 0.9
+            return o + ux * x * 1.12 + uy * y * 0.9 + uz * z * 0.9
         canh_hop = VGroup()
         for (x1, y1, z1), (x2, y2, z2) in [((0, 0, 0), (a, 0, 0)), ((0, 0, 0), (0, b, 0)), ((0, 0, 0), (0, 0, c)),
                                            ((a, 0, 0), (a, b, 0)), ((a, 0, 0), (a, 0, c)), ((0, b, 0), (a, b, 0)),
@@ -256,9 +256,9 @@ class KienBo(KenVideo):
                           tex("1", co=40).next_to(Line(p(0, 0, 0), p(0, 0, c)), LEFT, buff=0.15))
         hinh = VGroup(canh_hop, nhan_hop, Dot(p(0, 0, 0), radius=0.13, color=LUC),
                       Dot(p(a, b, c), radius=0.13, color=DO))
-        hoi = khoi(["Hộp 3 m × 2 m × 1 m.", "Đường ngắn nhất", "dài bao nhiêu?"], co=50, dam=True
-                   ).move_to(UP * 4.3)
+        hoi = khoi(["Hộp 3 m × 2 m × 1 m.", "Đường ngắn nhất", "dài bao nhiêu?"], co=52, dam=True
+                   ).move_to(UP * 3.6)
         self.hien(hoi)
         self.play(Create(canh_hop), FadeIn(nhan_hop), FadeIn(hinh[2:]), run_time=0.8)
         self.den("s34")
-        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 3.2), am="ding")
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 3.9), am="ding")

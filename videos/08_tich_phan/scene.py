@@ -68,13 +68,13 @@ class TichPhan(KenVideo):
 
     # ---------------------------------------------------------------- mở đầu
     def mo_dau(self):
-        ct = tex(r"V=\pi\int_a^b f^2(x)\,dx", co=64).move_to(UP * 3.6)
+        ct = tex(r"V=\pi\int_a^b f^2(x)\,dx", co=64).move_to(UP * 2.0)
         self.play(Write(ct), run_time=1.0)
         self.den("s01", 0.55)
-        h1 = chu("Vì sao có π?", co=54, mau=VANG, dam=True).move_to(UP * 0.8)
+        h1 = chu("Vì sao có π?", co=54, mau=VANG, dam=True).move_to(DOWN * 0.6)
         self.hien(h1, am="pop", run_time=0.3)
         self.den("s01", 0.75)
-        h2 = chu("Vì sao bình phương?", co=54, mau=VANG, dam=True).move_to(DOWN * 0.6)
+        h2 = chu("Vì sao bình phương?", co=54, mau=VANG, dam=True).move_to(DOWN * 1.8)
         self.hien(h2, am="pop", run_time=0.3)
         self.den("s02")
         self.play(FadeOut(VGroup(h1, h2)), run_time=0.4)
@@ -247,10 +247,10 @@ class TichPhan(KenVideo):
         self.play(ReplacementTransform(pt, pt2), run_time=0.6)
 
         self.den("s19")
-        tp = tex(r"V=\pi\int_{-r}^{r}(r^2-x^2)\,dx", co=50).move_to(DOWN * 2.8)
+        tp = tex(r"V=\pi\int_{-r}^{r}(r^2-x^2)\,dx", co=50).move_to(DOWN * 3.1)
         self.play(FadeOut(khoang), Write(tp), run_time=0.8)
         self.den("s19", 0.45)
-        tp2 = tex(r"=\pi\left(2r^3-\tfrac{2}{3}r^3\right)", co=50).move_to(DOWN * 4.0)
+        tp2 = tex(r"=\pi\left(2r^3-\tfrac{2}{3}r^3\right)", co=50).move_to(DOWN * 4.6)
         self.play(Write(tp2), run_time=0.7)
 
         self.den("s20")
@@ -306,7 +306,7 @@ class TichPhan(KenVideo):
 
         self.den("s25")
         self.play(FadeOut(VGroup(dem, ten_dem, vong)), run_time=0.3)
-        dung = tex(r"V=\pi\int_a^b\left(f^2-g^2\right)dx", co=54, mau=LUC).move_to(DOWN * 1.6)
+        dung = tex(r"V=\pi\int_a^b\left(f^2-g^2\right)dx", co=54, mau=LUC).move_to(DOWN * 1.4)
         self.am("ding")
         self.play(ReplacementTransform(s, dung), run_time=0.7)
         tick = chu("ĐÚNG", co=40, mau=LUC, dam=True).next_to(dung, UP, buff=0.2)
@@ -317,30 +317,31 @@ class TichPhan(KenVideo):
         self.play(Write(sai), run_time=0.8)
         self.den("s26", 0.75)
         gach = Cross(sai, stroke_color=DO, stroke_width=7)
-        chu_sai = chu("SAI", co=40, mau=DO, dam=True).next_to(sai, UP, buff=0.2)
+        chu_sai = chu("SAI", co=40, mau=DO, dam=True).next_to(sai, DOWN, buff=0.2)
         self.am("bup")
         self.play(Create(gach), FadeIn(chu_sai), run_time=0.4)
 
         self.den("s28")
         self.sang()
-        vd = khoi(["Thử: f = 2, g = 1", "trên đoạn [0; 1]"], co=50, dam=True).move_to(UP * 4.6)
+        vd = khoi(["Thử: f = 2, g = 1", "trên đoạn [0; 1]"], co=54, dam=True).move_to(UP * 4.0)
         self.hien(vd)
         self.den("s28", 0.5)
-        d = tex(r"\pi\int_0^1(4-1)\,dx=3\pi", co=56, mau=LUC).move_to(UP * 1.8)
+        d = tex(r"\pi\int_0^1(4-1)\,dx=3\pi", co=56, mau=LUC).move_to(UP * 1.4)
         self.play(Write(d), run_time=0.7)
         self.den("s28", 0.8)
-        s_ = tex(r"\pi\int_0^1(2-1)^2\,dx=\pi", co=56, mau=DO).move_to(UP * 0.0)
+        s_ = tex(r"\pi\int_0^1(2-1)^2\,dx=\pi", co=56, mau=DO).move_to(DOWN * 1.2)
         self.play(Write(s_), run_time=0.6)
 
     # ---------------------------------------------------------------- kết
     def ket(self):
         self.den("s29")
         self.sang()
-        hoi = khoi(["Quay quanh Ox miền giới hạn bởi"], co=44, dam=True).move_to(UP * 4.6)
-        ct = tex(r"y=\sqrt{x},\ y=0,\ 0\le x\le 4", co=52, mau=VANG).move_to(UP * 3.2)
-        h2 = chu("Thể tích bằng bao nhiêu?", co=52, dam=True).move_to(UP * 1.7)
+        hoi = khoi(["Quay quanh trục Ox", "miền giới hạn bởi"], co=52, dam=True).move_to(UP * 3.6)
+        ct = VGroup(tex(r"y=\sqrt{x},\ y=0", co=56, mau=VANG),
+                    tex(r"0\le x\le 4", co=56, mau=VANG)).arrange(DOWN, buff=0.3).move_to(UP * 1.2)
+        h2 = chu("Thể tích bằng bao nhiêu?", co=52, dam=True).move_to(DOWN * 0.8)
         self.hien(hoi, am=None)
         self.play(Write(ct), run_time=0.8)
         self.hien(h2, am="bup")
         self.den("s30")
-        self.hien(the("Bình luận đáp án nhé!", VANG, co=54).move_to(DOWN * 0.6), am="ding")
+        self.hien(the("Bình luận đáp án nhé!", VANG, co=54).move_to(DOWN * 2.6), am="ding")

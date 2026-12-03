@@ -7,8 +7,8 @@ from ken_video import *     # noqa: E402,F403
 
 
 # ------------------------------------------------------------ hình trụ trải ra
-R_TRU, H_TRU = 0.95, 2.6
-TAM_TRU = np.array([0, 1.2, 0])   # điểm giữa đáy (mặt trước)
+R_TRU, H_TRU = 1.1, 3.0
+TAM_TRU = np.array([0, 0.7, 0])   # điểm giữa đáy (mặt trước)
 NGHIENG = 0.30                    # độ dẹt khi nhìn từ trên xuống
 
 
@@ -51,7 +51,7 @@ def ve_tru(t, nhan_vang=0.0):
 
 
 # ------------------------------------------------------------ hình nón và hình quạt
-L_NON = 2.1                       # đường sinh của hình nón vẽ ở trên
+L_NON = 2.6                       # đường sinh của hình nón vẽ ở trên
 DINH_NON = np.array([0, 5.4, 0])
 L_QUAT = 2.5
 TAM_QUAT = np.array([0, 0.3, 0])
@@ -160,7 +160,7 @@ class TraiHinh(KenVideo):
         self.play(FadeOut(nhan), run_time=0.2)
         b = TAM_QUAT + L_QUAT * np.array([np.cos(-PI / 2 - 0.4 * PI), np.sin(-PI / 2 - 0.4 * PI), 0])
         l_q = tex("l", co=48, mau=VANG).move_to((TAM_QUAT + b) / 2 + UP * 0.35 + LEFT * 0.1)
-        l_n = tex("l", co=44, mau=VANG).move_to(DINH_NON + DOWN * 0.9 + RIGHT * 0.75)
+        l_n = tex("l", co=44, mau=VANG).move_to(DINH_NON + DOWN * 1.2 + RIGHT * 0.85)
         self.am("pop")
         self.play(FadeIn(l_q), FadeIn(l_n), run_time=0.4)
         self.den("s07", 0.5)
@@ -178,10 +178,10 @@ class TraiHinh(KenVideo):
         self.play(Indicate(cung_t, color=VANG), run_time=0.6)
 
         self.den("s09")
-        ct1 = tex(r"S=\tfrac12\cdot l\cdot 2\pi r", co=54).move_to(DOWN * 3.7)
+        ct1 = tex(r"S=\tfrac12\cdot l\cdot 2\pi r", co=54).move_to(DOWN * 4.1)
         self.play(Write(ct1), run_time=0.9)
         self.den("s10")
-        ct2 = tex(r"S_{xq}=\pi r l", co=64, mau=VANG).move_to(DOWN * 3.7)
+        ct2 = tex(r"S_{xq}=\pi r l", co=64, mau=VANG).move_to(DOWN * 4.1)
         self.am("ding")
         self.play(ReplacementTransform(ct1, ct2), run_time=0.6)
         khung = SurroundingRectangle(ct2, color=VANG, buff=0.2, corner_radius=0.1)
@@ -279,8 +279,8 @@ class TraiHinh(KenVideo):
 
         self.den("s23")
         self.sang()
-        R = 1.8
-        O = UP * 1.6
+        R = 2.1
+        O = UP * 1.9
         cau = Circle(radius=R, color=TRANG, stroke_width=4, fill_color=XANH, fill_opacity=0.25).move_to(O)
         tru = VGroup(Line(O + [-R, -R, 0], O + [-R, R, 0]), Line(O + [R, -R, 0], O + [R, R, 0]),
                      Ellipse(width=2 * R, height=0.6).move_to(O + UP * R),
@@ -294,7 +294,7 @@ class TraiHinh(KenVideo):
 
         self.den("s24")
         mui = VGroup()
-        for z in (-1.5, -1.0, 1.0, 1.5):
+        for z in (-1.8, -1.2, 1.2, 1.8):
             x = np.sqrt(R ** 2 - z ** 2)
             for d in (-1, 1):
                 mui.add(Arrow(O + [d * x, z, 0], O + [d * R, z, 0], buff=0, color=TRANG,
@@ -304,21 +304,21 @@ class TraiHinh(KenVideo):
         self.play(FadeOut(mui), run_time=0.3)
 
         self.den("s25")
-        z1, z2 = -0.25, 0.25
+        z1, z2 = -0.3, 0.3
         dai1 = self.dai(z1, z2, LUC)
         self.am("pop")
         self.play(Create(dai1), run_time=0.5)
-        g1 = chu("gần xích đạo: gần như giữ nguyên", co=38, mau=LUC).move_to(DOWN * 1.9)
+        g1 = chu("gần xích đạo: gần như giữ nguyên", co=40, mau=LUC).move_to(DOWN * 1.9)
         self.hien(g1, am=None, run_time=0.3)
 
         self.den("s26")
-        dai2 = self.dai(1.25, 1.65, DO)
+        dai2 = self.dai(1.5, 1.95, DO)
         self.am("pop")
         self.play(Create(dai2), run_time=0.5)
-        g2 = chu("gần cực: vòng nhỏ lại (co ngang)", co=38, mau=DO).move_to(DOWN * 2.8)
+        g2 = chu("gần cực: vòng nhỏ lại (co ngang)", co=40, mau=DO).move_to(DOWN * 2.8)
         self.hien(g2, am=None, run_time=0.3)
         self.den("s26", 0.45)
-        g3 = chu("nhưng dải nghiêng, dài ra (giãn dọc)", co=38, mau=DO).move_to(DOWN * 3.6)
+        g3 = chu("nhưng dải nghiêng, dài ra (giãn dọc)", co=40, mau=DO).move_to(DOWN * 3.6)
         self.hien(g3, am=None, run_time=0.3)
         self.den("s26", 0.8)
         g4 = chu("→ bù trừ vừa đúng", co=44, mau=VANG, dam=True).move_to(DOWN * 4.5)
@@ -368,8 +368,8 @@ class TraiHinh(KenVideo):
 
         self.den("s30")
         self.sang()
-        hoi = khoi(["Nón có r = 4 cm, l = 6 cm.", "Trải ra, hình quạt", "có góc bao nhiêu độ?"],
-                   co=52, dam=True).move_to(UP * 2.6)
+        hoi = khoi(["Nón: r = 4 cm, l = 6 cm.", "Trải ra, hình quạt", "có góc bao nhiêu độ?"],
+                   co=54, dam=True).move_to(UP * 1.8)
         self.hien(hoi)
         self.den("s31")
-        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 0.6), am="ding")
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 1.4), am="ding")
