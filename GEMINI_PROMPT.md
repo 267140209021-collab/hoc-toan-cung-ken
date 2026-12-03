@@ -144,3 +144,19 @@ Nếu tôi gửi lỗi từ GitHub Actions, hãy sửa scene.py và trả lại 
 ---
 
 **Chủ đề video:** [VIẾT CHỦ ĐỀ Ở ĐÂY, ví dụ: "Vì sao thể tích khối tròn xoay là pi nhân tích phân f bình phương", khoảng 2 phút 30 giây]
+
+---
+
+## Phụ lục: video KHÔNG LỜI (không thu giọng)
+
+Khi tôi ghi "video không lời", chỉ trả về **2 khối**: `scene.py` và `meta.json` (không có loi.txt).
+
+- Dùng lớp `KenKhongLoi` thay cho `KenVideo`: `class TenLop(KenKhongLoi):` và viết `def noi_dung(self):` như bình thường.
+- Không có `self.den(...)`. Nhịp do `self.cho(giay)` quyết định: khoảng **1 giây cho mỗi 4 chữ** trên màn hình, thêm 1–2 giây ở chỗ cần nhìn kỹ.
+- Hàm riêng: `self.dem_nguoc(3, vi_tri=DOWN * 0.3)` (đồng hồ đếm ngược có tiếng tick, cho người xem tự nghĩ); `self.ket_hoi(["dòng 1", "dòng 2"], r"công thức tùy chọn")` (màn kết có "Bình luận nhé!").
+- Các hàm khác (`hien`, `am`, `sang`, `chu`, `khoi`, `tex`, `the`) dùng y như trên.
+- Dài 30–45 giây. Chữ trên màn hình thật ngắn (tối đa khoảng 6 chữ một dòng), để hình tự nói.
+- Cấu trúc: câu đố hoặc câu hỏi gây tò mò → (đếm ngược) → hình động giải thích → kết luận đóng khung → `ket_hoi`.
+- Nội dung xếp quanh giữa màn hình (y từ khoảng 4,5 tới −4,5), không dồn hết lên nửa trên.
+- meta.json thêm dòng `"khong_giong": true`.
+- Mẫu tham khảo trong repo: `videos/kl01_tong_lap_phuong/scene.py` (hình 2D), `videos/kl02_the_tich_chop/scene.py` (hình 3D tự xoay), `videos/kl03_dao_ham_tu_ve/scene.py` (đồ thị, tiếp tuyến chạy).

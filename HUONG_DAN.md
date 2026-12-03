@@ -44,6 +44,13 @@ Máy sẽ tự: đổi định dạng giọng → phiên âm → căn từng câ
   - `TEN_final_cover.png`: ảnh bìa tạm (lấy từ một khung hình)
 - Ảnh kiểm tra cũng được lưu trong thư mục `previews/` của repo: `TEN_final_dense_1.png`, `_2`, `_3`… mỗi ảnh là các khung hình cách nhau 2 giây. Mở ra xem nhanh chữ có đè nhau, có tràn ra ngoài không.
 
+## Video không lời (không cần thu)
+
+1. Dán `GEMINI_PROMPT.md` vào Gemini, cuối cùng ghi: "**Video không lời**: [chủ đề]". Nếu Gemini cần mẫu, dán thêm một file `scene.py` trong các thư mục `videos/kl01_...`, `kl02_...`, `kl03_...`.
+2. Tạo thư mục `videos/klNN_ten` như Bước 3, chỉ tải lên **2 file**: `scene.py`, `meta.json` (có dòng `"khong_giong": true`).
+3. Bấm **Lam video (1 nut)** như Bước 4. Máy tự bỏ qua phần giọng.
+4. Khi đăng Reels: chọn nhạc nền trong thư viện nhạc của Facebook.
+
 ## Khi có lỗi (dấu ❌ đỏ)
 
 1. Bấm vào lần chạy lỗi → bấm vào bước có dấu ❌ → kéo xuống cuối, chép khoảng 30 dòng cuối.
