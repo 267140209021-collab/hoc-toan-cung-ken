@@ -39,7 +39,7 @@ jobs:
           VIDEO: ${{ inputs.video }}
         run: |
           cd "$VIDEO"
-          GOC=$(ls giong.* 2>/dev/null | grep -v -E 'giong\.flac$' | head -1 || true)
+          GOC=$(ls giong.mp3 giong.m4a giong.wav giong.aac giong.ogg giong.MP3 giong.M4A 2>/dev/null | head -1 || true)
           if [ -n "$GOC" ]; then
             echo "Dùng file giọng: $GOC"
             ffmpeg -v error -y -i "$GOC" -ac 1 -c:a flac giong.flac
