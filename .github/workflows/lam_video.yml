@@ -93,8 +93,10 @@ jobs:
             if [ -f "$VIDEO/$f" ]; then git add "$VIDEO/$f"; fi
           done
           git commit -m "Lam video tu dong: $VIDEO [skip ci]" || echo "khong co thay doi"
-          git pull --rebase --autostash origin main
-          git push origin HEAD:main
+          for i in 1 2 3 4 5; do
+            git pull --rebase --autostash origin main && git push origin HEAD:main && break
+            sleep $((RANDOM % 10 + 5))
+          done
 
       - name: 6. Lưu video để tải về
         if: always()
