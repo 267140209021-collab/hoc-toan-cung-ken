@@ -6,9 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from ken_video import *     # noqa: E402,F403
 
-S = 1.55                       # nửa cạnh hộp
+S = 1.95                       # nửa cạnh hộp
 NGHIENG = 0.42                 # góc nhìn từ trên xuống (rad)
-TAM = UP * 0.9                 # tâm hình trên màn hình
+TAM = UP * 0.6                 # tâm hình trên màn hình
 P = np.array([S, S, S])        # đỉnh chung của 3 hình chóp
 
 # Đáy của 3 chóp = 3 mặt hộp KHÔNG chứa đỉnh P (x = -S, y = -S, z = -S)
@@ -55,9 +55,9 @@ class TheTichChop(KenKhongLoi):
         self.sang_day = ValueTracker(0.0)  # làm sáng các đáy
 
         # ---------- Câu hỏi mở đầu ----------
-        ct = tex(r"V=\tfrac{1}{3}\,S\cdot h", co=70).move_to(UP * 3.2)
+        ct = tex(r"V=\tfrac{1}{3}\,S\cdot h", co=70).move_to(UP * 2.0)
         self.play(Write(ct), run_time=0.9)
-        hoi = chu("1/3 ở đâu ra?", co=64, mau=VANG, dam=True).move_to(UP * 0.8)
+        hoi = chu("1/3 ở đâu ra?", co=64, mau=VANG, dam=True).move_to(DOWN * 0.4)
         self.hien(hoi, am="bup")
         self.cho(2.0)
         self.sang()
@@ -143,7 +143,7 @@ class TheTichChop(KenKhongLoi):
 
         if do_chop > 0.01:
             for k in ("x", "y", "z"):
-                dich = HUONG[k] * 1.25 * tach
+                dich = HUONG[k] * 1.1 * tach
                 for loai, dinh in mat_chop(k):
                     pts = [chieu(np.array(v) + dich, goc) for v in dinh]
                     sau = np.mean([s for _, s in pts])

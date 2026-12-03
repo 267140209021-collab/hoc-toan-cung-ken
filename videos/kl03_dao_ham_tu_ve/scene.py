@@ -43,8 +43,10 @@ class DaoHamTuVe(KenKhongLoi):
             tren.c2p(x.get_value(), f(x.get_value())),
             duoi.c2p(x.get_value(), df(x.get_value())),
             color=XAM, stroke_width=2, dash_length=0.12))
+        giua = (x0 + x1) / 2
         nhan = always_redraw(lambda: chu("dốc " + so(df(x.get_value())), co=36, mau=VANG)
-                             .next_to(duoi.c2p(x.get_value(), df(x.get_value())), UP + RIGHT, buff=0.12))
+                             .next_to(duoi.c2p(x.get_value(), df(x.get_value())),
+                                      UP + (RIGHT if x.get_value() < giua else LEFT), buff=0.12))
         vet = TracedPath(cham_duoi.get_center, stroke_color=VANG, stroke_width=6)
         self.add(noi, vet)
         self.am("pop")
@@ -69,7 +71,7 @@ class DaoHamTuVe(KenKhongLoi):
         df = lambda t: t ** 2 - 1               # noqa: E731
         tren, duoi = self.dung_truc([-2.2, 2.2, 1], [-1.6, 1.6, 1], [-1.4, 3.9, 1])
         do_thi = tren.plot(f, x_range=[-2.2, 2.2], color=TRANG, stroke_width=5)
-        ten = tex(r"y=\tfrac{x^3}{3}-x", co=36, mau=TRANG).move_to(tren.c2p(1.45, 1.45))
+        ten = tex(r"y=\tfrac{x^3}{3}-x", co=36, mau=TRANG).move_to(tren.c2p(-1.25, 1.45))
         self.play(Create(tren), Create(duoi), run_time=0.6)
         self.play(Create(do_thi), FadeIn(ten), run_time=0.9)
         cu = self.luot(f, df, tren, duoi, -2.2, [-1, 1], 2.2, toc=0.75)
@@ -86,7 +88,7 @@ class DaoHamTuVe(KenKhongLoi):
         self.play(FadeOut(tieu, shift=UP * 0.2), run_time=0.3)
         tieu = khoi(["Đồ thị vừa vẽ ra", "chính là đạo hàm"], co=50, dam=True).move_to(UP * 5.7)
         self.hien(tieu, am=None)
-        dh = tex(r"y'=x^2-1", co=40, mau=VANG).move_to(duoi.c2p(1.35, 3.3))
+        dh = tex(r"y'=x^2-1", co=40, mau=VANG).move_to(duoi.c2p(-1.3, 3.3))
         self.am("bup")
         self.play(Write(dh), run_time=0.7)
         self.cho(2.2)

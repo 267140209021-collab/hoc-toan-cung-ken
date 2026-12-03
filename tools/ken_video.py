@@ -151,13 +151,13 @@ class KenKhongLoi(KenVideo):
     def ket_hoi(self, dong, cong_thuc=None):
         """Màn kết: câu hỏi cho người xem + nhãn 'Bình luận nhé!'."""
         self.sang()
-        hoi = khoi(dong, co=58, dam=True).move_to(UP * 3.2)
+        hoi = khoi(dong, co=58, dam=True).move_to(UP * 2.6)
         self.hien(hoi)
-        y = 1.0
+        y = 0.2
         if cong_thuc is not None:
-            ct = tex(cong_thuc, co=60, mau=VANG).move_to(UP * 0.8)
+            ct = tex(cong_thuc, co=60, mau=VANG).move_to(UP * 0.2)
             self.play(Write(ct), run_time=0.8)
-            y = -1.2
+            y = -1.8
         self.cho(0.6)
         self.hien(the("Bình luận nhé!", VANG, co=56).move_to(UP * y), am="ding")
         self.cho(2.5)

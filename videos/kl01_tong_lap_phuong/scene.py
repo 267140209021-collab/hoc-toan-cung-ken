@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from ken_video import *     # noqa: E402,F403
 
 U = 0.66                         # 1 ô = 0,66 đơn vị màn hình; hình vuông 10 ô rộng 6,6
-GOC = np.array([-3.0, -3.3, 0])  # góc dưới trái của hình vuông lớn
+GOC = np.array([-3.0, -2.6, 0])  # góc dưới trái của hình vuông lớn
 MAU_K = {1: VANG, 2: XANH, 3: LUC, 4: DO}
 
 
@@ -54,15 +54,15 @@ class TongLapPhuong(KenKhongLoi):
 
     def noi_dung(self):
         # ---------- Câu đố mở đầu ----------
-        de = tex(r"1^3+2^3+3^3+4^3=\,?", co=62).move_to(UP * 5.5)
+        de = tex(r"1^3+2^3+3^3+4^3=\,?", co=62).move_to(UP * 4.2)
         self.play(Write(de), run_time=0.8)
-        so = tex(r"1+8+27+64", co=54, mau=XANH).move_to(UP * 3.6)
+        so = tex(r"1+8+27+64", co=54, mau=XANH).move_to(UP * 2.4)
         self.hien(so)
-        self.dem_nguoc(3, vi_tri=UP * 1.0)
+        self.dem_nguoc(3, vi_tri=DOWN * 0.3)
         kq = tex(r"=100=10^2", co=62, mau=VANG).next_to(so, DOWN, buff=0.5)
         self.am("ding")
         self.play(Write(kq), run_time=0.6)
-        nghi = khoi(["Trùng hợp?", "Hay có lý do?"], co=56, dam=True).move_to(DOWN * 2.6)
+        nghi = khoi(["Trùng hợp?", "Hay có lý do?"], co=56, dam=True).move_to(DOWN * 1.9)
         self.hien(nghi, am="bup")
         self.cho(1.6)
 
@@ -85,7 +85,7 @@ class TongLapPhuong(KenKhongLoi):
                 self.am("pop")
                 self.play(FadeIn(tam, scale=0.4), run_time=0.32 if k < 4 else 0.24)
             if k == 2:
-                ghi = chu("1 tấm bị cắt đôi", co=36, mau=XANH).move_to(UP * 3.85)
+                ghi = chu("1 tấm bị cắt đôi", co=40, mau=XANH).move_to(DOWN * 3.5)
                 self.hien(ghi, am=None, run_time=0.35)
                 self.play(*[Indicate(r, color=TRANG, scale_factor=1.08) for r in nhom[-1]], run_time=0.7)
                 self.play(FadeOut(ghi), run_time=0.25)
@@ -101,21 +101,22 @@ class TongLapPhuong(KenKhongLoi):
         self.play(GrowFromCenter(ngoac), Write(canh), run_time=0.7)
         self.cho(1.4)
 
-        ket = tex(r"1^3+2^3+3^3+4^3=(1+2+3+4)^2", co=50, mau=TRANG).move_to(DOWN * 4.4)
+        ket = VGroup(tex(r"1^3+2^3+3^3+4^3", co=50),
+                     tex(r"=(1+2+3+4)^2", co=50, mau=VANG)).arrange(DOWN, buff=0.3).move_to(DOWN * 4.0)
         self.am("bup")
         self.play(Write(ket), run_time=1.0)
         self.cho(2.2)
 
         # ---------- Tổng quát ----------
         self.sang()
-        tq1 = chu("Đúng với mọi n", co=56, dam=True).move_to(UP * 4.4)
-        tq2 = tex(r"1^3+2^3+\dots+n^3", co=56).move_to(UP * 2.4)
-        tq3 = tex(r"=(1+2+\dots+n)^2", co=56, mau=VANG).move_to(UP * 0.9)
+        tq1 = chu("Đúng với mọi n", co=56, dam=True).move_to(UP * 3.4)
+        tq2 = tex(r"1^3+2^3+\dots+n^3", co=56).move_to(UP * 1.6)
+        tq3 = tex(r"=(1+2+\dots+n)^2", co=56, mau=VANG).move_to(UP * 0.1)
         self.hien(tq1, am=None)
         self.play(Write(tq2), run_time=0.7)
         self.am("ding")
         self.play(Write(tq3), run_time=0.7)
-        mo_rong = khoi(["Mỗi dải chữ L luôn có", "diện tích đúng bằng k³"], co=42, mau=XAM).move_to(DOWN * 1.6)
+        mo_rong = khoi(["Mỗi dải chữ L luôn có", "diện tích đúng bằng k³"], co=42, mau=XAM).move_to(DOWN * 2.0)
         self.hien(mo_rong, am=None)
         self.cho(2.6)
 
