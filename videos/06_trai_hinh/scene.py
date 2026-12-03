@@ -102,10 +102,9 @@ class TraiHinh(KenVideo):
 
         self.den("s02")
         self.am("sot")
-        self.play(t.animate.set_value(1.0), run_time=1.3, rate_func=smooth)
-        self.play(FadeOut(hoi), run_time=0.2)
         dap = chu("Hình chữ nhật!", co=58, mau=VANG, dam=True).move_to(UP * 5.6)
-        self.hien(dap, am="ding", run_time=0.3)
+        self.play(t.animate.set_value(1.0), FadeOut(hoi), run_time=0.9, rate_func=smooth)
+        self.hien(dap, am="ding", run_time=0.25)
 
         self.den("s03")
         hcn = Rectangle(width=TAU * R_TRU, height=H_TRU).move_to(TAM_TRU + UP * H_TRU / 2)
