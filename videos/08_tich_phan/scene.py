@@ -297,7 +297,7 @@ class TichPhan(KenVideo):
                      Circle(radius=RN, color=DO, stroke_width=5, fill_color=NEN, fill_opacity=1)
                      ).move_to(DOWN * 1.9)
         self.play(TransformFromCopy(vong, dem), run_time=0.6)
-        ten_dem = chu("vòng đệm", co=42, mau=VANG, dam=True).next_to(dem, LEFT, buff=0.25)
+        ten_dem = chu("vòng đệm", co=42, mau=VANG, dam=True).next_to(dem, RIGHT, buff=0.3)
         self.hien(ten_dem, am="pop", run_time=0.3)
 
         self.den("s24")

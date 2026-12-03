@@ -123,7 +123,8 @@ class KienBo(KenVideo):
         d2 = self.chay(CHEO, XANH, 1.6)
         self.den("s08")
         k2 = VGroup(chu("Chéo + cạnh:", co=44, mau=XANH), tex(r"\sqrt2+1\approx 2{,}41", co=46, mau=XANH)
-                    ).arrange(RIGHT, buff=0.25).move_to(DOWN * 4.4)
+                    ).arrange(RIGHT, buff=0.25)
+        k2.scale_to_fit_width(min(k2.width, 7.6)).move_to(DOWN * 4.4)
         self.hien(k2, am="ding", run_time=0.3)
 
         self.den("s10")
