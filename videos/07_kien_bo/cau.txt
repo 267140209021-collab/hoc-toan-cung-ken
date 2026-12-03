@@ -1,0 +1,34 @@
+Một con kiến đứng ở một góc của khối lập phương, muốn bò tới góc đối diện xa nhất, chỉ được bò trên mặt hộp.
+Đường nào ngắn nhất?
+Giả sử cạnh hộp bằng một mét.
+Cách đầu tiên ai cũng nghĩ tới là bò dọc theo các cạnh.
+Phải đi qua ba cạnh, tổng cộng ba mét.
+Cách thứ hai thông minh hơn.
+Bò chéo qua một mặt, hết căn hai mét, tức khoảng một phẩy bốn mét, rồi bò thêm một cạnh nữa.
+Tổng cộng khoảng hai phẩy bốn mét, ngắn hơn hẳn.
+Nhiều người dừng ở đây và nghĩ đó là đáp án.
+Nhưng vẫn còn đường ngắn hơn.
+Mẹo là thế này: con kiến bò trên hai mặt kề nhau, vậy hãy trải hai mặt đó ra phẳng.
+Hai hình vuông nằm cạnh nhau tạo thành một hình chữ nhật dài hai mét, rộng một mét.
+Điểm xuất phát và điểm đích nằm ở hai góc đối diện của hình chữ nhật này.
+Trên mặt phẳng, đường ngắn nhất giữa hai điểm là đoạn thẳng.
+Theo Pi ta go, đoạn thẳng đó dài căn của hai bình phương cộng một bình phương, tức là căn năm mét, khoảng hai phẩy hai bốn mét.
+Giờ gấp hai mặt lại thành hộp.
+Đoạn thẳng trở thành một đường gấp khúc, cắt cạnh chung đúng tại trung điểm.
+Nghĩa là con kiến không nên đi về phía một đỉnh nào cả, mà phải nhắm thẳng vào giữa cạnh.
+Đường đi qua đường chéo một mặt lúc nãy, khi trải ra, là một đường gãy.
+Đường gãy thì luôn dài hơn đoạn thẳng nối cùng hai đầu.
+Đó là lý do nó thua.
+Còn có bao nhiêu đường ngắn nhất như vậy?
+Từ góc xuất phát có ba mặt, mỗi mặt có thể đi tiếp sang hai mặt kề.
+Vậy có tất cả sáu đường, dài bằng nhau, đều bằng căn năm.
+Bài toán này dạy một ý rất quan trọng trong hình học không gian.
+Khi phải tìm đường ngắn nhất trên bề mặt một vật, đừng nhìn trong không gian, hãy trải bề mặt đó ra phẳng.
+Trên mặt phẳng, mọi thứ quy về một đoạn thẳng.
+Đây cũng chính là cách giải các bài toán tìm đường đi ngắn nhất quanh hình trụ, hình nón trong đề thi.
+Nhưng cẩn thận.
+Với hộp chữ nhật có ba cạnh khác nhau, có nhiều cách trải, mỗi cách cho một độ dài khác nhau, và bạn phải so sánh để chọn cách ngắn nhất.
+Câu hỏi cho bạn: một chiếc hộp dài ba mét, rộng hai mét, cao một mét.
+Con kiến bò từ một góc tới góc đối diện xa nhất.
+Đường ngắn nhất dài bao nhiêu?
+Bình luận nhé!
