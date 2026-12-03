@@ -71,3 +71,41 @@ Lỗi hay gặp:
 - `tools/am/`: các hiệu ứng âm thanh tự tạo (không vi phạm bản quyền)
 - `videos/_mau/`: thư mục mẫu để chép
 - `videos/04_logarit`, `videos/05_so_e`: hai video đã làm, xem để học cách viết
+
+## Dùng lệnh trên laptop (Windows, không bắt buộc)
+
+Cài một lần, mở **PowerShell**:
+
+```powershell
+winget install --id GitHub.cli
+winget install --id Git.Git
+gh auth login          # chọn GitHub.com → HTTPS → Login with a web browser
+gh repo clone 267140209021-collab/hoc-toan-cung-ken
+cd hoc-toan-cung-ken
+```
+
+Làm video mới (ví dụ thư mục `06_the_tich`):
+
+```powershell
+git pull
+mkdir videos\06_the_tich
+# chép giong.mp3, loi.txt, scene.py, meta.json vào videos\06_the_tich
+git add videos\06_the_tich
+git commit -m "Video 6"
+git push
+gh workflow run lam_video.yml -f video=videos/06_the_tich -f chat_luong=final -f phien_am_lai=0
+gh run watch            # chọn lần chạy vừa bấm, đợi xong
+gh run download -n video -D tai_ve    # video nằm trong thư mục tai_ve
+git pull                # lấy ảnh kiểm tra trong previews\
+```
+
+Sửa scene.py rồi dựng lại (không phiên âm lại):
+
+```powershell
+git add videos\06_the_tich\scene.py
+git commit -m "Sửa video 6"
+git push
+gh workflow run lam_video.yml -f video=videos/06_the_tich -f chat_luong=final
+```
+
+Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
