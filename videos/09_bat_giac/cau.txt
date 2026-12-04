@@ -1,0 +1,27 @@
+Đề thi thử của Sở Cao Bằng có một câu xác suất mà nhìn qua ai cũng thấy rối.
+Cho một bát giác đều, gắn ngẫu nhiên tám số từ chín đến mười sáu vào tám đỉnh, mỗi đỉnh một số.
+Chọn ngẫu nhiên một tam giác có ba đỉnh là đỉnh của bát giác.
+Tính xác suất để tam giác đó vuông, đồng thời ba số trên ba đỉnh lập thành một cấp số cộng.
+Nghe thì có vẻ phải xét từng cách gắn số, từng tam giác, rất nhiều trường hợp.
+Nhưng mấu chốt nằm ở một câu hỏi: hình dạng của tam giác có liên quan gì đến các con số không?
+Không hề.
+Số được gắn ngẫu nhiên, nên dù bạn chọn tam giác nào, ba số trên nó cũng chỉ là ba số bất kỳ trong tám số.
+Hai điều kiện tách rời nhau, và xác suất cần tìm bằng tích của hai xác suất.
+Phần một, tam giác vuông.
+Bát giác đều nội tiếp một đường tròn, mà tam giác nội tiếp đường tròn là tam giác vuông khi và chỉ khi nó có một cạnh là đường kính.
+Tám đỉnh ghép thành bốn đường kính.
+Với mỗi đường kính, chọn đỉnh thứ ba trong sáu đỉnh còn lại, được sáu tam giác vuông.
+Tổng cộng hai mươi bốn tam giác vuông, trong năm mươi sáu tam giác có thể chọn.
+Xác suất là hai mươi bốn trên năm mươi sáu, tức ba phần bảy.
+Phần hai, cấp số cộng.
+Ba số lập cấp số cộng khi số ở giữa là trung bình cộng của hai số kia, tức là tổng số nhỏ nhất và số lớn nhất phải chẵn.
+Nghĩa là hai số đó phải cùng chẵn hoặc cùng lẻ, và khi đó số ở giữa được xác định duy nhất.
+Từ chín đến mười sáu có bốn số chẵn và bốn số lẻ.
+Chọn hai số chẵn có sáu cách, chọn hai số lẻ cũng có sáu cách, tổng cộng mười hai bộ ba lập cấp số cộng, trong năm mươi sáu bộ ba có thể.
+Xác suất là mười hai trên năm mươi sáu, tức ba phần mười bốn.
+Nhân lại, ba phần bảy nhân ba phần mười bốn bằng chín phần chín mươi tám.
+Vậy m cộng n bằng một trăm linh bảy.
+Bài này dạy một điều rất quan trọng: trước khi đếm, hãy hỏi các điều kiện có phụ thuộc nhau không.
+Nếu chúng độc lập, một bài to sẽ tách thành hai bài nhỏ, mỗi bài chỉ mất vài giây.
+Câu hỏi cho bạn: chọn ngẫu nhiên ba đỉnh của một lục giác đều, xác suất để được một tam giác vuông là bao nhiêu?
+Bình luận nhé!

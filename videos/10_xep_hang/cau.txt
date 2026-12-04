@@ -1,0 +1,26 @@
+Đề khảo sát học sinh giỏi lớp mười hai vừa ra có một câu xếp hàng nghe rất đơn giản.
+Ba bạn nam và bảy bạn nữ xếp thành một hàng ngang, trong các bạn nữ có ba bạn Hồng, Huệ, Lan.
+Tính xác suất để mỗi bạn nam đều đứng giữa hai bạn nữ, đồng thời ba bạn Hồng, Huệ, Lan luôn đứng cạnh nhau.
+Không gian mẫu thì dễ: mười người xếp hàng có mười giai thừa cách, hơn ba triệu sáu trăm nghìn cách.
+Cái khó là có hai điều kiện, làm cái nào trước.
+Nếu xếp nam trước rồi chen nữ vào, bạn sẽ rối ngay.
+Mẹo là xếp nữ trước, vì các bạn nữ là bộ khung của cả hàng.
+Đầu tiên, buộc ba bạn Hồng, Huệ, Lan lại thành một khối.
+Trong khối, ba bạn đổi chỗ cho nhau được ba giai thừa, tức sáu cách.
+Giờ ta có khối đó cùng bốn bạn nữ còn lại, tổng cộng năm đơn vị, xếp thành hàng có năm giai thừa, tức một trăm hai mươi cách.
+Tiếp theo là các bạn nam.
+Mỗi bạn nam phải đứng giữa hai bạn nữ, nghĩa là không được đứng ở hai đầu hàng, và hai bạn nam không được đứng cạnh nhau.
+Vậy mỗi bạn nam phải vào một khe giữa hai đơn vị nữ, mỗi khe nhiều nhất một bạn.
+Năm đơn vị tạo ra bốn khe ở giữa.
+Nhưng còn một cái bẫy.
+Bạn nam có được chen vào giữa khối Hồng, Huệ, Lan không?
+Không, vì như thế ba bạn không còn đứng cạnh nhau.
+Đó chính là lý do ta buộc khối trước: các khe bên trong khối đã bị khóa lại.
+Chọn ba khe trong bốn khe cho ba bạn nam, có tính thứ tự, được bốn nhân ba nhân hai, bằng hai mươi bốn cách.
+Nhân tất cả lại, sáu nhân một trăm hai mươi nhân hai mươi bốn, bằng mười bảy nghìn hai trăm tám mươi cách.
+Chia cho mười giai thừa, xác suất bằng đúng một phần hai trăm mười.
+Bài học ở đây là: khi có một nhóm phải đứng cạnh nhau, hãy buộc nhóm đó thành một khối trước.
+Khi có người phải đứng xen kẽ, hãy xếp bộ khung trước rồi chèn vào khe.
+Làm đúng thứ tự, hai điều kiện tưởng đá nhau lại tự khớp.
+Câu hỏi cho bạn: nếu bỏ điều kiện Hồng, Huệ, Lan đứng cạnh nhau, chỉ giữ điều kiện mỗi bạn nam đứng giữa hai bạn nữ, thì xác suất bằng bao nhiêu?
+Bình luận nhé!
