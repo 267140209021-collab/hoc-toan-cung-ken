@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from ken_video import *     # noqa: E402,F403
 
 HONG = "#FF8FB8"
-BK = 0.34
+BK = 0.32
 
 
 def nguoi(loai, ten=""):
@@ -18,7 +18,7 @@ def nguoi(loai, ten=""):
         c.set_stroke(VANG, width=6)
     g = VGroup(c)
     if ten:
-        g.add(chu(ten, co=28, mau=VANG if loai == "hhl" else XAM).next_to(c, DOWN, buff=0.1))
+        g.add(chu(ten, co=22, mau=VANG if loai == "hhl" else XAM).next_to(c, DOWN, buff=0.1))
     return g
 
 
@@ -154,11 +154,11 @@ class XepHang(KenVideo):
 
         # khe
         self.den("s13")
-        self.play(FadeOut(VGroup(g1, g2)), *self.dat_dv(self.don_vi, Y, buff=1.52), run_time=0.6)
+        self.play(FadeOut(VGroup(g1, g2)), *self.dat_dv(self.don_vi, Y, buff=1.34), run_time=0.6)
         khe = VGroup()
         for i in range(4):
             x = (self.don_vi[i].get_right()[0] + self.don_vi[i + 1].get_left()[0]) / 2
-            khe.add(RoundedRectangle(width=0.8, height=0.95, corner_radius=0.12, color=LUC,
+            khe.add(RoundedRectangle(width=0.7, height=0.9, corner_radius=0.12, color=LUC,
                                      stroke_width=4).move_to([x, Y + 0.05, 0]))
         self.am("pop")
         self.play(LaggedStart(*[Create(k) for k in khe], lag_ratio=0.15), run_time=0.8)
@@ -226,7 +226,7 @@ class XepHang(KenVideo):
         self.hien(b1, am="pop")
         self.den("s23")
         b2 = VGroup(chu("Người đứng xen kẽ", co=52, dam=True),
-                    chu("→ xếp khung, chèn vào khe", co=52, mau=VANG)).arrange(DOWN, buff=0.25).move_to(UP * 0.8)
+                    chu("→ xếp khung, chèn khe", co=52, mau=VANG)).arrange(DOWN, buff=0.25).move_to(UP * 0.8)
         self.hien(b2, am="pop")
         self.den("s24")
         b3 = khoi(["Đúng thứ tự:", "hai điều kiện tự khớp"], co=46, mau=XAM).move_to(DOWN * 1.8)
@@ -234,7 +234,7 @@ class XepHang(KenVideo):
 
         self.den("s25")
         self.sang()
-        hoi = khoi(["Bỏ điều kiện Hồng, Huệ, Lan", "đứng cạnh nhau.", "Chỉ cần mỗi nam",
+        hoi = khoi(["Bỏ điều kiện", "Hồng, Huệ, Lan cạnh nhau.", "Chỉ cần mỗi nam",
                     "đứng giữa hai nữ.", "Xác suất bằng bao nhiêu?"], co=54, dam=True).move_to(UP * 2.0)
         self.hien(hoi, am="bup")
         self.den("s26")

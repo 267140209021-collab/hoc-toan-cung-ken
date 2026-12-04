@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
 from ken_video import *     # noqa: E402,F403
 
 R = 3.0
-O = UP * 1.3
+O = UP * 0.9
 
 
 def dinh(k, o=O, r=R):
@@ -174,14 +174,14 @@ class BatGiac(KenVideo):
         self.hien(chan, am="pop", run_time=0.3)
 
         self.den("s18")
-        hang_c = VGroup(*[chu(str(n), co=64, dam=True) for n in (10, 12, 14, 16)]).arrange(RIGHT, buff=1.0)
-        hang_l = VGroup(*[chu(str(n), co=64, dam=True) for n in (9, 11, 13, 15)]).arrange(RIGHT, buff=1.0)
+        hang_c = VGroup(*[chu(str(n), co=64, dam=True) for n in (10, 12, 14, 16)]).arrange(RIGHT, buff=0.8)
+        hang_l = VGroup(*[chu(str(n), co=64, dam=True) for n in (9, 11, 13, 15)]).arrange(RIGHT, buff=0.8)
         nc = chu("chẵn", co=46, mau=XANH)
         nl = chu("lẻ", co=46, mau=LUC)
-        hang_c.move_to(DOWN * 0.2 + RIGHT * 0.6)
-        hang_l.move_to(DOWN * 2.4 + RIGHT * 0.6)
-        nc.next_to(hang_c, LEFT, buff=0.5)
-        nl.next_to(hang_l, LEFT, buff=0.5)
+        hang_c.move_to(DOWN * 0.2 + RIGHT * 0.7)
+        hang_l.move_to(DOWN * 2.4 + RIGHT * 0.7)
+        nc.next_to(hang_c, LEFT, buff=0.4)
+        nl.next_to(hang_l, LEFT, buff=0.4)
         self.hien(VGroup(hang_c, nc), am="pop", run_time=0.4)
         self.hien(VGroup(hang_l, nl), am="pop", run_time=0.4)
         # ví dụ: 10 và 16 → 13 ở giữa
