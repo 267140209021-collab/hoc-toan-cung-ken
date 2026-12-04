@@ -185,7 +185,7 @@ class CuaHang(KenVideo):
         self.hien(th1, am="pop", run_time=0.3)
         self.vao([2, 2, 2, 0, 4], 0.6)
         self.den("s17")
-        f1 = tex(r"5", r"\cdot", r"C_5^3", r"\cdot", r"4^2", co=58).move_to(DOWN * 2.2)
+        f1 = MathTex(r"5", r"\cdot", r"C_5^3", r"\cdot", r"4^2", font_size=58 * 1.9, color=TRANG).move_to(DOWN * 2.2)
         self.play(Write(f1[0]), Indicate(ch[2], color=VANG), run_time=0.5)
         self.den("s17", 0.35)
         self.play(Write(f1[1:3]), *[Indicate(self.k[j], color=TRANG) for j in range(3)], run_time=0.5)
