@@ -58,12 +58,12 @@ class BatGiac(KenVideo):
         self.play(Create(tg), run_time=0.6)
 
         self.den("s04")
-        d1 = chu("1. tam giác vuông", co=48, mau=VANG, dam=True).move_to(DOWN * 3.0)
-        d2 = chu("2. ba số lập cấp số cộng", co=48, mau=VANG, dam=True).move_to(DOWN * 3.9)
+        d1 = chu("1. tam giác vuông", co=48, mau=VANG, dam=True).move_to(DOWN * 3.6)
+        d2 = chu("2. ba số lập cấp số cộng", co=48, mau=VANG, dam=True).move_to(DOWN * 4.5)
         self.hien(d1, am="pop", run_time=0.4)
         self.den("s04", 0.55)
         self.hien(d2, am="pop", run_time=0.4)
-        hoi = tex(r"P=\frac{m}{n},\ m+n=\,?", co=52).move_to(DOWN * 5.3)
+        hoi = tex(r"P=\frac{m}{n},\ m+n=\,?", co=52).move_to(DOWN * 5.7)
         self.play(Write(hoi), run_time=0.6)
 
         # ---------------------------------------------------------------- rối
@@ -80,7 +80,7 @@ class BatGiac(KenVideo):
         cau = khoi(["Hình dạng tam giác", "có liên quan đến các số?"], co=46, dam=True).move_to(UP * 5.7)
         self.hien(cau, am="bup")
         self.den("s07")
-        khong = chu("Không hề!", co=70, mau=DO, dam=True).move_to(DOWN * 3.4)
+        khong = chu("Không hề!", co=70, mau=DO, dam=True).move_to(DOWN * 4.0)
         self.hien(khong, am="bup", run_time=0.3)
 
         self.den("s08")
@@ -90,12 +90,12 @@ class BatGiac(KenVideo):
             self.am("tick")
             self.play(Transform(nhan, nhan_so(so)), run_time=0.4)
             self.wait(0.15)
-        g = chu("tam giác giữ nguyên, số thay đổi", co=44, mau=XAM).move_to(DOWN * 3.4)
+        g = chu("tam giác giữ nguyên, số thay đổi", co=44, mau=XAM).move_to(DOWN * 4.0)
         self.hien(g, am=None, run_time=0.3)
 
         self.den("s09")
         self.play(FadeOut(g), run_time=0.2)
-        tich = tex(r"P=P_1\cdot P_2", co=76, mau=VANG).move_to(DOWN * 3.9)
+        tich = tex(r"P=P_1\cdot P_2", co=76, mau=VANG).move_to(DOWN * 4.4)
         self.am("ding")
         self.play(Write(tich), run_time=0.7)
         self.play(Create(SurroundingRectangle(tich, color=VANG, buff=0.2, corner_radius=0.1)), run_time=0.4)
