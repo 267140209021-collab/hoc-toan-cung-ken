@@ -1,7 +1,22 @@
 {
-  "scene": "BatGiac",
-  "title": "Bát giác đều gắn số: tam giác vuông và cấp số cộng",
-  "caption": "Câu xác suất đề thi thử Sở Cao Bằng: bát giác đều gắn số 9 đến 16, chọn tam giác vuông có ba số lập cấp số cộng. Nhìn rối nhưng thật ra là hai bài nhỏ. Chọn 3 đỉnh lục giác đều, xác suất được tam giác vuông là bao nhiêu?",
-  "hashtags": ["#HọcToánCùngKen", "#XácSuất", "#Toán12", "#ÔnThiTHPT", "#2K9"],
-  "giong": "giong.flac"
+ "scene": "BatGiac",
+ "title": "Bát giác đều gắn số: tam giác vuông và cấp số cộng",
+ "caption": "Câu xác suất đề thi thử Sở Cao Bằng: bát giác đều gắn số 9 đến 16, chọn tam giác vuông có ba số lập cấp số cộng. Nhìn rối nhưng thật ra là hai bài nhỏ. Chọn 3 đỉnh lục giác đều, xác suất được tam giác vuông là bao nhiêu?",
+ "hashtags": [
+  "#HọcToánCùngKen",
+  "#XácSuất",
+  "#Toán12",
+  "#ÔnThiTHPT",
+  "#2K9"
+ ],
+ "giong": "giong.flac",
+ "bia": {
+  "nho": "Đề thi thử Sở Cao Bằng",
+  "dong": [
+   "Tam giác vuông",
+   "và ba số lập [[cấp số cộng]]"
+  ],
+  "hoi": "Xác suất bằng bao nhiêu?",
+  "giay": 44
+ }
 }

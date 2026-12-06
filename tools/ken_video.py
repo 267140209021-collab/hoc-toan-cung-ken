@@ -15,6 +15,8 @@ Thời gian: moc.json (do workflow tự tạo từ giọng thu) cho mỗi câu "
 """
 
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -37,6 +39,7 @@ Y_DUOI = -6.5
 def tex(s, co=60, mau=TRANG):
     """Công thức LaTeX (chỉ ký hiệu toán, KHÔNG viết tiếng Việt trong này).
     MathTex trông nhỏ hơn Text cùng cỡ ~2 lần nên nhân 1,9; tự thu nhỏ nếu quá rộng."""
+    s = re.sub(r"(?<=\d),(?=\d)", "{,}", s)      # 4,5 -> 4{,}5 (dấu thập phân kiểu Việt)
     t = MathTex(s, font_size=co * 1.9, color=mau)
     if t.width > 7.8:
         t.scale_to_fit_width(7.8)
@@ -56,6 +59,39 @@ def khoi(dong, co=46, mau=TRANG, dam=False, buff=0.22):
     return VGroup(*[chu(d, co=co, mau=mau, dam=dam) for d in dong]).arrange(DOWN, buff=buff)
 
 
+def hang(*mobs, buff=0.2, rong=7.6):
+    """Xếp nhiều đối tượng (chữ + công thức) thành một hàng ngang, tự thu nhỏ nếu rộng quá lề."""
+    g = VGroup(*mobs).arrange(RIGHT, buff=buff)
+    if g.width > rong:
+        g.scale_to_fit_width(rong)
+    return g
+
+
+def so(x, le=2):
+    """Số thập phân kiểu Việt cho chữ thường: so(2.5) -> '2,5'; so(76.528, 2) -> '76,53'."""
+    return so_vn(x, le)
+
+
+# ------------------------------------------------------------------ kiểm tra bố cục tự động
+LOAI_CHU = (Text, MarkupText, SingleStringMathTex)
+CO_TOI_THIEU = 30          # chữ thường nhỏ hơn cỡ này khó đọc trên điện thoại
+CO_TOI_THIEU_TEX = 55      # MathTex (cỡ thật = co * 1.9)
+
+
+def _ten(m):
+    if isinstance(m, (Text, MarkupText)):
+        s = m.text
+    else:
+        s = getattr(m, "tex_string", "") or "công thức"
+    s = " ".join(str(s).split())
+    return (s[:34] + "…") if len(s) > 35 else s
+
+
+def _do_dam(m):
+    ds = m.family_members_with_points()[:4] or [m]
+    return max(max(x.get_fill_opacity(), x.get_stroke_opacity()) for x in ds)
+
+
 def cung(a, b, nhan, mau=VANG, co=34):
     """Mũi tên cong có nhãn nối hai điểm (vd. '×2' giữa hai số)."""
     m = CurvedArrow(a + UP * 0.5, b + UP * 0.5, angle=-PI / 2.2, color=mau,
@@ -70,7 +106,92 @@ class KenVideo(KenScene):
     def setup(self):
         super().setup()
         thu_muc = Path(sys.modules[self.__class__.__module__].__file__).resolve().parent
+        self.THU_MUC = thu_muc
         self.MOC = json.loads((thu_muc / "moc.json").read_text(encoding="utf-8"))
+        self._khoi_tao_bao_cao()
+
+    # ---------- báo cáo bố cục ----------
+    def _khoi_tao_bao_cao(self):
+        self._cau_hien = "mở đầu"
+        self._loi = []
+        self._da_bao = set()
+
+    def _bao(self, khoa, dong):
+        if khoa in self._da_bao:
+            return
+        self._da_bao.add(khoa)
+        self._loi.append(f"{self._cau_hien} ({self.renderer.time:.1f}s) {dong}")
+
+    def _gom_chu(self, mob, out):
+        if isinstance(mob, LOAI_CHU):
+            out.append(mob)
+            return
+        for c in mob.submobjects:
+            self._gom_chu(c, out)
+
+    def kiem_tra_bo_cuc(self):
+        """Tự soát chữ/công thức đang hiện: tràn mép, đè nhau, quá nhỏ. Ghi vào báo cáo."""
+        ds = []
+        for m in self.mobjects:
+            self._gom_chu(m, ds)
+        ds = [m for m in ds if m.has_points() or m.family_members_with_points()]
+        ds = [m for m in ds if _do_dam(m) > 0.3 and m.width > 0.05]
+        tam = self.camera.frame.get_center()
+        k = self.camera.frame.width / config.frame_width
+        hop = []
+        for m in ds:
+            l, r = m.get_left()[0], m.get_right()[0]
+            d, t = m.get_bottom()[1], m.get_top()[1]
+            hop.append((m, l, r, d, t))
+            ten = _ten(m)
+            # tràn
+            lx, ly = (X_LE + 0.15) * k, (Y_TREN + 0.2) * k
+            ra = []
+            if l < tam[0] - lx: ra.append(f"trái {tam[0] - lx - l:.2f}")
+            if r > tam[0] + lx: ra.append(f"phải {r - tam[0] - lx:.2f}")
+            if t > tam[1] + ly: ra.append(f"trên {t - tam[1] - ly:.2f}")
+            if d < tam[1] - ly: ra.append(f"dưới {tam[1] - ly - d:.2f}")
+            if ra:
+                self._bao(("tran", ten), f"TRÀN VÙNG AN TOÀN ({', '.join(ra)}): \"{ten}\" — x[{l:.2f};{r:.2f}] y[{d:.2f};{t:.2f}]")
+            # quá nhỏ
+            co = getattr(m, "font_size", None)
+            if co:
+                co = co / k
+                toi_thieu = CO_TOI_THIEU if isinstance(m, (Text, MarkupText)) else CO_TOI_THIEU_TEX
+                if co < toi_thieu and m.width > 0.6:
+                    goc = co if isinstance(m, (Text, MarkupText)) else co / 1.9
+                    self._bao(("nho", ten), f"CHỮ NHỎ (cỡ ~{goc:.0f}): \"{ten}\"")
+        # đè nhau
+        for i in range(len(hop)):
+            a, al, ar, ad, at = hop[i]
+            for j in range(i + 1, len(hop)):
+                b, bl, br, bd, bt = hop[j]
+                w = min(ar, br) - max(al, bl) - 0.04
+                h = min(at, bt) - max(ad, bd) - 0.04
+                if w > 0.02 and h > 0.02:
+                    nho = min((ar - al) * (at - ad), (br - bl) * (bt - bd)) or 1
+                    if w * h > 0.03 * nho:
+                        ta, tb = _ten(a), _ten(b)
+                        khoa = ("de",) + tuple(sorted((ta, tb)))
+                        self._bao(khoa, f"ĐÈ NHAU (chồng {w:.2f}×{h:.2f}): \"{ta}\" y[{ad:.2f};{at:.2f}]  với  \"{tb}\" y[{bd:.2f};{bt:.2f}]")
+
+    def play(self, *args, **kwargs):
+        super().play(*args, **kwargs)
+        try:
+            self.kiem_tra_bo_cuc()
+        except Exception as e:      # không bao giờ để việc soát làm hỏng video
+            print("[bao cao] lỗi khi soát:", e)
+
+    def ghi_bao_cao(self):
+        ten = self.THU_MUC.name
+        cl = "draft" if NHAP else "final"
+        dist = self.THU_MUC.parents[1] / "dist"
+        dist.mkdir(exist_ok=True)
+        dong = [f"BÁO CÁO BỐ CỤC: {ten} ({cl})",
+                "Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.", ""]
+        dong += self._loi or ["Không phát hiện lỗi bố cục."]
+        (dist / f"{ten}_{cl}_bao_cao.txt").write_text("\n".join(dong) + "\n", encoding="utf-8")
+        print("\n".join(dong))
 
     # ---------- thời gian ----------
     def gio(self, k, phan=0.0):
@@ -86,6 +207,10 @@ class KenVideo(KenScene):
             self.wait(dt)
         elif dt < -0.05:
             print(f"[tre nhip] {k} {phan}: mốc {t:.1f}s nhưng đã ở {self.renderer.time:.2f}s")
+            if -dt > 0.3:
+                self._loi.append(f"{k} TRỄ NHỊP {-dt:.1f}s: hình của câu {k} (phần {phan}) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó")
+        if isinstance(k, str):
+            self._cau_hien = k if not phan else f"{k}+{phan:g}"
 
     # ---------- âm thanh ----------
     def am(self, ten, tre=0.0):
@@ -114,8 +239,11 @@ class KenVideo(KenScene):
 
     # ---------- khung chạy ----------
     def construct(self):
-        self.noi_dung()
-        self.wait(max(0.1, self.MOC["het"] - self.renderer.time))
+        try:
+            self.noi_dung()
+            self.wait(max(0.1, self.MOC["het"] - self.renderer.time))
+        finally:
+            self.ghi_bao_cao()
 
     def noi_dung(self):
         raise NotImplementedError("Viết nội dung video trong hàm noi_dung()")
@@ -127,7 +255,9 @@ class KenKhongLoi(KenVideo):
 
     def setup(self):
         KenScene.setup(self)
+        self.THU_MUC = Path(sys.modules[self.__class__.__module__].__file__).resolve().parent
         self.MOC = {"cau": {}, "het": 0}
+        self._khoi_tao_bao_cao()
 
     def cho(self, giay):
         """Dừng cho người xem đọc/nhìn. Quy ước: khoảng 1 giây cho mỗi 4 chữ trên màn hình."""
@@ -163,5 +293,8 @@ class KenKhongLoi(KenVideo):
         self.cho(2.5)
 
     def construct(self):
-        self.noi_dung()
-        self.wait(0.8)
+        try:
+            self.noi_dung()
+            self.wait(0.8)
+        finally:
+            self.ghi_bao_cao()

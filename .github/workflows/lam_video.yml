@@ -79,13 +79,24 @@ jobs:
           if [ "$CL" = "final" ]; then FLAG="--final"; fi
           python tools/build.py "$VIDEO" $FLAG
 
+      - name: 4b. Ảnh bìa (chỉ bản final)
+        if: inputs.chat_luong == 'final'
+        continue-on-error: true
+        env:
+          VIDEO: ${{ inputs.video }}
+        run: |
+          pip install -q playwright
+          TEN=$(basename "$VIDEO")
+          python -m playwright install chromium >/dev/null 2>&1 || true
+          python tools/lam_bia.py "$VIDEO" "dist/${TEN}_final.mp4" "dist/${TEN}_bia.png"
+
       - name: 5. Lưu mốc thời gian và ảnh kiểm tra vào repo
         if: always()
         env:
           VIDEO: ${{ inputs.video }}
         run: |
           mkdir -p previews
-          cp dist/*.png previews/ 2>/dev/null || true
+          cp dist/*.png dist/*_bao_cao.txt previews/ 2>/dev/null || true
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add previews
