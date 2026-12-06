@@ -116,3 +116,9 @@ gh workflow run lam_video.yml -f video=videos/06_the_tich -f chat_luong=final
 ```
 
 Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
+
+## Báo cáo bố cục và ảnh bìa tự động (12/2026)
+
+- Mỗi lần bấm **Lam video (1 nut)**, máy tự soát chữ đè nhau, tràn mép, chữ quá nhỏ, hình trễ nhịp và ghi vào `previews/<thư_mục>_draft_bao_cao.txt` (hoặc `_final_bao_cao.txt`).
+  Khi nhờ Gemini sửa, gửi file báo cáo này **trước**, sau đó mới gửi ảnh `dense`. Báo cáo ghi "Không phát hiện lỗi bố cục." là đạt.
+- Bản **final** tự làm ảnh bìa `previews/<thư_mục>_bia.png` (cũng có trong mục tải về). Nội dung bìa khai trong `meta.json`, mục `"bia"` (xem GEMINI_PROMPT.md).
