@@ -2,4 +2,3 @@ BÁO CÁO BỐ CỤC: 15_xsden (final)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
 s20 (67.1s) CHỮ NHỎ (cỡ ~29): "P(\overline{K_1} \cap M) = 0{,}2 \…"
-s24 (83.0s) TRÀN VÙNG AN TOÀN (dưới 0.17): "0,80 → 0,85" — x[-1.67;1.67] y[-6.87;-6.37]
