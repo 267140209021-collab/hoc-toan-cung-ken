@@ -1,8 +1,4 @@
 BÁO CÁO BỐ CỤC: 17_sutbong (final)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-s16 (46.4s) ĐÈ NHAU (chồng 1.78×0.38): "\tan\alpha = \frac{7{,}32}{x + \fr…" y[-3.47;-1.03]  với  "16,32 m" y[-1.57;-1.14]
-s16 (47.2s) TRÀN VÙNG AN TOÀN (dưới 0.08): "= 2\sqrt{146{,}88}" — x[-2.39;2.39] y[-6.78;-5.69]
 s19 TRỄ NHỊP 0.3s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s19 (55.5s) CHỮ NHỎ (cỡ ~28): "Tiếp điểm M → góc sút lớn nhất (16…"
-s21 (62.1s) CHỮ NHỎ (cỡ ~28): "đứng cách biên ngang bao nhiêu mét?"
