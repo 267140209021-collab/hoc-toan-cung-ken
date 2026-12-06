@@ -1,0 +1,7 @@
+- Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Tiêu đề ở y ≈ 5,8; hình minh họa quanh y ≈ 2; chữ/công thức từ y ≈ -1 xuống -5.
+- Xếp các dòng công thức bằng .next_to(dòng_trên, DOWN, buff=0.4) thay vì đặt tọa độ cứng, để không chồng nhau.
+- Chữ + công thức trên cùng một hàng: dùng hang(...).
+- Số thập phân: trong tex viết 4,5 (tự đổi thành 4{,}5); trong chữ thường dùng so(4.5).
+- Công thức dài: tách 2 dòng. Hình minh họa đủ lớn (rộng 5,5–7 đơn vị).
+- Màu chữ phụ không dùng màu quá tối; nội dung trên màn hình phải khớp lời nói.
+- Sau mỗi lần dựng: đọc previews/<thư_mục>_draft_bao_cao.txt và sửa hết lỗi trong đó trước.

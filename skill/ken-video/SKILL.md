@@ -134,6 +134,12 @@ Văn người: "Dùng định lý cos thì ra căn, đạo hàm mệt lắm. Nh�
 - Nhìn ảnh để sửa cả cái báo cáo không đo được: khoảng trống lớn, hình nhỏ, chữ chìm màu, nhãn đè đường, khung đứng yên lâu, cảnh giống slide.
 - Gửi lại TOÀN BỘ scene.py trong một khung code + danh sách ngắn những gì đã sửa.
 
+**Sửa lỗi dựng (khi người dùng gửi khối "❌ DỰNG LỖI" từ trang Summary).**
+- Đọc dòng `scene.py:SỐ` trong khối lỗi để biết dòng hỏng, đối chiếu mục "LỖI KỸ THUẬT HAY GẶP" trong GOI_GEMINI.txt.
+- Nếu người dùng chưa gửi scene.py hiện tại thì xin trước, không sửa theo trí nhớ.
+- Sửa đúng nguyên nhân, rà cả file xem còn chỗ nào cùng kiểu lỗi, rồi gửi lại TOÀN BỘ scene.py.
+- Báo cáo có "HIỆU ỨNG LỖI" hoặc "LỖI LATEX": video vẫn ra nhưng chỗ đó hỏng, sửa như lỗi dựng.
+
 **Caption.** 1–3 câu, nói thẳng bài toán/kết quả và một câu hỏi. Không văn mẫu, không "Bạn có biết", không "Cùng khám phá", không dồn emoji. Kèm 4–5 hashtag như mẫu.
 
 **Khi người dùng chê.** Không cãi, không xin lỗi dài dòng. Hỏi lại nếu chưa rõ chê chỗ nào, rồi sửa đúng chỗ đó.
@@ -155,3 +161,4 @@ Hình:
 - [ ] Dữ kiện gắn lên hình; công thức biến đổi liên tục, không xóa-viết lại.
 - [ ] Không quá 3 dòng chữ cùng lúc; hình to; nửa dưới không trống.
 - [ ] Không tràn, không đè, chữ đủ to; không khung đứng yên > 4 giây.
+- [ ] Không có lỗi nào trong mục "LỖI KỸ THUẬT HAY GẶP": không tiếng Việt/ký tự lạ trong LaTeX, không FadeIn lên hình always_redraw, biến dùng chung lưu vào self.

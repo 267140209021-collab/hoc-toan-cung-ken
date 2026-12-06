@@ -1,0 +1,7 @@
+- `FadeIn`/`Create`/`Write` lên hình `always_redraw` (hoặc có updater) từng làm dừng video ("zip() argument 2 is shorter"). Thư viện nay tự xử lý, nhưng tốt nhất: đặt giá trị ValueTracker TRƯỚC khi tạo hình, rồi `self.add(hinh_tu_ve)` và chỉ FadeIn phần tĩnh.
+- Tiếng Việt trong `\text{}` hoặc ký tự lạ (①, ⇔, →, ≥ gõ thẳng) trong MathTex/tex làm LaTeX lỗi. Thư viện tự bỏ dấu để không dừng video, nhưng chữ sẽ mất dấu: chữ tiếng Việt phải dùng `chu(...)`, ký hiệu dùng lệnh LaTeX (`\Leftrightarrow`, `\to`, `\ge`).
+- Trong `always_redraw` chỉ dùng `chu(...)`, không dùng `tex(...)`/MathTex (rất chậm, dễ lỗi).
+- `TransformMatchingTex` chỉ khớp đẹp khi hai công thức tách thành cùng các mảnh (`MathTex(r"a", r"=", r"b")`).
+- Gọi `self.den("sNN")` đúng thứ tự tăng dần; tổng run_time giữa hai câu phải ngắn hơn thời gian câu đó, nếu không báo cáo ghi TRỄ NHỊP.
+- Không tham chiếu biến của hàm khác (mỗi cảnh là một hàm): cần dùng lại thì lưu vào `self.ten_bien`.
+- Báo cáo có dòng "HIỆU ỨNG LỖI" hoặc "LỖI LATEX": video vẫn ra nhưng chỗ đó xấu, phải sửa code dòng tương ứng.

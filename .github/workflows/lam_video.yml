@@ -153,7 +153,8 @@ jobs:
         run: |
           FLAG=""
           if [ "$CL" = "final" ]; then FLAG="--final"; fi
-          python tools/build.py "$VIDEO" $FLAG
+          set -o pipefail
+          python tools/build.py "$VIDEO" $FLAG 2>&1 | tee build_log.txt
 
       - name: 4b. Ảnh bìa (chỉ bản final)
         if: env.CL == 'final'
@@ -186,12 +187,20 @@ jobs:
           {
             echo "## ${TEN} (${CL})"
             echo ""
-            echo "Tải video, ảnh bìa, caption: kéo xuống mục **Artifacts** → **video-${TEN}**."
+            echo "Tải video, ảnh bìa, caption: trang **Releases** của repo (mục ${TEN})."
             echo ""
             echo "### Báo cáo bố cục (copy gửi Gemini nếu có lỗi)"
             echo '```'
             cat "previews/${TEN}_${CL}_bao_cao.txt" 2>/dev/null || echo "Không có báo cáo (có thể bước dựng bị lỗi, xem log bước 4)."
             echo '```'
+            if [ ! -f "dist/${TEN}_${CL}.mp4" ] && [ -f build_log.txt ]; then
+              echo "### ❌ DỰNG LỖI — copy khối dưới gửi Gemini (kèm scene.py) để sửa"
+              echo '```'
+              grep -E "scene\.py:[0-9]+|❱|Error|Exception" build_log.txt | grep -v "site-packages" | tail -15
+              echo "----- 25 dòng cuối -----"
+              tail -25 build_log.txt | sed 's/[╭╰│─╮╯]//g'
+              echo '```'
+            fi
             echo "### Ảnh kiểm tra"
             for f in "previews/${TEN}_${CL}"_dense*.png "previews/${TEN}_bia.png"; do
               if [ -f "$f" ]; then B=$(basename "$f"); echo "- [$B](${URL}/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$B"))"; fi

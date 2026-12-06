@@ -145,3 +145,17 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 - Upload đủ file là máy tự dựng **bản final** 1080×1920 + ảnh bìa + caption, không cần bấm Run workflow.
 - Video xong nằm ở trang **Releases** của repo, mỗi video một mục.
 - Chỉ muốn bản nháp nhanh để soát: ghi chữ `nhap` trong lời commit.
+
+## TỰ XỬ LÝ LỖI (khi không có Claude)
+
+| Hiện tượng | Làm gì |
+|---|---|
+| Lượt chạy ✖ đỏ, video không có trong Releases | Mở lượt chạy → **Summary** → copy khối **❌ DỰNG LỖI** + nội dung `scene.py` gửi Gemini (skill ken-video) → dán scene.py mới → Commit. |
+| Báo cáo có TRÀN / ĐÈ NHAU / CHỮ NHỎ / TRỄ NHỊP / HIỆU ỨNG LỖI / LỖI LATEX | Copy báo cáo trong Summary + ảnh preview gửi Gemini → dán scene.py mới → Commit. |
+| Hình lệch tiếng nhiều giây, nhiều câu dồn vào một chỗ | Phiên âm hỏng: Actions → Run workflow → điền thư mục, `phien_am_lai` = `1`. Nếu vẫn lệch: kiểm tra loi.txt có khớp lời đọc thật không (đọc thêm/bớt câu), sửa loi.txt rồi chạy lại với `phien_am_lai` = `1`. |
+| Upload báo "file quá 25 MB" | Đổi wav → mp3 bằng Audacity (File → Export Audio → MP3). |
+| Upload 2 thư mục mà chỉ thấy 1 video | Thư mục kia thiếu `scene.py` hoặc `meta.json`. Bổ sung là tự chạy. |
+| Báo "Không thấy file âm thanh" | Thư mục chưa có file .mp3/.m4a/.wav. |
+| Muốn dựng lại một video bất kỳ | Actions → **Lam video (1 nut)** → Run workflow → điền `videos/<tên>` → `final`. |
+
+Sửa thư viện `tools/ken_video.py` xong thì chạy `python tools/tao_goi_gemini.py` để cập nhật GOI_GEMINI.txt, rồi tải file mới lên skill ken-video.
