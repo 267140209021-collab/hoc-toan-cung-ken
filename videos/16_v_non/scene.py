@@ -297,10 +297,12 @@ class BeNonNuoc(KenVideo):
 
         self.den("s22")
         self.play(FadeOut(self.nhom_mat), run_time=0.25)
+        self.h_tr.set_value(0.65)
         khung_v2, thanh_v2, nhan_v2 = self._tao_thanh_toc_do(self.h_tr, y_tam=-4.65)
         self.nhom_v2 = VGroup(khung_v2, thanh_v2, nhan_v2)
-        self.h_tr.set_value(0.65)
-        self.play(FadeIn(khung_v2), FadeIn(thanh_v2), FadeIn(nhan_v2), run_time=0.35)
+        # thanh/nhãn tự vẽ lại theo h nên thêm thẳng, chỉ hiện dần khung
+        self.add(thanh_v2, nhan_v2)
+        self.play(FadeIn(khung_v2), run_time=0.35)
         self.play(self.h_tr.animate.set_value(3.5), rate_func=rush_from, run_time=1.8)
 
     # ---------- s23 - s26: Thay số, đáp số & câu hỏi biến thể ----------
