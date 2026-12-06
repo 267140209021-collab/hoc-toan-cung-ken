@@ -1,0 +1,6 @@
+BÁO CÁO BỐ CỤC: 09_bat_giac (final)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s14+0.6 (51.4s) TRÀN VÙNG AN TOÀN (dưới 0.13): "trongtổng" — x[-3.03;-0.23] y[-6.83;-6.19]
+s14+0.6 (51.4s) TRÀN VÙNG AN TOÀN (dưới 0.30): "C_8^3=56" — x[0.02;3.03] y[-7.00;-6.01]
+s18 (65.8s) TRÀN VÙNG AN TOÀN (trái 0.05): "chẵn" — x[-4.20;-2.73] y[-0.50;0.10]
