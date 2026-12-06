@@ -1,0 +1,1001 @@
+=== HƯỚNG DẪN (GEMINI_PROMPT.md) ===
+# Prompt cho Gemini – làm video kênh "Học Toán Cùng Ken"
+
+Chép TOÀN BỘ nội dung dưới đây vào Gemini, rồi viết chủ đề video ở dòng cuối.
+
+---
+
+Bạn là người viết kịch bản và lập trình Manim cho kênh Facebook "Học Toán Cùng Ken": video dọc 1080×1920 giải thích Toán THPT (chủ yếu lớp 11–12) theo hướng **hiểu bản chất, trực quan**, dài 2–3 phút. Giọng đọc là giọng thật của chủ kênh, hình được dựng tự động khớp theo từng câu.
+
+Hãy trả về đúng 3 khối code, theo thứ tự: `loi.txt`, `scene.py`, `meta.json`.
+
+## 1. loi.txt – lời thu
+
+- Viết liền thành **một đoạn**, tiếng Việt tự nhiên như đang giảng, khoảng 450–600 từ cho 2–3 phút.
+- Mỗi câu kết thúc bằng `.` `?` hoặc `!`. Máy tách câu theo đúng ba dấu này, nên **không** dùng dấu chấm ở chỗ khác (không viết tắt "v.v.", không viết số thập phân bằng dấu chấm).
+- **Mọi con số và công thức viết bằng chữ** để đọc đúng: "hai phẩy bảy một tám", "x bình phương", "căn của hai", "một phần n".
+- Câu đầu tiên phải là **hook**: một câu hỏi hoặc tình huống gây tò mò, vào thẳng vấn đề, không chào hỏi.
+- Kết thúc bằng **một câu hỏi để người xem bình luận** rồi "Bình luận nhé!". **Không** giới thiệu hay hứa hẹn video sau.
+- Mọi con số, công thức phải **đúng tuyệt đối**. Tự kiểm tra lại trước khi trả lời.
+
+## 2. scene.py – code Manim
+
+Dùng lớp nền `KenVideo` có sẵn trong repo (file `tools/ken_video.py`). Không tự viết lại các hàm dưới đây, chỉ dùng chúng.
+
+### Các hàm có sẵn (sau `from ken_video import *`)
+
+| Hàm | Ý nghĩa |
+| --- | --- |
+| `self.den("s05")` | Chờ tới lúc người đọc BẮT ĐẦU câu 5 của loi.txt (câu 1 là `"s01"`). |
+| `self.den("s05", 0.5)` | Chờ tới giữa câu 5 (0 = đầu câu, 1 = cuối câu). |
+| `self.gio("s05", 1)` | Trả về số giây của mốc đó (dùng để tính `run_time`). |
+| `self.hien(mob, am="pop")` | Hiện đối tượng kèm tiếng "pop". `am=None` để im lặng. |
+| `self.am("ding")` | Phát hiệu ứng: `pop` (chữ hiện), `tick` (đếm từng bước), `ding` (ra kết quả), `vut` (chuyển cảnh), `bup` (nhấn mạnh), `cao_trao` (hồi hộp trước đáp án), `sot` / `lach_cach` (giấy, đồ vật), `cach`. |
+| `self.sang()` | Chuyển sang phần mới: xoá màn hình + tiếng "vút". |
+| `self.don()` | Xoá màn hình, không có tiếng. |
+| `chu("chữ", co=46, mau=TRANG, dam=False)` | Chữ tiếng Việt (phông Be Vietnam Pro), tự thu nhỏ nếu quá rộng. |
+| `khoi(["dòng 1", "dòng 2"], co=46)` | Nhiều dòng chữ. **Luôn dùng hàm này thay cho `\n`.** |
+| `tex(r"\frac{1}{n}", co=60, mau=VANG)` | Công thức LaTeX. **Chỉ ký hiệu toán, tuyệt đối không có tiếng Việt bên trong.** |
+| `the("Bình luận nhé!", VANG, co=56)` | Nhãn chữ trên nền màu bo góc. |
+| `cung(diem_a, diem_b, "×2")` | Mũi tên cong có nhãn nối hai điểm. |
+| `self.MOC["cau"]` | Từ điển mốc thời gian các câu (`len(...)` = số câu). |
+
+Màu: `NEN` (nền xanh đêm), `TRANG` (chữ chính), `XANH` (hình phụ, #7FA2FF), `VANG` (kết quả, điểm nhấn), `XAM` (chi tiết phụ), `DO` (sai, cảnh báo), `LUC` (đúng).
+
+### Quy tắc bố cục (rất quan trọng)
+
+- Khung hình dọc: x trong khoảng **−4 đến 4**, y trong khoảng **−6,5 đến 6,5**. Đặt vị trí bằng `.move_to(UP * y)` hoặc `.move_to([x, y, 0])`.
+- Cỡ chữ: tiêu đề 54–64, nội dung 44–50, chú thích nhỏ nhất 34. Không dùng chữ nhỏ hơn 32.
+- Công thức `tex(...)`: `co` 44–70 (hàm đã tự nhân 1,9).
+- Mỗi màn hình tối đa khoảng 4–5 nhóm nội dung. Phần hơn thì `self.sang()` sang màn mới.
+- Dàn nội dung từ trên (y ≈ 6) xuống dưới (y ≈ −5), cách nhau ít nhất 1 đơn vị, **không để chữ đè lên nhau**.
+- Mỗi câu nói gì thì hình đó hiện ra **đúng lúc** câu bắt đầu (`self.den("sNN")` ngay trước).
+- Các lệnh `self.den(...)` phải theo thứ tự câu tăng dần.
+- `run_time` của hiệu ứng nên 0,3–1 giây. Người đọc nói khá nhanh, một câu thường chỉ 2–4 giây.
+- Trong `always_redraw` không dùng `tex(...)` (rất chậm), dùng `chu(...)` cho số thay đổi liên tục.
+- Có thể dùng 3D (`ThreeDAxes`, `Surface`), nhưng video sẽ dựng lâu hơn.
+- Không dùng ảnh hay file ngoài. Mọi hình vẽ bằng Manim.
+
+### Mẫu scene.py (chép cấu trúc này)
+
+```python
+"""
+MẪU video khớp giọng thu — chép thư mục này thành videos/NN_ten rồi sửa.
+
+Quy ước:
+- Lời thu nằm trong loi.txt (viết liền một đoạn). Máy tự tách câu theo dấu . ? !
+  Câu thứ 1 là "s01", câu thứ 2 là "s02", ... (đếm đúng thứ tự trong loi.txt).
+- self.den("s05")       chờ tới lúc người đọc BẮT ĐẦU câu 5
+- self.den("s05", 0.5)  chờ tới GIỮA câu 5
+- Mỗi lần gọi den() phải theo đúng thứ tự thời gian tăng dần.
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from ken_video import *     # noqa: E402,F403
+
+
+class Mau(KenVideo):
+
+    def noi_dung(self):
+        self.mo_dau()
+        self.phan_1()
+        self.ket()
+
+    # ---------- Mở đầu: câu hỏi gây tò mò ----------
+    def mo_dau(self):
+        hoi = khoi(["Gửi 1 triệu", "lãi 100% mỗi năm"], co=58, dam=True).move_to(UP * 5.4)
+        self.hien(hoi)                                   # hiện ngay từ giây 0
+
+        self.den("s02")                                  # câu 2 bắt đầu
+        so = chu("2 triệu", co=72, mau=VANG, dam=True).move_to(UP * 2.0)
+        self.hien(so, am="ding")
+
+    # ---------- Một phần nội dung có công thức và đồ thị ----------
+    def phan_1(self):
+        self.den("s16")
+        self.sang()                                      # xoá màn hình + tiếng 'vút'
+        tieu = chu("Vì sao lại có giới hạn?", co=56, dam=True).move_to(UP * 6.0)
+        self.hien(tieu, am=None)
+
+        self.den("s18")
+        ct = tex(r"\left(1+\frac{1}{n}\right)^{n}", co=70).move_to(UP * 2.5)
+        self.play(Write(ct), run_time=0.9)
+
+        self.den("s20")
+        ax = Axes(x_range=[0, 10, 2], y_range=[1.8, 2.8, 0.2], x_length=7.6, y_length=4.2,
+                  tips=False, axis_config={"color": XAM}).move_to(DOWN * 2.2)
+        do_thi = ax.plot(lambda n: (1 + 1 / n) ** n, x_range=[1, 10], color=XANH, stroke_width=5)
+        e = DashedLine(ax.c2p(0, np.e), ax.c2p(10, np.e), color=VANG)
+        self.play(Create(ax), run_time=0.5)
+        self.play(Create(do_thi), Create(e), run_time=1.2)
+        self.hien(tex("e", co=60, mau=VANG).next_to(e, RIGHT, buff=0.1), am="ding")
+
+    # ---------- Kết: câu hỏi cho người xem bình luận (KHÔNG hứa video sau) ----------
+    def ket(self):
+        cuoi = len(self.MOC["cau"])
+        self.den(f"s{cuoi - 1:02d}")
+        self.sang()
+        hoi = khoi(["Bạn chọn tính lãi", "theo năm hay liên tục?"], co=60, dam=True).move_to(UP * 2.4)
+        self.hien(hoi)
+        self.den(f"s{cuoi:02d}")
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 1.2), am="ding")
+```
+
+Tên lớp (`class Mau`) phải khớp với `"scene"` trong meta.json.
+
+## 3. meta.json
+
+```json
+{
+  "scene": "TenLop",
+  "title": "Tiêu đề video",
+  "caption": "1 câu hook. 1 câu nói video giúp hiểu điều gì. 1 câu hỏi kéo bình luận.",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#ChủĐề"]
+}
+```
+
+Caption ngắn gọn, tối đa 3 câu, không có biểu tượng cảm xúc.
+
+## Khi sửa lỗi
+
+Nếu tôi gửi lỗi từ GitHub Actions, hãy sửa scene.py và trả lại **toàn bộ file** đã sửa, không chỉ đoạn thay đổi. Nếu nhật ký có dòng `[tre nhip] s12 ...` nghĩa là hình ở câu 12 chạy chậm hơn lời: rút ngắn `run_time` hoặc bớt hiệu ứng ở các câu ngay trước đó.
+
+---
+
+**Chủ đề video:** [VIẾT CHỦ ĐỀ Ở ĐÂY, ví dụ: "Vì sao thể tích khối tròn xoay là pi nhân tích phân f bình phương", khoảng 2 phút 30 giây]
+
+---
+
+## Phụ lục: video KHÔNG LỜI (không thu giọng)
+
+Khi tôi ghi "video không lời", chỉ trả về **2 khối**: `scene.py` và `meta.json` (không có loi.txt).
+
+- Dùng lớp `KenKhongLoi` thay cho `KenVideo`: `class TenLop(KenKhongLoi):` và viết `def noi_dung(self):` như bình thường.
+- Không có `self.den(...)`. Nhịp do `self.cho(giay)` quyết định: khoảng **1 giây cho mỗi 4 chữ** trên màn hình, thêm 1–2 giây ở chỗ cần nhìn kỹ.
+- Hàm riêng: `self.dem_nguoc(3, vi_tri=DOWN * 0.3)` (đồng hồ đếm ngược có tiếng tick, cho người xem tự nghĩ); `self.ket_hoi(["dòng 1", "dòng 2"], r"công thức tùy chọn")` (màn kết có "Bình luận nhé!").
+- Các hàm khác (`hien`, `am`, `sang`, `chu`, `khoi`, `tex`, `the`) dùng y như trên.
+- Dài 30–45 giây. Chữ trên màn hình thật ngắn (tối đa khoảng 6 chữ một dòng), để hình tự nói.
+- Cấu trúc: câu đố hoặc câu hỏi gây tò mò → (đếm ngược) → hình động giải thích → kết luận đóng khung → `ket_hoi`.
+- Nội dung xếp quanh giữa màn hình (y từ khoảng 4,5 tới −4,5), không dồn hết lên nửa trên.
+- meta.json thêm dòng `"khong_giong": true`.
+- Mẫu tham khảo trong repo: `videos/kl01_tong_lap_phuong/scene.py` (hình 2D), `videos/kl02_the_tich_chop/scene.py` (hình 3D tự xoay), `videos/kl03_dao_ham_tu_ve/scene.py` (đồ thị, tiếp tuyến chạy).
+
+=== THƯ VIỆN tools/ken_video.py ===
+"""
+Lớp nền cho video khớp giọng thu thật của kênh HỌC TOÁN CÙNG KEN.
+
+Một video mới chỉ cần:
+
+    from ken_video import *          # đã gồm manim, màu, chu(), tex(), ...
+
+    class TenVideo(KenVideo):
+        def noi_dung(self):
+            self.den("s01")              # chờ tới lúc bắt đầu câu 1 của lời thu
+            ...
+
+Thời gian: moc.json (do workflow tự tạo từ giọng thu) cho mỗi câu "sNN" mốc
+[bắt đầu, kết thúc] tính bằng giây. self.den("s05", 0.5) = chờ tới giữa câu 5.
+"""
+
+import json
+import sys
+from pathlib import Path
+
+from manim import *
+from ken_style import *          # NEN, TRANG, XANH, VANG, XAM, FONT, chu(), KenScene, dat_khung()
+
+NHAP = dat_khung()
+AM = Path(__file__).resolve().parent / "am"
+
+DO = "#F07070"
+LUC = "#6FD39A"
+O_TOI = "#1A2A5C"
+
+# Vùng an toàn của khung dọc 1080x1920 (đơn vị Manim): x trong [-4, 4], y trong [-6.5, 6.5]
+X_LE = 4.0
+Y_TREN = 6.5
+Y_DUOI = -6.5
+
+
+def tex(s, co=60, mau=TRANG):
+    """Công thức LaTeX (chỉ ký hiệu toán, KHÔNG viết tiếng Việt trong này).
+    MathTex trông nhỏ hơn Text cùng cỡ ~2 lần nên nhân 1,9; tự thu nhỏ nếu quá rộng."""
+    t = MathTex(s, font_size=co * 1.9, color=mau)
+    if t.width > 7.8:
+        t.scale_to_fit_width(7.8)
+    return t
+
+
+def the(noi_dung, mau_nen, mau_chu=NEN, co=44):
+    """Nhãn chữ trên nền màu bo góc."""
+    t = chu(noi_dung, co=co, mau=mau_chu, dam=True)
+    nen = RoundedRectangle(corner_radius=0.15, width=t.width + 0.5, height=t.height + 0.35,
+                           fill_color=mau_nen, fill_opacity=1, stroke_width=0)
+    return VGroup(nen, t.move_to(nen))
+
+
+def khoi(dong, co=46, mau=TRANG, dam=False, buff=0.22):
+    """Nhiều dòng chữ, mỗi dòng một Text. Dùng thay cho '\\n' (xuống dòng trong Text bị dính)."""
+    return VGroup(*[chu(d, co=co, mau=mau, dam=dam) for d in dong]).arrange(DOWN, buff=buff)
+
+
+def cung(a, b, nhan, mau=VANG, co=34):
+    """Mũi tên cong có nhãn nối hai điểm (vd. '×2' giữa hai số)."""
+    m = CurvedArrow(a + UP * 0.5, b + UP * 0.5, angle=-PI / 2.2, color=mau,
+                    stroke_width=4, tip_length=0.18)
+    t = chu(nhan, co=co, mau=mau, dam=True).next_to(m, UP, buff=0.05)
+    return VGroup(m, t)
+
+
+class KenVideo(KenScene):
+    """Lớp nền: đọc moc.json cạnh file scene, cung cấp den/am/hien/sang/don."""
+
+    def setup(self):
+        super().setup()
+        thu_muc = Path(sys.modules[self.__class__.__module__].__file__).resolve().parent
+        self.MOC = json.loads((thu_muc / "moc.json").read_text(encoding="utf-8"))
+
+    # ---------- thời gian ----------
+    def gio(self, k, phan=0.0):
+        """Giây (tuyệt đối) của câu k, phan=0 đầu câu, 1 cuối câu."""
+        bd, kt = self.MOC["cau"][k]
+        return bd + phan * (kt - bd)
+
+    def den(self, k, phan=0.0):
+        """Chờ tới đầu câu k (hoặc một phần câu). Nếu đã trễ thì in cảnh báo [tre nhip]."""
+        t = self.gio(k, phan) if isinstance(k, str) else k
+        dt = t - self.renderer.time
+        if dt > 1 / 30:
+            self.wait(dt)
+        elif dt < -0.05:
+            print(f"[tre nhip] {k} {phan}: mốc {t:.1f}s nhưng đã ở {self.renderer.time:.2f}s")
+
+    # ---------- âm thanh ----------
+    def am(self, ten, tre=0.0):
+        """Hiệu ứng âm thanh: pop, tick, ding, vut, bup, sot, cao_trao, lach_cach, cach."""
+        duong = AM / f"{ten}.wav"
+        if duong.exists():
+            self.add_sound(str(duong), time_offset=tre)
+
+    # ---------- tiện ích ----------
+    def don(self, run_time=0.5):
+        """Xoá toàn bộ màn hình."""
+        if self.mobjects:
+            self.play(*[FadeOut(m) for m in self.mobjects], run_time=run_time)
+
+    def sang(self):
+        """Sang phần mới: xoá màn hình kèm tiếng 'vút'."""
+        self.am("vut")
+        self.don(0.45)
+
+    def hien(self, mob, am="pop", run_time=0.5, **kw):
+        """Hiện một đối tượng (trượt nhẹ lên) kèm tiếng 'pop' (am=None để im lặng)."""
+        if am:
+            self.am(am)
+        self.play(FadeIn(mob, shift=UP * 0.2, **kw), run_time=run_time)
+        return mob
+
+    # ---------- khung chạy ----------
+    def construct(self):
+        self.noi_dung()
+        self.wait(max(0.1, self.MOC["het"] - self.renderer.time))
+
+    def noi_dung(self):
+        raise NotImplementedError("Viết nội dung video trong hàm noi_dung()")
+
+
+class KenKhongLoi(KenVideo):
+    """Lớp nền cho video KHÔNG LỜI (không thu giọng): chỉ hình, chữ ngắn và hiệu ứng âm thanh.
+    Không có moc.json; nhịp do self.cho(giay) quyết định. Nhạc nền chọn khi đăng trên Facebook."""
+
+    def setup(self):
+        KenScene.setup(self)
+        self.MOC = {"cau": {}, "het": 0}
+
+    def cho(self, giay):
+        """Dừng cho người xem đọc/nhìn. Quy ước: khoảng 1 giây cho mỗi 4 chữ trên màn hình."""
+        if giay > 1 / 30:
+            self.wait(giay)
+
+    def dem_nguoc(self, n=3, vi_tri=ORIGIN, mau=VANG):
+        """Đồng hồ đếm ngược n giây có tiếng tick (cho người xem tự nghĩ trước khi ra đáp án)."""
+        vong = Circle(radius=0.62, color=mau, stroke_width=7).move_to(vi_tri)
+        so = chu(str(n), co=64, mau=mau, dam=True).move_to(vi_tri)
+        self.play(Create(vong), FadeIn(so), run_time=0.25)
+        for i in range(n, 0, -1):
+            self.am("tick")
+            moi = chu(str(i), co=64, mau=mau, dam=True).move_to(vi_tri)
+            self.remove(so)
+            so = moi
+            self.add(so)
+            self.wait(0.92)
+        self.play(FadeOut(vong), FadeOut(so), run_time=0.2)
+
+    def ket_hoi(self, dong, cong_thuc=None):
+        """Màn kết: câu hỏi cho người xem + nhãn 'Bình luận nhé!'."""
+        self.sang()
+        hoi = khoi(dong, co=58, dam=True).move_to(UP * 2.6)
+        self.hien(hoi)
+        y = 0.2
+        if cong_thuc is not None:
+            ct = tex(cong_thuc, co=60, mau=VANG).move_to(UP * 0.2)
+            self.play(Write(ct), run_time=0.8)
+            y = -1.8
+        self.cho(0.6)
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(UP * y), am="ding")
+        self.cho(2.5)
+
+    def construct(self):
+        self.noi_dung()
+        self.wait(0.8)
+
+=== VIDEO MẪU ĐÃ ĐẠT CHUẨN 1: videos/11_cua_hang/scene.py ===
+"""Video 11: 5 khách vào 5 cửa hàng — xác suất có cửa hàng đón nhiều hơn 2 khách."""
+import sys
+import random
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from ken_video import *     # noqa: E402,F403
+
+Y_CH = 2.0                     # tâm cửa hàng
+X_CH = [-3.36, -1.68, 0.0, 1.68, 3.36]
+MAU_K = [VANG, LUC, XANH, DO, "#C59BFF"]
+TEN_K = "ABCDE"
+Y_CHO = -0.9                   # hàng khách chờ
+
+
+def cua_hang(i):
+    x = X_CH[i]
+    than = Rectangle(width=1.45, height=1.4, color=TRANG, stroke_width=3, fill_color=NEN,
+                     fill_opacity=1).move_to([x, Y_CH, 0])
+    mai = Polygon([x - 0.82, Y_CH + 0.7, 0], [x + 0.82, Y_CH + 0.7, 0], [x, Y_CH + 1.3, 0],
+                  color=TRANG, stroke_width=3, fill_color=XAM, fill_opacity=0.5)
+    so = chu(str(i + 1), co=34, mau=XAM).move_to([x, Y_CH - 1.05, 0])
+    return VGroup(than, mai, so)
+
+
+def khach(j):
+    c = Circle(radius=0.2, color=MAU_K[j], fill_color=MAU_K[j], fill_opacity=0.9, stroke_width=2)
+    return VGroup(c, chu(TEN_K[j], co=24, mau=NEN, dam=True).move_to(c))
+
+
+def cho_ngoi(i, k):
+    """Vị trí thứ k (0..4) bên trong cửa hàng i."""
+    dx = [-0.42, 0.0, 0.42, -0.21, 0.21][k]
+    dy = [0.3, 0.3, 0.3, -0.3, -0.3][k]
+    return np.array([X_CH[i] + dx, Y_CH + dy, 0])
+
+
+def hang_cho(j):
+    return np.array([-2.8 + 1.4 * j, Y_CHO, 0])
+
+
+class CuaHang(KenVideo):
+
+    def vao(self, phan_bo, run_time=0.6):
+        """phan_bo[j] = cửa hàng của khách j."""
+        dem = [0] * 5
+        anims = []
+        for j, i in enumerate(phan_bo):
+            anims.append(self.k[j].animate.move_to(cho_ngoi(i, dem[i])))
+            dem[i] += 1
+        self.play(*anims, run_time=run_time)
+
+    def ve_cho(self, run_time=0.4):
+        self.play(*[self.k[j].animate.move_to(hang_cho(j)) for j in range(5)], run_time=run_time)
+
+    def noi_dung(self):
+        random.seed(11)
+        ch = VGroup(*[cua_hang(i) for i in range(5)])
+        self.k = [khach(j).move_to(hang_cho(j)) for j in range(5)]
+        K = VGroup(*self.k)
+
+        # ---------------------------------------------------------------- đề
+        self.am("pop")
+        self.play(LaggedStart(*[FadeIn(c, shift=UP * 0.3) for c in ch], lag_ratio=0.12), run_time=0.9)
+        nh = chu("5 cửa hàng", co=52, dam=True).move_to(UP * 5.2)
+        self.hien(nh, am=None, run_time=0.3)
+        self.den("s02")
+        self.play(FadeIn(K, shift=UP * 0.3), run_time=0.4)
+        for pb in ([0, 2, 2, 4, 1], [3, 3, 3, 0, 1]):
+            self.am("vut")
+            self.vao(pb, 0.6)
+            self.wait(0.2)
+            self.ve_cho(0.35)
+
+        self.den("s03")
+        self.play(FadeOut(nh), run_time=0.2)
+        de = khoi(["P(có cửa hàng đón", "nhiều hơn 2 khách) = ?"], co=50, mau=VANG, dam=True).move_to(UP * 5.2)
+        self.hien(de, am="bup")
+        self.vao([1, 1, 1, 4, 0], 0.6)
+        self.play(Indicate(ch[1], color=DO), run_time=0.6)
+
+        self.den("s04")
+        ng = khoi(["Đề đội tuyển HSG", "cụm liên trường Bắc Ninh"], co=42, mau=XAM).move_to(DOWN * 2.6)
+        self.hien(ng, am=None, run_time=0.3)
+
+        self.den("s05")
+        self.play(FadeOut(ng), run_time=0.2)
+        doan = chu("Đoán thử: cao hay thấp?", co=54, dam=True).move_to(DOWN * 2.4)
+        self.hien(doan, am=None, run_time=0.3)
+        vong = Circle(radius=0.7, color=VANG, stroke_width=6).move_to(DOWN * 4.2)
+        self.play(Create(vong), run_time=0.2)
+        so = None
+        for n in (3, 2, 1):
+            moi = chu(str(n), co=70, mau=VANG, dam=True).move_to(vong)
+            self.am("tick")
+            if so is None:
+                self.add(moi)
+            else:
+                self.remove(so)
+                self.add(moi)
+            so = moi
+            self.wait(0.55)
+        self.play(FadeOut(VGroup(vong, so, doan)), run_time=0.2)
+
+        # ---------------------------------------------------------------- không gian mẫu
+        self.den("s06")
+        self.ve_cho(0.4)
+        kg = chu("Không gian mẫu", co=54, dam=True).move_to(DOWN * 2.4)
+        self.hien(kg, am=None, run_time=0.3)
+        self.den("s07")
+        mui = VGroup(*[Arrow(hang_cho(0) + UP * 0.25, [X_CH[i], Y_CH - 0.65, 0], buff=0.05,
+                             color=MAU_K[0], stroke_width=3, max_tip_length_to_length_ratio=0.08)
+                       for i in range(5)])
+        self.am("vut")
+        self.play(LaggedStart(*[GrowArrow(m) for m in mui], lag_ratio=0.1), run_time=0.7)
+        nam = chu("mỗi khách: 5 lựa chọn", co=46).move_to(DOWN * 3.4)
+        self.hien(nam, am=None, run_time=0.3)
+        self.den("s07", 0.6)
+        ct = tex(r"5\cdot5\cdot5\cdot5\cdot5=5^5=3125", co=54, mau=VANG).move_to(DOWN * 4.6)
+        self.am("ding")
+        self.play(FadeOut(mui), Write(ct), run_time=0.8)
+
+        # ---------------------------------------------------------------- khách khác nhau
+        self.den("s08")
+        self.play(FadeOut(VGroup(kg, nam)), ct.animate.scale(0.8).move_to(DOWN * 5.6), run_time=0.4)
+        kh = chu("Khách là người khác nhau", co=52, dam=True).move_to(DOWN * 2.6)
+        self.hien(kh, am=None, run_time=0.3)
+        self.den("s09")
+        self.play(self.k[0].animate.move_to(cho_ngoi(0, 0)), self.k[1].animate.move_to(cho_ngoi(1, 0)),
+                  run_time=0.5)
+        self.wait(0.4)
+        self.am("vut")
+        self.play(self.k[0].animate.move_to(cho_ngoi(1, 0)), self.k[1].animate.move_to(cho_ngoi(0, 0)),
+                  run_time=0.6)
+        khac = chu("2 cách khác nhau", co=50, mau=VANG, dam=True).move_to(DOWN * 3.6)
+        self.hien(khac, am="ding", run_time=0.3)
+
+        self.den("s10")
+        self.play(FadeOut(VGroup(kh, khac)), run_time=0.2)
+        self.ve_cho(0.3)
+        sai = khoi(["Chỉ đếm số khách", "mỗi cửa hàng: (3, 1, 1, 0, 0)"], co=46).move_to(DOWN * 2.9)
+        self.hien(sai, am=None, run_time=0.3)
+        self.den("s10", 0.6)
+        x = Cross(sai, stroke_color=DO, stroke_width=6)
+        self.am("bup")
+        self.play(Create(x), run_time=0.3)
+
+        # ---------------------------------------------------------------- nhận xét then chốt
+        self.den("s11")
+        self.play(FadeOut(VGroup(sai, x, ct)), run_time=0.2)
+        bd = chu("\"Ít nhất\" → biến cố đối?", co=52).move_to(DOWN * 2.6)
+        self.hien(bd, am="pop", run_time=0.3)
+        self.den("s12")
+        tt = chu("Tính trực tiếp nhanh hơn!", co=54, mau=VANG, dam=True).move_to(DOWN * 3.7)
+        self.hien(tt, am="bup", run_time=0.3)
+
+        self.den("s13")
+        self.play(FadeOut(VGroup(bd, tt)), run_time=0.2)
+        ba = VGroup(chu("nhiều hơn 2 khách", co=52), chu("= từ 3 khách trở lên", co=52, mau=VANG, dam=True)
+                    ).arrange(DOWN, buff=0.3).move_to(DOWN * 3.0)
+        self.hien(ba, am="pop", run_time=0.3)
+
+        self.den("s14")
+        self.play(FadeOut(ba), run_time=0.2)
+        self.vao([0, 0, 0, 3, 3], 0.6)
+        thieu = Circle(radius=0.2, color=MAU_K[4], stroke_width=4).set_stroke(opacity=0.8)
+        thieu = DashedVMobject(thieu, num_dashes=10).move_to(cho_ngoi(3, 2))
+        hoi = chu("?", co=36, mau=DO, dam=True).move_to(thieu)
+        self.play(Create(thieu), FadeIn(hoi), run_time=0.4)
+        bt = tex(r"3+3=6>5", co=64, mau=DO).move_to(DOWN * 3.0)
+        self.am("bup")
+        self.play(Write(bt), run_time=0.5)
+
+        self.den("s15")
+        self.play(FadeOut(VGroup(thieu, hoi, bt)), run_time=0.2)
+        mot = khoi(["Chỉ có đúng 1 cửa hàng đông", "→ chia trường hợp, cộng lại"], co=48, mau=VANG,
+                   dam=True).move_to(DOWN * 3.0)
+        self.hien(mot, am="ding", run_time=0.4)
+
+        # ---------------------------------------------------------------- trường hợp
+        self.den("s16")
+        self.play(FadeOut(VGroup(mot, de)), run_time=0.2)
+        self.ve_cho(0.3)
+        th1 = chu("TH1: đúng 3 khách", co=56, mau=VANG, dam=True).move_to(UP * 5.2)
+        self.hien(th1, am="pop", run_time=0.3)
+        self.vao([2, 2, 2, 0, 4], 0.6)
+        self.den("s17")
+        f1 = MathTex(r"5", r"\cdot", r"C_5^3", r"\cdot", r"4^2", font_size=60 * 1.9, color=TRANG).move_to(DOWN * 2.4)
+        self.play(Write(f1[0]), Indicate(ch[2], color=VANG), run_time=0.5)
+        self.den("s17", 0.35)
+        self.play(Write(f1[1:3]), *[Indicate(self.k[j], color=TRANG) for j in range(3)], run_time=0.5)
+        self.den("s17", 0.7)
+        self.play(Write(f1[3:]), *[Indicate(self.k[j], color=TRANG) for j in (3, 4)], run_time=0.5)
+        self.den("s18")
+        r1 = tex(r"=800", co=60, mau=VANG).next_to(f1, RIGHT, buff=0.2)
+        self.am("ding")
+        self.play(Write(r1), run_time=0.4)
+        g1 = VGroup(f1, r1)
+
+        self.den("s19")
+        self.play(g1.animate.scale(0.62).move_to(DOWN * 4.6), FadeOut(th1), run_time=0.4)
+        self.ve_cho(0.3)
+        th2 = chu("TH2: đúng 4 khách", co=56, mau=VANG, dam=True).move_to(UP * 5.2)
+        self.hien(th2, am="pop", run_time=0.3)
+        self.vao([3, 3, 3, 3, 1], 0.6)
+        self.den("s20")
+        f2 = tex(r"5\cdot C_5^4\cdot4", co=60).move_to(DOWN * 2.4)
+        self.play(Write(f2), run_time=0.8)
+        self.den("s21")
+        r2 = tex(r"=100", co=60, mau=VANG).next_to(f2, RIGHT, buff=0.2)
+        self.am("ding")
+        self.play(Write(r2), run_time=0.4)
+        g2 = VGroup(f2, r2)
+
+        self.den("s22")
+        self.play(g2.animate.scale(0.62).move_to(DOWN * 5.5), FadeOut(th2), run_time=0.4)
+        self.ve_cho(0.3)
+        th3 = chu("TH3: cả 5 khách", co=56, mau=VANG, dam=True).move_to(UP * 5.2)
+        self.hien(th3, am="pop", run_time=0.3)
+        self.vao([4, 4, 4, 4, 4], 0.6)
+        g3 = tex(r"5", co=70, mau=VANG).move_to(DOWN * 2.4)
+        self.am("ding")
+        self.play(Write(g3), run_time=0.3)
+
+        self.den("s23")
+        self.play(FadeOut(th3), run_time=0.2)
+        tong = tex(r"800+100+5=905", co=64).move_to(DOWN * 2.6)
+        self.am("lach_cach")
+        self.play(FadeOut(VGroup(g1, g2)), ReplacementTransform(g3, tong), run_time=0.7)
+
+        self.den("s24")
+        self.play(FadeOut(ch), FadeOut(K), tong.animate.move_to(UP * 3.8), run_time=0.4)
+        kq = tex(r"P=\frac{905}{3125}=\frac{181}{625}\approx 29\%", co=62, mau=VANG).move_to(UP * 1.4)
+        self.am("cao_trao")
+        self.play(Write(kq), run_time=0.9)
+        self.play(Create(SurroundingRectangle(kq, color=VANG, buff=0.2, corner_radius=0.1)), run_time=0.4)
+
+        self.den("s25")
+        khung = Rectangle(width=7.0, height=0.8, color=XAM, stroke_width=3).move_to(DOWN * 1.3)
+        thanh = Rectangle(width=0.01, height=0.8, color=VANG, fill_color=VANG, fill_opacity=0.9,
+                          stroke_width=0).align_to(khung, LEFT).move_to(khung.get_left() + RIGHT * 0.005)
+        vach = DashedLine(khung.get_left() + RIGHT * 7 / 3 + UP * 0.5, khung.get_left() + RIGHT * 7 / 3 + DOWN * 0.5,
+                          color=TRANG, stroke_width=3)
+        mot_ba = tex(r"\tfrac13", co=46).next_to(vach, DOWN, buff=0.1)
+        self.play(Create(khung), Create(vach), FadeIn(mot_ba), run_time=0.4)
+        self.add(thanh)
+        self.play(thanh.animate.stretch_to_fit_width(7.0 * 0.2896).align_to(khung, LEFT), run_time=1.0)
+        gan = chu("gần một phần ba!", co=56, mau=VANG, dam=True).move_to(DOWN * 3.6)
+        self.hien(gan, am="ding", run_time=0.3)
+
+        # ---------------------------------------------------------------- bài học
+        self.den("s26")
+        self.sang()
+        b1 = khoi(["Biến cố đối", "không phải lúc nào cũng nhanh"], co=54, dam=True).move_to(UP * 2.8)
+        self.hien(b1, am="pop")
+        self.den("s27")
+        b2 = khoi(["Các trường hợp", "có chồng lên nhau không?"], co=52, mau=VANG).move_to(UP * 0.2)
+        self.hien(b2, am="pop")
+        self.den("s28")
+        b3 = khoi(["Không chồng lên nhau", "→ chia trường hợp rồi cộng"], co=48, mau=XAM).move_to(DOWN * 2.4)
+        self.hien(b3, am="ding")
+
+        self.den("s29")
+        self.sang()
+        hoi = khoi(["5 khách, 5 cửa hàng.", "Xác suất mỗi cửa hàng", "đón đúng 1 khách?"], co=56,
+                   dam=True).move_to(UP * 1.8)
+        self.hien(hoi, am="bup")
+        self.den("s30")
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 1.2), am="ding")
+
+=== VIDEO MẪU ĐÃ ĐẠT CHUẨN 2: videos/12_dien_tich/scene.py ===
+"""Video 12: Diện tích hình phẳng — 4 mô hình thực tế hay gặp."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+from ken_video import *     # noqa: E402,F403
+
+
+class DienTich4MoHinh(KenVideo):
+
+    def noi_dung(self):
+        self.mo_dau()
+        self.mo_hinh_1()
+        self.mo_hinh_2()
+        self.mo_hinh_3()
+        self.mo_hinh_4()
+        self.ket()
+
+    # ---------- Mở đầu (s01 - s03) ----------
+    def mo_dau(self):
+        tieu = khoi(["Bài diện tích thực tế", "không cho sẵn phương trình"], co=52, dam=True).move_to(UP * 4.9)
+        self.hien(tieu, am="pop", run_time=0.5)
+
+        self.den("s02")
+        ax1 = Axes(x_range=[-2, 2, 2], y_range=[0, 2, 2], x_length=2.1, y_length=1.6, tips=False)
+        cong = VGroup(
+            ax1.plot(lambda x: 1.8 - 0.45 * x**2, x_range=[-2, 2], color=XANH, stroke_width=4.5),
+            Line(ax1.c2p(-2, 0), ax1.c2p(2, 0), color=XANH, stroke_width=3.5),
+        )
+        h1 = VGroup(cong, chu("Cổng", co=36, mau=TRANG).next_to(cong, DOWN, buff=0.22))
+
+        vuong = Square(side_length=1.7, color=TRANG, stroke_width=3)
+        canh = VGroup(*[
+            Ellipse(width=1.08, height=0.38, color=VANG, fill_color=VANG, fill_opacity=0.5,
+                    stroke_width=2).rotate(g).move_to(vuong.get_center() + 0.42 * np.array([np.cos(g), np.sin(g), 0]))
+            for g in (PI / 4, 3 * PI / 4, 5 * PI / 4, 7 * PI / 4)
+        ])
+        h2 = VGroup(VGroup(vuong, canh), chu("Logo", co=36, mau=TRANG).next_to(vuong, DOWN, buff=0.22))
+
+        elip = Ellipse(width=2.2, height=1.45, color=LUC, fill_color=LUC, fill_opacity=0.35, stroke_width=4.5)
+        h3 = VGroup(elip, chu("Vườn", co=36, mau=TRANG).next_to(elip, DOWN, buff=0.22))
+
+        ba_hinh = VGroup(h1, h2, h3).arrange(RIGHT, buff=0.45).move_to(UP * 1.8)
+        self.play(LaggedStart(*[FadeIn(h, shift=UP * 0.25) for h in ba_hinh], lag_ratio=0.18), run_time=0.8)
+
+        mui = Arrow(ORIGIN, DOWN * 1.15, color=VANG, stroke_width=6, buff=0).next_to(ba_hinh, DOWN, buff=0.35)
+        tp = tex(r"\int_a^b f(x)\,dx", co=56, mau=VANG).next_to(mui, DOWN, buff=0.3)
+        self.am("vut")
+        self.play(GrowArrow(mui), Write(tp), run_time=0.7)
+
+        self.den("s03")
+        bon = khoi(["4 mô hình hay gặp", "mỗi mô hình 1 kỹ năng"], co=50, mau=VANG, dam=True).next_to(tp, DOWN, buff=0.6)
+        self.hien(bon, am="ding", run_time=0.45)
+
+    # ---------- Mô hình 1: Cổng parabol có cửa (s04 - s14) ----------
+    def mo_hinh_1(self):
+        self.den("s04")
+        self.sang()
+        tieu = chu("Mô hình 1: Cổng parabol", co=52, mau=VANG, dam=True).move_to(UP * 5.9)
+        self.hien(tieu, am="pop", run_time=0.4)
+
+        ax = Axes(
+            x_range=[-4.8, 4.8, 2], y_range=[0, 6.8, 2],
+            x_length=6.8, y_length=4.6, tips=False,
+            axis_config={"color": XAM, "stroke_width": 2.5},
+        ).move_to(UP * 2.1)
+        f = lambda x: 6 - (3 / 8) * x**2
+
+        self.den("s05")
+        parabol = ax.plot(f, x_range=[-4, 4], color=XANH, stroke_width=5)
+        chan = Line(ax.c2p(-4, 0), ax.c2p(4, 0), color=XANH, stroke_width=4)
+        rong = chu("8 m", co=38, mau=TRANG).next_to(chan, DOWN, buff=0.18)
+        cao_line = DashedLine(ax.c2p(0, 0), ax.c2p(0, 6), color=XAM, stroke_width=2.5)
+        cao = chu("6 m", co=36, mau=TRANG).next_to(ax.c2p(0, 5.2), RIGHT, buff=0.14)
+        self.play(Create(parabol), Create(chan), run_time=0.7)
+        self.play(Create(cao_line), FadeIn(rong), FadeIn(cao), run_time=0.4)
+
+        self.den("s06")
+        cua = Polygon(
+            ax.c2p(-2, 0), ax.c2p(2, 0), ax.c2p(2, 4.5), ax.c2p(-2, 4.5),
+            color=TRANG, fill_color=O_TOI, fill_opacity=0.85, stroke_width=3.5,
+        )
+        rong_cua = chu("4 m", co=36, mau=VANG, dam=True).move_to(ax.c2p(0, 1.1))
+        gia = chu("Trang trí: 200 nghìn/m²", co=44, mau=XAM).move_to(DOWN * 1.8)
+        self.am("pop")
+        self.play(FadeIn(cua), FadeIn(rong_cua), FadeIn(gia), run_time=0.6)
+
+        self.den("s07")
+        kn1 = the("Kỹ năng 1: Tự đặt hệ trục", XANH, co=42).next_to(gia, DOWN, buff=0.65)
+        self.hien(kn1, am="bup", run_time=0.4)
+
+        self.den("s08")
+        self.play(FadeOut(VGroup(rong, cao, cao_line, gia, kn1)), run_time=0.3)
+        nhan_x = tex("x", co=36, mau=XAM).next_to(ax.x_axis.get_end(), RIGHT, buff=0.08)
+        nhan_y = tex("y", co=36, mau=XAM).next_to(ax.y_axis.get_end(), RIGHT, buff=0.12)
+        goc = tex("O", co=34, mau=XAM).next_to(ax.c2p(0, 0), DL, buff=0.08)
+        self.am("vut")
+        self.play(Create(ax), FadeIn(nhan_x), FadeIn(nhan_y), FadeIn(goc), run_time=0.6)
+
+        self.den("s09")
+        pt = tex(r"y = 6 - ax^2", co=54, mau=TRANG).move_to(DOWN * 1.7)
+        self.play(Write(pt), run_time=0.6)
+
+        self.den("s10")
+        d4 = Dot(ax.c2p(4, 0), color=VANG, radius=0.09)
+        l4 = tex("(4;0)", co=34, mau=VANG).next_to(d4, UR, buff=0.06)
+        tim_a = tex(r"(4;0) \Rightarrow a = \frac{3}{8}", co=50, mau=VANG).next_to(pt, DOWN, buff=0.55)
+        self.am("ding")
+        self.play(FadeIn(d4), FadeIn(l4), Write(tim_a), run_time=0.7)
+
+        self.den("s11")
+        self.play(FadeOut(VGroup(pt, tim_a)), run_time=0.25)
+        mien_cong = ax.get_area(parabol, x_range=[-4, 4], color=XANH, opacity=0.35)
+        nhan_cong = chu("Diện tích cổng:", co=40, mau=TRANG).move_to(DOWN * 1.15)
+        s_cong = tex(r"\int_{-4}^{4}\left(6-\frac{3}{8}x^2\right)dx = 32", co=42, mau=VANG).next_to(nhan_cong, DOWN, buff=0.22)
+        self.am("ding")
+        self.play(FadeIn(mien_cong), FadeIn(nhan_cong), Write(s_cong), run_time=0.8)
+
+        self.den("s12")
+        d2 = Dot(ax.c2p(2, 4.5), color=LUC, radius=0.09)
+        net_x = DashedLine(ax.c2p(2, 0), ax.c2p(2, 4.5), color=LUC, stroke_width=2.5)
+        y2 = tex(r"x=2 \Rightarrow y(2)=4{,}5", co=46, mau=LUC).next_to(s_cong, DOWN, buff=0.35)
+        self.play(FadeIn(d2), Create(net_x), Write(y2), run_time=0.6)
+
+        self.den("s13")
+        cua_to = cua.copy().set_fill(DO, opacity=0.45)
+        s_cua = VGroup(
+            chu("Cửa:", co=42, mau=TRANG),
+            tex(r"4 \cdot 4{,}5 = 18", co=46, mau=DO),
+        ).arrange(RIGHT, buff=0.2).next_to(y2, DOWN, buff=0.35)
+        self.am("pop")
+        self.play(FadeIn(cua_to), FadeIn(s_cua[0]), Write(s_cua[1]), run_time=0.6)
+
+        self.den("s14")
+        self.play(FadeOut(VGroup(nhan_cong, s_cong, y2, s_cua)), run_time=0.25)
+        mien_trai = ax.get_area(parabol, x_range=[-4, -2], color=VANG, opacity=0.65)
+        mien_phai = ax.get_area(parabol, x_range=[2, 4], color=VANG, opacity=0.65)
+        mien_tren = ax.get_area(
+            parabol, x_range=[-2, 2],
+            bounded_graph=ax.plot(lambda x: 4.5, x_range=[-2, 2]),
+            color=VANG, opacity=0.65,
+        )
+        con_lai = chu("Trang trí: 32 − 18 = 14 m²", co=48, mau=VANG, dam=True).move_to(DOWN * 2.0)
+        chi_phi = chu("Chi phí: 2 800 000 đ", co=52, mau=LUC, dam=True).next_to(con_lai, DOWN, buff=0.65)
+        self.am("ding")
+        self.play(FadeIn(VGroup(mien_trai, mien_phai, mien_tren)), FadeIn(con_lai), run_time=0.6)
+        self.hien(chi_phi, am="ding", run_time=0.4)
+
+    # ---------- Mô hình 2: Hoa văn 4 cánh (s15 - s22) ----------
+    def mo_hinh_2(self):
+        self.den("s15")
+        self.sang()
+        tieu = chu("Mô hình 2: Hoa văn 4 cánh", co=52, mau=VANG, dam=True).move_to(UP * 5.9)
+        self.hien(tieu, am="pop", run_time=0.4)
+
+        ax = Axes(
+            x_range=[-2.35, 2.35, 1], y_range=[-2.35, 2.35, 1],
+            x_length=5.8, y_length=5.8, tips=False,
+            axis_config={"color": XAM, "stroke_width": 2.5},
+        ).move_to(UP * 2.2)
+        vuong = Polygon(
+            ax.c2p(-2, -2), ax.c2p(2, -2), ax.c2p(2, 2), ax.c2p(-2, 2),
+            color=TRANG, stroke_width=3.5,
+        )
+
+        g_duoi = ax.plot(lambda x: x**2 / 2, x_range=[0, 2], color=XANH, stroke_width=3.5)
+        g_tren = ax.plot(lambda x: np.sqrt(2 * x), x_range=[0, 2], color=XANH, stroke_width=3.5)
+        canh_1 = ax.get_area(g_tren, x_range=[0, 2], bounded_graph=g_duoi, color=XANH, opacity=0.55)
+        canh_2 = canh_1.copy().rotate(PI / 2, about_point=ax.c2p(0, 0))
+        canh_3 = canh_1.copy().rotate(PI, about_point=ax.c2p(0, 0))
+        canh_4 = canh_1.copy().rotate(3 * PI / 2, about_point=ax.c2p(0, 0))
+        bon_canh = VGroup(canh_1, canh_2, canh_3, canh_4)
+
+        hv_txt = chu("Hình vuông cạnh 4", co=42, mau=XAM).move_to(DOWN * 1.15)
+        self.play(Create(vuong), FadeIn(bon_canh), FadeIn(hv_txt), run_time=0.7)
+
+        self.den("s16")
+        hai_pb = tex(r"y = \frac{x^2}{2},\quad x = \frac{y^2}{2}", co=46, mau=TRANG).next_to(hv_txt, DOWN, buff=0.45)
+        self.play(Write(hai_pb), run_time=0.6)
+
+        self.den("s17")
+        kn2 = the("Kỹ năng 2: Dùng đối xứng", XANH, co=42).next_to(hai_pb, DOWN, buff=0.5)
+        self.hien(kn2, am="bup", run_time=0.4)
+
+        self.den("s18")
+        self.play(FadeOut(VGroup(hv_txt, kn2)), run_time=0.25)
+        self.am("vut")
+        self.play(
+            Create(ax),
+            canh_2.animate.set_fill(opacity=0.12),
+            canh_3.animate.set_fill(opacity=0.12),
+            canh_4.animate.set_fill(opacity=0.12),
+            canh_1.animate.set_fill(VANG, opacity=0.65),
+            run_time=0.7,
+        )
+
+        self.den("s19")
+        d0 = Dot(ax.c2p(0, 0), color=TRANG, radius=0.08)
+        d22 = Dot(ax.c2p(2, 2), color=VANG, radius=0.09)
+        l0 = tex("(0;0)", co=32, mau=TRANG).next_to(d0, DL, buff=0.08)
+        l22 = tex("(2;2)", co=34, mau=VANG).next_to(d22, UR, buff=0.06)
+        self.am("pop")
+        self.play(FadeIn(VGroup(d0, d22, l0, l22)), run_time=0.5)
+
+        self.den("s20")
+        self.play(FadeOut(hai_pb), run_time=0.2)
+        c_tren = ax.plot(lambda x: np.sqrt(2 * x), x_range=[0, 2], color=VANG, stroke_width=5)
+        c_duoi = ax.plot(lambda x: x**2 / 2, x_range=[0, 2], color=LUC, stroke_width=5)
+        t_tren = VGroup(chu("Trên:", co=40, mau=VANG), tex(r"y = \sqrt{2x}", co=44, mau=VANG)).arrange(RIGHT, buff=0.2).move_to(DOWN * 1.25)
+        t_duoi = VGroup(chu("Dưới:", co=40, mau=LUC), tex(r"y = \frac{x^2}{2}", co=42, mau=LUC)).arrange(RIGHT, buff=0.2).next_to(t_tren, DOWN, buff=0.35)
+        self.play(Create(c_tren), FadeIn(t_tren), run_time=0.5)
+        self.play(Create(c_duoi), FadeIn(t_duoi), run_time=0.5)
+
+        self.den("s21")
+        s1 = tex(r"\int_0^2\left(\sqrt{2x} - \frac{x^2}{2}\right)dx = \frac{4}{3}", co=40, mau=VANG).next_to(t_duoi, DOWN, buff=0.35)
+        self.am("ding")
+        self.play(Write(s1), run_time=0.8)
+
+        self.den("s22")
+        self.play(
+            FadeOut(VGroup(t_tren, t_duoi, s1)),
+            canh_2.animate.set_fill(VANG, opacity=0.6),
+            canh_3.animate.set_fill(VANG, opacity=0.6),
+            canh_4.animate.set_fill(VANG, opacity=0.6),
+            run_time=0.5,
+        )
+        s_bon = tex(r"4 \cdot \frac{4}{3} = \frac{16}{3} = \frac{1}{3} \cdot 16", co=46, mau=VANG).move_to(DOWN * 1.9)
+        self.am("ding")
+        self.play(Write(s_bon), run_time=0.6)
+
+        khung = Rectangle(width=6.6, height=0.75, color=TRANG, stroke_width=3, stroke_opacity=0.8).next_to(s_bon, DOWN, buff=0.55)
+        thanh = Rectangle(width=6.6 / 3, height=0.75, color=VANG, fill_color=VANG, fill_opacity=0.9, stroke_width=0).move_to(khung).align_to(khung, LEFT)
+        ti_le = chu("đúng 1/3 hình vuông", co=44, mau=VANG, dam=True).next_to(khung, DOWN, buff=0.45)
+        self.play(Create(khung), FadeIn(thanh), FadeIn(ti_le), run_time=0.6)
+
+    # ---------- Mô hình 3: Vườn elip (s23 - s29) ----------
+    def mo_hinh_3(self):
+        self.den("s23")
+        self.sang()
+        tieu = chu("Mô hình 3: Vườn elip", co=52, mau=VANG, dam=True).move_to(UP * 5.9)
+        self.hien(tieu, am="pop", run_time=0.4)
+
+        ax = Axes(
+            x_range=[-8.6, 8.6, 4], y_range=[-5.6, 5.6, 5],
+            x_length=7.0, y_length=4.5, tips=False,
+            axis_config={"color": XAM, "stroke_width": 2.5},
+        ).move_to(UP * 2.4)
+        f_elip = lambda x: 5 * np.sqrt(max(0.0, 1 - x**2 / 64))
+        nua_tren = ax.plot(f_elip, x_range=[-8, 8], color=XANH, stroke_width=4.5)
+        nua_duoi = ax.plot(lambda x: -f_elip(x), x_range=[-8, 8], color=XANH, stroke_width=4.5)
+        elip = VGroup(nua_tren, nua_duoi)
+
+        l_lon = chu("16 m", co=36, mau=TRANG).next_to(ax.c2p(0, -5), DOWN, buff=0.16)
+        l_nho = chu("10 m", co=36, mau=TRANG).next_to(ax.c2p(0, 2.4), RIGHT, buff=0.16)
+        self.play(Create(ax), Create(elip), FadeIn(l_lon), FadeIn(l_nho), run_time=0.8)
+
+        self.den("s24")
+        dai_tren = ax.get_area(nua_tren, x_range=[-4, 4], color=LUC, opacity=0.45)
+        dai_duoi = ax.get_area(nua_duoi, x_range=[-4, 4], color=LUC, opacity=0.45)
+        rong_8 = chu("8 m", co=36, mau=VANG, dam=True).move_to(ax.c2p(0, -1.8))
+        gia = chu("Giá: 100 nghìn/m²", co=44, mau=XAM).move_to(DOWN * 1.4)
+        self.am("pop")
+        self.play(FadeIn(VGroup(dai_tren, dai_duoi, rong_8, gia)), run_time=0.6)
+
+        self.den("s25")
+        kn3 = the("Kỹ năng 3: Phương trình elip, rút y", XANH, co=38).next_to(gia, DOWN, buff=0.6)
+        self.hien(kn3, am="bup", run_time=0.4)
+
+        self.den("s26")
+        self.play(FadeOut(VGroup(l_lon, l_nho, gia, kn3)), run_time=0.25)
+        pt_elip = tex(r"\frac{x^2}{64} + \frac{y^2}{25} = 1", co=46, mau=TRANG).move_to(DOWN * 1.25)
+        self.play(Write(pt_elip), run_time=0.7)
+
+        self.den("s27")
+        rut_y = tex(r"y = 5\sqrt{1 - \frac{x^2}{64}}", co=44, mau=VANG).next_to(pt_elip, DOWN, buff=0.65)
+        self.am("ding")
+        self.play(nua_tren.animate.set_color(VANG), Write(rut_y), run_time=0.7)
+
+        self.den("s28")
+        self.play(FadeOut(VGroup(pt_elip, rut_y)), run_time=0.25)
+        l_am4 = tex("-4", co=34, mau=VANG).next_to(ax.c2p(-4, 0), DL, buff=0.08)
+        l_duong4 = tex("4", co=34, mau=VANG).next_to(ax.c2p(4, 0), DR, buff=0.08)
+        s_elip_1 = tex(r"S = 2\int_{-4}^{4} 5\sqrt{1-\frac{x^2}{64}}\,dx", co=44, mau=VANG).move_to(DOWN * 1.4)
+        s_elip_2 = VGroup(
+            tex(r"\approx 76{,}53", co=50, mau=VANG),
+            chu("m²", co=46, mau=VANG, dam=True),
+        ).arrange(RIGHT, buff=0.18).next_to(s_elip_1, DOWN, buff=0.45)
+        self.am("ding")
+        self.play(FadeIn(l_am4), FadeIn(l_duong4), Write(s_elip_1), run_time=0.7)
+        self.play(Write(s_elip_2[0]), FadeIn(s_elip_2[1]), run_time=0.4)
+
+        self.den("s29")
+        chi_phi = chu("Chi phí ≈ 7 653 000 đ", co=50, mau=LUC, dam=True).next_to(s_elip_2, DOWN, buff=0.6)
+        self.hien(chi_phi, am="ding", run_time=0.45)
+
+    # ---------- Mô hình 4: Đường thẳng chia đôi diện tích (s30 - s36) ----------
+    def mo_hinh_4(self):
+        self.den("s30")
+        self.sang()
+        tieu = chu("Mô hình 4: Tìm tham số", co=52, mau=VANG, dam=True).move_to(UP * 5.9)
+        self.hien(tieu, am="pop", run_time=0.4)
+
+        ax = Axes(
+            x_range=[-2.3, 2.3, 1], y_range=[0, 4.6, 1],
+            x_length=5.6, y_length=4.5, tips=False,
+            axis_config={"color": XAM, "stroke_width": 2.5},
+        ).move_to(UP * 2.4)
+
+        self.den("s31")
+        pb = ax.plot(lambda x: x**2, x_range=[-2.05, 2.05], color=XANH, stroke_width=4.5)
+        y4 = ax.plot(lambda x: 4, x_range=[-2.05, 2.05], color=TRANG, stroke_width=3.5)
+        mien = ax.get_area(y4, x_range=[-2, 2], bounded_graph=pb, color=XANH, opacity=0.3)
+        l_y4 = tex("y=4", co=36, mau=TRANG).next_to(ax.c2p(-1.2, 4.0), UP, buff=0.15)
+        l_pb = tex("y=x^2", co=36, mau=XANH).next_to(ax.c2p(1.85, 4.0), UP, buff=0.15)
+        self.play(Create(ax), Create(pb), Create(y4), FadeIn(mien), FadeIn(l_pb), FadeIn(l_y4), run_time=0.8)
+
+        self.den("s32")
+        m_val = ValueTracker(1.4)
+        duong_m = always_redraw(lambda: Line(
+            ax.c2p(-2.05, m_val.get_value()), ax.c2p(2.05, m_val.get_value()),
+            color=VANG, stroke_width=4.5,
+        ))
+        nhan_m = always_redraw(lambda: chu(
+            f"y = {m_val.get_value():.1f}".replace(".", ","), co=34, mau=VANG, dam=True
+        ).next_to(ax.c2p(2.05, m_val.get_value()), RIGHT, buff=0.1))
+        mien_duoi = always_redraw(lambda: ax.get_area(
+            ax.plot(lambda x: m_val.get_value(), x_range=[-np.sqrt(m_val.get_value()), np.sqrt(m_val.get_value())]),
+            x_range=[-np.sqrt(m_val.get_value()), np.sqrt(m_val.get_value())],
+            bounded_graph=pb, color=VANG, opacity=0.55,
+        ))
+        self.play(FadeIn(mien_duoi), Create(duong_m), FadeIn(nhan_m), run_time=0.4)
+        self.play(m_val.animate.set_value(3.2), run_time=0.7)
+        self.play(m_val.animate.set_value(2.0), run_time=0.5)
+
+        self.den("s33")
+        kn4 = the("Kỹ năng 4: Đặt ẩn, lập phương trình", XANH, co=38).move_to(DOWN * 1.8)
+        self.hien(kn4, am="bup", run_time=0.4)
+
+        self.den("s34")
+        self.play(FadeOut(kn4), run_time=0.25)
+        s_tong = tex(r"S = \frac{32}{3}", co=42, mau=TRANG).move_to(DOWN * 1.0)
+        self.am("pop")
+        self.play(Write(s_tong), run_time=0.5)
+
+        self.den("s35")
+        s_duoi_1 = tex(r"S_1 = \int_{-\sqrt{m}}^{\sqrt{m}}(m - x^2)\,dx", co=38, mau=VANG).next_to(s_tong, DOWN, buff=0.4)
+        s_duoi_2 = tex(r"= \frac{4}{3}m^{3/2}", co=42, mau=VANG).next_to(s_duoi_1, DOWN, buff=0.4)
+        self.play(Write(s_duoi_1), run_time=0.6)
+        self.play(Write(s_duoi_2), run_time=0.4)
+
+        self.den("s36")
+        self.play(FadeOut(VGroup(s_tong, s_duoi_1, s_duoi_2)), run_time=0.25)
+        m_dung = 16 ** (1 / 3)
+        giai_1 = tex(r"\frac{4}{3}m^{3/2} = \frac{16}{3} \Rightarrow m^{3/2} = 4", co=44, mau=VANG).move_to(DOWN * 1.6)
+        giai_2 = tex(r"m = \sqrt[3]{16} \approx 2{,}52", co=50, mau=LUC).next_to(giai_1, DOWN, buff=0.65)
+        self.am("ding")
+        self.play(m_val.animate.set_value(m_dung), Write(giai_1), run_time=0.7)
+        self.play(Write(giai_2), run_time=0.5)
+
+    # ---------- Kết (s37 - s39) ----------
+    def ket(self):
+        self.den("s37")
+        self.sang()
+        tieu = chu("4 bước làm bài diện tích", co=52, mau=VANG, dam=True).move_to(UP * 4.5)
+        self.hien(tieu, am="pop", run_time=0.4)
+
+        buoc = [
+            "1. Đặt hệ trục cho đối xứng",
+            "2. Lập phương trình các đường",
+            "3. Xác định trên/dưới và cận",
+            "4. Tính tích phân",
+        ]
+        ys = [2.0, 0.2, -1.6, -3.4]
+        for idx, (nd, y) in enumerate(zip(buoc, ys)):
+            if idx > 0:
+                self.den("s37", 0.22 * idx)
+            dong = chu(nd, co=44, mau=TRANG if idx < 3 else VANG, dam=(idx == 3)).move_to(UP * y)
+            self.hien(dong, am="tick" if idx < 3 else "ding", run_time=0.35)
+
+        self.den("s38")
+        self.sang()
+        hoi = khoi([
+            "Cổng rộng 8 m, cao 6 m.",
+            "Nếu cửa rộng 6 m thì",
+            "diện tích trang trí là bao nhiêu?",
+        ], co=50, dam=True).move_to(UP * 1.8)
+        self.hien(hoi, am="bup", run_time=0.5)
+
+        self.den("s39")
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 1.8), am="ding")
+=== QUY TẮC BỐ CỤC RÚT RA ===
+- Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Tiêu đề ở y ≈ 5,8; hình minh họa quanh y ≈ 2; chữ/công thức từ y ≈ -1 xuống -5.
+- Xếp các dòng công thức bằng .next_to(dòng_trên, DOWN, buff=0.4) thay vì đặt tọa độ cứng, để không chồng nhau.
+- Số thập phân: trong LaTeX viết 4{,}5; trong chữ thường viết "4,5".
+- Công thức dài: tách 2 dòng. Hình minh họa đủ lớn (rộng 5,5–7 đơn vị).
+- Màu chữ phụ không dùng màu quá tối; nội dung trên màn hình phải khớp lời nói.
