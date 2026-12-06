@@ -361,9 +361,7 @@ class MachDienCongTac(KenVideo):
         )
 
         self.den("s24")
-        tang_txt = chu("0,80 → 0,85", co=40, mau=VANG, dam=True).next_to(nen_thanh, RIGHT, buff=0.2)
-        if tang_txt.get_right()[0] > 3.9:
-            tang_txt.next_to(nen_thanh, DOWN, buff=0.2)
+        tang_txt = chu("0,80 → 0,85", co=40, mau=NEN, dam=True).move_to(nen_thanh)
         self.play(
             FadeIn(tang_txt),
             Indicate(self.bong, color=VANG, scale_factor=1.15),
