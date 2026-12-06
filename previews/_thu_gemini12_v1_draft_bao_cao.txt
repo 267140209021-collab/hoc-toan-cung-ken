@@ -1,0 +1,19 @@
+BÁO CÁO BỐ CỤC: _thu_gemini12_v1 (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s10 (44.6s) TRÀN VÙNG AN TOÀN (phải 0.21): "(4;0)" — x[3.00;4.36] y[0.12;0.79]
+s10 (44.6s) ĐÈ NHAU (chồng 5.49×0.21): "y = 6 - ax^2" y[-2.10;-0.90]  với  "(4;0) \Rightarrow a = \frac{3}{8}" y[-3.95;-1.85]
+s11 (49.5s) TRÀN VÙNG AN TOÀN (trái 0.70): "Cổng:" — x[-4.85;-3.15] y[-1.95;-1.25]
+s11 (49.5s) TRÀN VÙNG AN TOÀN (phải 0.70): "\int_{-4}^{4}\left(6-\frac{3}{8}x^…" — x[-2.95;4.85] y[-2.57;-0.63]
+s16 (71.3s) ĐÈ NHAU (chồng 5.11×0.14): "Hìnhvuôngcạnh4" y[-1.70;-1.10]  với  "y = \frac{x^2}{2},\quad x = \frac{…" y[-3.68;-1.52]
+s20 (91.6s) ĐÈ NHAU (chồng 2.77×0.23): "y = \sqrt{2x}" y[-2.03;-0.97]  với  "y = \frac{x^2}{2}" y[-3.84;-1.76]
+s21 (96.6s) ĐÈ NHAU (chồng 2.77×0.32): "y = \frac{x^2}{2}" y[-3.84;-1.76]  với  "\int_0^2\left(\sqrt{2x} - \frac{x^…" y[-5.33;-3.47]
+s23 (104.6s) TRÀN VÙNG AN TOÀN (phải 0.12): "10m" — x[3.23;4.27] y[2.01;2.39]
+s27 (127.8s) ĐÈ NHAU (chồng 5.66×0.77): "\frac{x^2}{64} + \frac{y^2}{25} = 1" y[-2.68;-0.32]  với  "y = 5\sqrt{1 - \frac{x^2}{64}}" y[-4.33;-1.87]
+s28 (134.1s) CHỮ NHỎ (cỡ ~29): "S = 2\int_{-4}^{4} 5\sqrt{1-\frac{…"
+s31 (149.0s) TRÀN VÙNG AN TOÀN (phải 0.41): "y=x^2" — x[2.60;4.56] y[3.70;4.47]
+s31 (149.0s) TRÀN VÙNG AN TOÀN (trái 0.08): "y=4" — x[-4.23;-2.60] y[3.40;4.03]
+s32 (152.4s) TRÀN VÙNG AN TOÀN (phải 0.55): "y=1.40" — x[2.84;4.70] y[1.11;1.56]
+s35 (164.2s) CHỮ NHỎ (cỡ ~28): "S_1 = \int_{-\sqrt{m}}^{\sqrt{m}}(…"
+s35 (164.2s) ĐÈ NHAU (chồng 3.23×0.30): "S = \frac{32}{3}" y[-2.39;-0.21]  với  "S_1 = \int_{-\sqrt{m}}^{\sqrt{m}}(…" y[-3.55;-2.05]
+s36 (172.9s) CHỮ NHỎ (cỡ ~28): "\frac{4}{3}m^{3/2}=\frac{16}{3} \R…"
