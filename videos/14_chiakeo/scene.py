@@ -61,16 +61,16 @@ class ChiaKeoEuler(KenVideo):
     def mo_dau(self):
         # 3 bài toán trông khác nhau
         k_nho = VGroup(*[vien_keo(VANG, r=0.18) for _ in range(3)]).arrange(RIGHT, buff=0.12)
-        h1 = VGroup(k_nho, chu("Chia kẹo", co=34, mau=TRANG).next_to(k_nho, DOWN, buff=0.28))
+        h1 = VGroup(k_nho, chu("Chia kẹo", co=40, mau=TRANG).next_to(k_nho, DOWN, buff=0.28))
 
         pt_nho = tex("x+y+z=7", co=34, mau=XANH)
-        h2 = VGroup(pt_nho, chu("Đếm nghiệm", co=34, mau=TRANG).next_to(pt_nho, DOWN, buff=0.28))
+        h2 = VGroup(pt_nho, chu("Đếm nghiệm", co=40, mau=TRANG).next_to(pt_nho, DOWN, buff=0.28))
 
         gio_than = Polygon([-0.55, 0.2, 0], [0.55, 0.2, 0], [0.4, -0.32, 0], [-0.4, -0.32, 0],
                            color=LUC, fill_color=LUC, fill_opacity=0.35, stroke_width=3.5)
         gio_quai = Arc(radius=0.32, start_angle=0, angle=PI, color=LUC, stroke_width=3.5).move_to([0, 0.34, 0])
         gio = VGroup(gio_than, gio_quai)
-        h3 = VGroup(gio, chu("Chọn đồ", co=34, mau=TRANG).next_to(gio, DOWN, buff=0.22))
+        h3 = VGroup(gio, chu("Chọn đồ", co=40, mau=TRANG).next_to(gio, DOWN, buff=0.22))
 
         ba_hinh = VGroup(h1, h2, h3).arrange(RIGHT, buff=0.45).move_to(UP * 1.8)
         if ba_hinh.width > 7.5:
@@ -225,7 +225,7 @@ class ChiaKeoEuler(KenVideo):
         hang_n = VGroup(k_trai, ba_cham, k_phai).arrange(RIGHT, buff=0.4).move_to(UP * 3.1)
         br_n = Brace(hang_n, UP, buff=0.2, color=VANG)
         nhan_n = hang(tex("n", co=44, mau=VANG), chu("viên kẹo", co=40, mau=VANG)).next_to(br_n, UP, buff=0.15)
-        pt_tq = tex(r"x_1 + x_2 + \dots + x_k = n \quad (x_i \ge 1)", co=38, mau=TRANG).move_to(UP * 1.1)
+        pt_tq = VGroup(tex(r"x_1 + x_2 + \dots + x_k = n", co=46, mau=TRANG), tex(r"(x_i \ge 1)", co=40, mau=XAM)).arrange(DOWN, buff=0.2).move_to(UP * 1.0)
         self.am("pop")
         self.play(FadeIn(hang_n), FadeIn(br_n), FadeIn(nhan_n), Write(pt_tq), run_time=0.75)
 

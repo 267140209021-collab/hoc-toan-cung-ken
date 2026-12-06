@@ -36,7 +36,11 @@ def diem_cat(x, dai=20.0, lech=4.0):
 loi = os.path.join(os.path.dirname(src), "loi.txt")
 goi_y = "Toán học, tích phân, đạo hàm, hình trụ, hình nón, mặt cầu, căn, bình phương, pi."
 if os.path.exists(loi):
-    goi_y = open(loi, encoding="utf-8").read()[:400]
+    # Chỉ đưa DANH SÁCH TỪ (không đưa nguyên câu): đưa nguyên đoạn đầu lời thu làm Whisper
+    # tưởng đoạn đó "đã nói rồi" và bỏ qua cả mấy câu khi nghe.
+    tu = re.findall(r"[^\W\d_]+", open(loi, encoding="utf-8").read().lower())
+    tu_rieng = list(dict.fromkeys(w for w in tu if len(w) > 1))
+    goi_y = "Từ vựng: " + ", ".join(tu_rieng)[:380]
 
 ket_qua = {}
 for ten in os.environ.get("MO_HINH", "large-v3").split(","):
@@ -46,10 +50,21 @@ for ten in os.environ.get("MO_HINH", "large-v3").split(","):
     cat = diem_cat(audio)
     for a, b in zip(cat[:-1], cat[1:]):
         doan = audio[int(a * SR):int(b * SR)]
-        segs, _ = model.transcribe(
-            doan, language="vi", word_timestamps=True, beam_size=5,
-            vad_filter=True, vad_parameters={"min_silence_duration_ms": 250},
-            condition_on_previous_text=False, initial_prompt=goi_y)
+        def nghe(prompt):
+            segs, _ = model.transcribe(
+                doan, language="vi", word_timestamps=True, beam_size=5,
+                vad_filter=True, vad_parameters={"min_silence_duration_ms": 250},
+                condition_on_previous_text=False, initial_prompt=prompt)
+            return list(segs)
+        segs = nghe(goi_y)
+        # Soát sót chữ: tiếng Việt đọc ~3–4 từ/giây; đoạn có tiếng mà ra quá ít từ thì nghe lại không gợi ý
+        so_tu = sum(len(s.words or []) for s in segs)
+        co_tieng = float((np.abs(doan) > 0.04).mean()) * len(doan) / SR
+        if co_tieng > 3 and so_tu < 1.2 * co_tieng:
+            lai = nghe(None)
+            if sum(len(s.words or []) for s in lai) > so_tu:
+                print(f"  (đoạn {a:.0f}-{b:.0f}s nghe lại vì sót chữ: {so_tu} từ / {co_tieng:.0f}s có tiếng)", flush=True)
+                segs = lai
         for s in segs:
             if RAC.search(s.text) or not s.words:
                 print(f"  (bỏ đoạn bịa: {s.text.strip()})", flush=True)

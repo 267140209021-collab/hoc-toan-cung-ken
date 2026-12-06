@@ -165,9 +165,10 @@ class GocSutLonNhat(KenVideo):
         self.play(FadeOut(hoi_doan), run_time=0.2)
         cos_ct = khoi(["Định lý cô-sin:"], co=40, mau=XAM).move_to(DOWN * 1.65)
         can_ct = tex(
-            r"MA=\sqrt{x^2+81},\;\; MB=\sqrt{x^2+16,32^2}",
-            co=38, mau=TRANG,
-        ).next_to(cos_ct, DOWN, buff=0.35)
+            r"MA=\sqrt{x^2+81}",
+            co=46, mau=TRANG,
+        )
+        can_ct = VGroup(can_ct, tex(r"MB=\sqrt{x^2+16,32^2}", co=46, mau=TRANG)).arrange(DOWN, buff=0.2).next_to(cos_ct, DOWN, buff=0.35)
         self.play(FadeIn(cos_ct), Write(can_ct), run_time=0.7)
         self.den("s07", 0.65)
         gach_cos = Cross(VGroup(cos_ct, can_ct), stroke_color=DO, stroke_width=6)
@@ -239,7 +240,7 @@ class GocSutLonNhat(KenVideo):
         ct_gon = tex(
             r"\tan\alpha = \frac{7,32}{x + \frac{146,88}{x}}",
             co=52, mau=VANG,
-        ).move_to(DOWN * 2.6)
+        ).move_to(DOWN * 2.95)
         self.am("ding")
         self.play(ReplacementTransform(ct_thay, ct_gon), run_time=0.7)
 
@@ -250,10 +251,10 @@ class GocSutLonNhat(KenVideo):
 
         self.den("s16")
         self.play(FadeOut(mau_min), ct_gon.animate.move_to(DOWN * 2.25), run_time=0.3)
-        cosi = tex(
-            r"x + \frac{146,88}{x} \ge 2\sqrt{x \cdot \frac{146,88}{x}} = 2\sqrt{146,88}",
-            co=38, mau=TRANG,
-        ).next_to(ct_gon, DOWN, buff=0.5)
+        cosi = VGroup(
+            tex(r"x + \frac{146,88}{x} \ge 2\sqrt{x \cdot \frac{146,88}{x}}", co=46, mau=TRANG),
+            tex(r"= 2\sqrt{146,88}", co=46, mau=TRANG),
+        ).arrange(DOWN, buff=0.2).next_to(ct_gon, DOWN, buff=0.45)
         self.am("pop")
         self.play(Write(cosi), run_time=0.8)
 
@@ -297,7 +298,7 @@ class GocSutLonNhat(KenVideo):
         tam_i = p_san((9.0 + 16.32) / 2.0, X_OPT)
         ban_kinh = ((9.0 + 16.32) / 2.0) * S
         duong_tron = Circle(radius=ban_kinh, color=LUC, stroke_width=4.5).move_to(tam_i)
-        chu_tiep = chu("Tiếp điểm M → góc sút lớn nhất (16,8°)", co=40, mau=LUC, dam=True).next_to(he_thuc, DOWN, buff=0.55)
+        chu_tiep = chu("Tiếp điểm M → góc sút lớn nhất (16,8°)", co=44, mau=LUC, dam=True).next_to(he_thuc, DOWN, buff=0.55)
         self.am("ding")
         self.play(Create(duong_tron), run_time=0.9)
         self.play(Flash(p_san(0, X_OPT), color=VANG, line_length=0.28), FadeIn(chu_tiep), run_time=0.45)

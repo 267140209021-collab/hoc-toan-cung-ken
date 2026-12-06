@@ -138,7 +138,7 @@ class BeNonNuoc(KenVideo):
         duong_h = DashedLine([-2.55, Y_DAY, 0], [-2.55, Y_MIENG, 0], color=XAM, stroke_width=3)
         gach_tren = Line([-2.72, Y_MIENG, 0], [-2.38, Y_MIENG, 0], color=XAM, stroke_width=3)
         gach_duoi = Line([-2.72, Y_DAY, 0], [-2.38, Y_DAY, 0], color=XAM, stroke_width=3)
-        nhan_h = chu("H = 4 m", co=36, mau=TRANG, dam=True).move_to([-3.25, (Y_DAY + Y_MIENG) / 2, 0])
+        nhan_h = chu("H = 4 m", co=36, mau=TRANG, dam=True).move_to([-3.05, (Y_DAY + Y_MIENG) / 2, 0])
         self.nhom_kt = VGroup(doan_r, nhan_r, duong_h, gach_tren, gach_duoi, nhan_h)
         self.am("pop")
         self.play(FadeIn(self.nhom_kt), run_time=0.6)
@@ -298,7 +298,8 @@ class BeNonNuoc(KenVideo):
         self.den("s22")
         self.play(FadeOut(self.nhom_mat), run_time=0.25)
         self.h_tr.set_value(0.65)
-        khung_v2, thanh_v2, nhan_v2 = self._tao_thanh_toc_do(self.h_tr, y_tam=-4.65)
+        self.play(self.ct_tyle.animate.shift(UP * 0.9), run_time=0.25)
+        khung_v2, thanh_v2, nhan_v2 = self._tao_thanh_toc_do(self.h_tr, y_tam=-5.2)
         self.nhom_v2 = VGroup(khung_v2, thanh_v2, nhan_v2)
         # thanh/nhãn tự vẽ lại theo h nên thêm thẳng, chỉ hiện dần khung
         self.add(thanh_v2, nhan_v2)

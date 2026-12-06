@@ -205,7 +205,7 @@ class MachDienCongTac(KenVideo):
 
         # ---------- s06 - s13: Tính P(M) bằng biến cố đối ----------
         self.den("s06")
-        ct_dk = MathTex(r"P(K_1 \mid M)", r"=", r"\frac{P(K_1 \cap M)}{P(M)}", font_size=46 * 1.9, color=TRANG).move_to(UP * 5.55)
+        ct_dk = MathTex(r"P(K_1 \mid M)", r"=", r"\frac{P(K_1 \cap M)}{P(M)}", font_size=46 * 1.9, color=TRANG).scale_to_fit_width(7.6).move_to(UP * 5.4)
         gach_mau = Underline(ct_dk[2], color=VANG, stroke_width=4)
         self.am("pop")
         self.play(ReplacementTransform(hoi_tren, ct_dk), Create(gach_mau), run_time=0.55)
@@ -320,7 +320,7 @@ class MachDienCongTac(KenVideo):
         self.play(FadeOut(VGroup(ghi_tren, ghi_duoi)), run_time=0.2)
         tag_02 = tex("0,2", co=34, mau=DO).move_to([-1.35, Y_TREN_M + 0.72, 0])
         tag_64 = tex("0,64", co=34, mau=LUC).move_to([-0.40, Y_DUOI_M + 0.48, 0])
-        eq_tu = tex(r"P(\overline{K_1} \cap M) = 0,2 \cdot 0,64 = 0,128", co=42, mau=DO).next_to(hdr_nguoc, DOWN, buff=0.5)
+        eq_tu = tex(r"P(\overline{K_1} \cap M) = 0,2 \cdot 0,64 = 0,128", co=50, mau=DO).next_to(hdr_nguoc, DOWN, buff=0.5)
         self.am("pop")
         self.play(FadeIn(tag_02), FadeIn(tag_64), Write(eq_tu), run_time=0.65)
 
@@ -361,7 +361,7 @@ class MachDienCongTac(KenVideo):
         )
 
         self.den("s24")
-        tang_txt = chu("0,80 → 0,85", co=42, mau=VANG, dam=True).next_to(nen_thanh, DOWN, buff=0.25)
+        tang_txt = chu("0,80 → 0,85", co=42, mau=VANG, dam=True).next_to(nen_thanh, UP, buff=0.25)
         self.play(
             FadeIn(tang_txt),
             Indicate(self.bong, color=VANG, scale_factor=1.15),
