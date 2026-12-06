@@ -1,0 +1,12 @@
+{
+  "scene": "NapCuaGiengTroi",
+  "title": "Nắp cửa giếng trời Oxyz — gói gọn trong 1 tam giác đều",
+  "caption": "Bài toán nắp cửa giếng trời Oxyz nhìn dài nhưng thật ra giải gọn bằng đúng một tam giác đều. Video này chỉ cách tận dụng quan hệ vuông góc để tìm góc mở mà không phải lập phương trình tọa độ cồng kềnh. Nếu nắp cửa mở đúng 45 độ thì giá trị biểu thức trong bài bằng bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#Oxyz", "#HìnhHọcKhôngGian"],
+  "bia": {
+    "nho": "Oxyz thực tế lớp 12",
+    "dong": ["Nắp cửa giếng trời", "gọn trong [[1 tam giác đều]]"],
+    "hoi": "Không cần đặt tọa độ điểm C?",
+    "giay": 50
+  }
+}
