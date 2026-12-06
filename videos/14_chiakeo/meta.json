@@ -1,0 +1,12 @@
+{
+  "scene": "ChiaKeoEuler",
+  "title": "Bài toán chia kẹo Euler: Một hình ảnh giải mọi dạng",
+  "caption": "Chia kẹo, đếm nghiệm phương trình hay bất phương trình nguyên đều quy về một hình ảnh: xếp kẹo rồi đặt vách ngăn. Không cần học thuộc nhiều công thức rời rạc, chỉ cần thêm hoặc bớt kẹo để đưa mọi điều kiện về ít nhất 1. Câu cuối chia 10 viên kẹo cho 4 bạn, mỗi bạn ít nhất 2 viên, bạn ra bao nhiêu cách?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#TổHợp", "#ChiaKẹoEuler", "#ÔnThiTHPT"],
+  "bia": {
+    "nho": "Tổ hợp – Xác suất",
+    "dong": ["Bài toán chia kẹo Euler", "một cách nghĩ [[giải mọi dạng]]"],
+    "hoi": "Vì sao không cần học thuộc công thức?",
+    "giay": 26
+  }
+}
