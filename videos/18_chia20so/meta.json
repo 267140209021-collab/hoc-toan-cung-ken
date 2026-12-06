@@ -1,0 +1,12 @@
+{
+  "scene": "Chon3SoCachNhau",
+  "title": "Chọn 3 số từ 1 đến 20 cách nhau ít nhất 3 đơn vị",
+  "caption": "Chọn 3 số từ 1 đến 20 sao cho hiệu hai số bất kỳ lớn hơn hoặc bằng 3. Thay vì chia trường hợp, chỉ cần rút tạm 4 ô trống bắt buộc ra khỏi dãy là bài toán về ngay chọn 3 ô bất kỳ trong 16 ô. Nếu đổi đề thành cách nhau ít nhất 4 đơn vị thì xác suất ra bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#TổHợp"],
+  "bia": {
+    "nho": "Xác suất — Tổ hợp",
+    "dong": ["Chọn 3 số từ 1 đến 20", "cách nhau [[ít nhất 3 đơn vị]]"],
+    "hoi": "Đếm sao cho khỏi rối?",
+    "giay": 32
+  }
+}
