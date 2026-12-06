@@ -1,0 +1,12 @@
+{
+  "scene": "GocSutLonNhat",
+  "title": "Đứng ở đâu trên đường chạy để góc sút bóng rộng nhất?",
+  "caption": "Đứng ở đâu trên đường chạy để góc sút vào khung thành rộng nhất? Tách góc thành hiệu hai góc trong tam giác vuông giúp bỏ hẳn căn thức và khớp đúng tiếp điểm đường tròn qua hai cột dọc. Nếu chạy cách cột dọc 4 m thì nên sút khi cách biên ngang bao nhiêu mét?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#CựcTrị", "#LượngGiác", "#ÔnThiTHPT"],
+  "bia": {
+    "nho": "Bài toán thực tế Toán 12",
+    "dong": ["Đứng ở đâu thì", "[[góc sút rộng nhất?]]"],
+    "hoi": "Cách biên ngang bao nhiêu mét?",
+    "giay": 58
+  }
+}
