@@ -18,11 +18,10 @@ class DienTich4MoHinh(KenVideo):
 
     # ---------- Mở đầu (s01 - s03) ----------
     def mo_dau(self):
-        tieu = khoi(["Bài diện tích thực tế", "không cho sẵn phương trình"], co=52, dam=True).move_to(UP * 5.0)
+        tieu = khoi(["Bài diện tích thực tế", "không cho sẵn phương trình"], co=52, dam=True).move_to(UP * 5.2)
         self.hien(tieu, am="pop", run_time=0.5)
 
         self.den("s02")
-        # 3 hình minh hoạ nhỏ: cổng, logo, vườn elip
         ax1 = Axes(x_range=[-2, 2, 2], y_range=[0, 2, 2], x_length=1.8, y_length=1.3, tips=False)
         cong = VGroup(
             ax1.plot(lambda x: 1.8 - 0.45 * x**2, x_range=[-2, 2], color=XANH, stroke_width=4),
@@ -41,16 +40,16 @@ class DienTich4MoHinh(KenVideo):
         elip = Ellipse(width=1.9, height=1.2, color=LUC, fill_color=LUC, fill_opacity=0.3, stroke_width=4)
         h3 = VGroup(elip, chu("Vườn", co=34, mau=XAM).next_to(elip, DOWN, buff=0.2))
 
-        ba_hinh = VGroup(h1, h2, h3).arrange(RIGHT, buff=0.55).move_to(UP * 1.6)
+        ba_hinh = VGroup(h1, h2, h3).arrange(RIGHT, buff=0.55).move_to(UP * 2.3)
         self.play(LaggedStart(*[FadeIn(h, shift=UP * 0.25) for h in ba_hinh], lag_ratio=0.18), run_time=0.8)
 
-        mui = Arrow(UP * 0.2, DOWN * 0.9, color=VANG, stroke_width=5)
-        tp = tex(r"\int_a^b f(x)\,dx", co=60, mau=VANG).move_to(DOWN * 1.9)
+        mui = Arrow(UP * 0.7, DOWN * 0.3, color=VANG, stroke_width=5)
+        tp = tex(r"\int_a^b f(x)\,dx", co=54, mau=VANG).move_to(DOWN * 1.4)
         self.am("vut")
         self.play(GrowArrow(mui), Write(tp), run_time=0.7)
 
         self.den("s03")
-        bon = khoi(["4 mô hình hay gặp", "mỗi mô hình 1 kỹ năng"], co=52, mau=VANG, dam=True).move_to(DOWN * 4.3)
+        bon = khoi(["4 mô hình hay gặp", "mỗi mô hình 1 kỹ năng"], co=50, mau=VANG, dam=True).move_to(DOWN * 4.4)
         self.hien(bon, am="ding", run_time=0.45)
 
     # ---------- Mô hình 1: Cổng parabol có cửa (s04 - s14) ----------
@@ -62,9 +61,9 @@ class DienTich4MoHinh(KenVideo):
 
         ax = Axes(
             x_range=[-4.8, 4.8, 2], y_range=[0, 6.8, 2],
-            x_length=6.8, y_length=4.4, tips=False,
+            x_length=6.4, y_length=4.2, tips=False,
             axis_config={"color": XAM, "stroke_width": 2.5},
-        ).move_to(UP * 2.1)
+        ).move_to(UP * 2.3)
         f = lambda x: 6 - (3 / 8) * x**2
 
         self.den("s05")
@@ -87,55 +86,53 @@ class DienTich4MoHinh(KenVideo):
         self.play(FadeIn(cua), FadeIn(rong_cua), FadeIn(gia), run_time=0.6)
 
         self.den("s07")
-        kn1 = the("Kỹ năng 1: Tự đặt hệ trục", XANH, co=42).move_to(DOWN * 2.8)
+        kn1 = the("Kỹ năng 1: Tự đặt hệ trục", XANH, co=42).move_to(DOWN * 2.9)
         self.hien(kn1, am="bup", run_time=0.4)
 
         self.den("s08")
         self.play(FadeOut(VGroup(rong, cao, cao_line, gia, kn1)), run_time=0.3)
-        nhan_x = tex("x", co=36, mau=XAM).next_to(ax.x_axis.get_end(), RIGHT, buff=0.1)
+        nhan_x = tex("x", co=36, mau=XAM).next_to(ax.x_axis.get_end(), RIGHT, buff=0.08)
         nhan_y = tex("y", co=36, mau=XAM).next_to(ax.y_axis.get_end(), UP, buff=0.08)
         goc = tex("O", co=34, mau=XAM).next_to(ax.c2p(0, 0), DL, buff=0.08)
         self.am("vut")
         self.play(Create(ax), FadeIn(nhan_x), FadeIn(nhan_y), FadeIn(goc), run_time=0.6)
 
         self.den("s09")
-        pt = tex(r"y = 6 - ax^2", co=56, mau=TRANG).move_to(DOWN * 1.5)
+        pt = tex(r"y = 6 - ax^2", co=56, mau=TRANG).move_to(DOWN * 1.3)
         self.play(Write(pt), run_time=0.6)
 
         self.den("s10")
         d4 = Dot(ax.c2p(4, 0), color=VANG, radius=0.09)
         l4 = tex("(4;0)", co=34, mau=VANG).next_to(d4, UR, buff=0.08)
-        tim_a = tex(r"(4;0) \Rightarrow a = \frac{3}{8}", co=52, mau=VANG).move_to(DOWN * 2.9)
+        tim_a = tex(r"(4;0) \Rightarrow a = \frac{3}{8}", co=52, mau=VANG).move_to(DOWN * 3.0)
         self.am("ding")
         self.play(FadeIn(d4), FadeIn(l4), Write(tim_a), run_time=0.7)
 
         self.den("s11")
         self.play(FadeOut(VGroup(pt, tim_a)), run_time=0.25)
         mien_cong = ax.get_area(parabol, x_range=[-4, 4], color=XANH, opacity=0.35)
-        s_cong = VGroup(
-            chu("Cổng:", co=44, mau=TRANG),
-            tex(r"\int_{-4}^{4}\left(6-\frac{3}{8}x^2\right)dx = 32", co=44, mau=VANG),
-        ).arrange(RIGHT, buff=0.2).move_to(DOWN * 1.6)
+        nhan_cong = chu("Diện tích cổng:", co=40, mau=TRANG).move_to(DOWN * 0.9)
+        s_cong = tex(r"\int_{-4}^{4}\left(6-\frac{3}{8}x^2\right)dx = 32", co=44, mau=VANG).move_to(DOWN * 2.2)
         self.am("ding")
-        self.play(FadeIn(mien_cong), FadeIn(s_cong[0]), Write(s_cong[1]), run_time=0.8)
+        self.play(FadeIn(mien_cong), FadeIn(nhan_cong), Write(s_cong), run_time=0.8)
 
         self.den("s12")
         d2 = Dot(ax.c2p(2, 4.5), color=LUC, radius=0.09)
         net_x = DashedLine(ax.c2p(2, 0), ax.c2p(2, 4.5), color=LUC, stroke_width=2.5)
-        y2 = tex(r"x=2 \Rightarrow y(2)=4,5", co=50, mau=LUC).move_to(DOWN * 3.1)
+        y2 = tex(r"x=2 \Rightarrow y(2)=4{,}5", co=48, mau=LUC).move_to(DOWN * 3.8)
         self.play(FadeIn(d2), Create(net_x), Write(y2), run_time=0.6)
 
         self.den("s13")
         cua_to = cua.copy().set_fill(DO, opacity=0.45)
         s_cua = VGroup(
-            chu("Cửa:", co=44, mau=TRANG),
-            tex(r"4 \cdot 4,5 = 18", co=50, mau=DO),
-        ).arrange(RIGHT, buff=0.2).move_to(DOWN * 4.4)
+            chu("Cửa:", co=42, mau=TRANG),
+            tex(r"4 \cdot 4{,}5 = 18", co=48, mau=DO),
+        ).arrange(RIGHT, buff=0.2).move_to(DOWN * 5.1)
         self.am("pop")
         self.play(FadeIn(cua_to), FadeIn(s_cua[0]), Write(s_cua[1]), run_time=0.6)
 
         self.den("s14")
-        self.play(FadeOut(VGroup(y2, s_cua)), run_time=0.25)
+        self.play(FadeOut(VGroup(nhan_cong, s_cong, y2, s_cua)), run_time=0.25)
         mien_trai = ax.get_area(parabol, x_range=[-4, -2], color=VANG, opacity=0.65)
         mien_phai = ax.get_area(parabol, x_range=[2, 4], color=VANG, opacity=0.65)
         mien_tren = ax.get_area(
@@ -143,8 +140,8 @@ class DienTich4MoHinh(KenVideo):
             bounded_graph=ax.plot(lambda x: 4.5, x_range=[-2, 2]),
             color=VANG, opacity=0.65,
         )
-        con_lai = chu("Trang trí: 32 − 18 = 14 m²", co=46, mau=VANG, dam=True).move_to(DOWN * 3.0)
-        chi_phi = chu("Chi phí: 2 800 000 đ", co=50, mau=LUC, dam=True).move_to(DOWN * 4.3)
+        con_lai = chu("Trang trí: 32 − 18 = 14 m²", co=48, mau=VANG, dam=True).move_to(DOWN * 2.0)
+        chi_phi = chu("Chi phí: 2 800 000 đ", co=52, mau=LUC, dam=True).move_to(DOWN * 3.6)
         self.am("ding")
         self.play(FadeIn(VGroup(mien_trai, mien_phai, mien_tren)), FadeIn(con_lai), run_time=0.6)
         self.hien(chi_phi, am="ding", run_time=0.4)
@@ -158,15 +155,14 @@ class DienTich4MoHinh(KenVideo):
 
         ax = Axes(
             x_range=[-2.4, 2.4, 1], y_range=[-2.4, 2.4, 1],
-            x_length=5.0, y_length=5.0, tips=False,
+            x_length=4.6, y_length=4.6, tips=False,
             axis_config={"color": XAM, "stroke_width": 2.5},
-        ).move_to(UP * 2.0)
+        ).move_to(UP * 2.4)
         vuong = Polygon(
             ax.c2p(-2, -2), ax.c2p(2, -2), ax.c2p(2, 2), ax.c2p(-2, 2),
             color=TRANG, stroke_width=3.5,
         )
 
-        # 4 cánh đối xứng
         g_duoi = ax.plot(lambda x: x**2 / 2, x_range=[0, 2], color=XANH, stroke_width=3.5)
         g_tren = ax.plot(lambda x: np.sqrt(2 * x), x_range=[0, 2], color=XANH, stroke_width=3.5)
         canh_1 = ax.get_area(g_tren, x_range=[0, 2], bounded_graph=g_duoi, color=XANH, opacity=0.55)
@@ -175,15 +171,15 @@ class DienTich4MoHinh(KenVideo):
         canh_4 = canh_1.copy().rotate(3 * PI / 2, about_point=ax.c2p(0, 0))
         bon_canh = VGroup(canh_1, canh_2, canh_3, canh_4)
 
-        hv_txt = chu("Hình vuông cạnh 4", co=42, mau=XAM).move_to(DOWN * 1.4)
+        hv_txt = chu("Hình vuông cạnh 4", co=42, mau=XAM).move_to(DOWN * 0.7)
         self.play(Create(vuong), FadeIn(bon_canh), FadeIn(hv_txt), run_time=0.7)
 
         self.den("s16")
-        hai_pb = tex(r"y = \frac{x^2}{2},\quad x = \frac{y^2}{2}", co=50, mau=TRANG).move_to(DOWN * 2.6)
+        hai_pb = tex(r"y = \frac{x^2}{2},\quad x = \frac{y^2}{2}", co=48, mau=TRANG).move_to(DOWN * 2.3)
         self.play(Write(hai_pb), run_time=0.6)
 
         self.den("s17")
-        kn2 = the("Kỹ năng 2: Dùng đối xứng", XANH, co=42).move_to(DOWN * 4.1)
+        kn2 = the("Kỹ năng 2: Dùng đối xứng", XANH, co=42).move_to(DOWN * 4.2)
         self.hien(kn2, am="bup", run_time=0.4)
 
         self.den("s18")
@@ -210,13 +206,13 @@ class DienTich4MoHinh(KenVideo):
         self.play(FadeOut(hai_pb), run_time=0.2)
         c_tren = ax.plot(lambda x: np.sqrt(2 * x), x_range=[0, 2], color=VANG, stroke_width=5)
         c_duoi = ax.plot(lambda x: x**2 / 2, x_range=[0, 2], color=LUC, stroke_width=5)
-        t_tren = VGroup(chu("Trên:", co=42, mau=VANG), tex(r"y = \sqrt{2x}", co=48, mau=VANG)).arrange(RIGHT, buff=0.2).move_to(DOWN * 1.5)
-        t_duoi = VGroup(chu("Dưới:", co=42, mau=LUC), tex(r"y = \frac{x^2}{2}", co=48, mau=LUC)).arrange(RIGHT, buff=0.2).move_to(DOWN * 2.8)
+        t_tren = VGroup(chu("Trên:", co=40, mau=VANG), tex(r"y = \sqrt{2x}", co=44, mau=VANG)).arrange(RIGHT, buff=0.2).move_to(DOWN * 0.8)
+        t_duoi = VGroup(chu("Dưới:", co=40, mau=LUC), tex(r"y = \frac{x^2}{2}", co=44, mau=LUC)).arrange(RIGHT, buff=0.2).move_to(DOWN * 2.4)
         self.play(Create(c_tren), FadeIn(t_tren), run_time=0.5)
         self.play(Create(c_duoi), FadeIn(t_duoi), run_time=0.5)
 
         self.den("s21")
-        s1 = tex(r"\int_0^2\left(\sqrt{2x} - \frac{x^2}{2}\right)dx = \frac{4}{3}", co=44, mau=VANG).move_to(DOWN * 4.4)
+        s1 = tex(r"\int_0^2\left(\sqrt{2x} - \frac{x^2}{2}\right)dx = \frac{4}{3}", co=42, mau=VANG).move_to(DOWN * 4.5)
         self.am("ding")
         self.play(Write(s1), run_time=0.8)
 
@@ -228,13 +224,13 @@ class DienTich4MoHinh(KenVideo):
             canh_4.animate.set_fill(VANG, opacity=0.6),
             run_time=0.5,
         )
-        s_bon = tex(r"4 \cdot \frac{4}{3} = \frac{16}{3} = \frac{1}{3} \cdot 16", co=50, mau=VANG).move_to(DOWN * 1.9)
+        s_bon = tex(r"4 \cdot \frac{4}{3} = \frac{16}{3} = \frac{1}{3} \cdot 16", co=48, mau=VANG).move_to(DOWN * 1.4)
         self.am("ding")
         self.play(Write(s_bon), run_time=0.6)
 
-        khung = Rectangle(width=6.6, height=0.7, color=XAM, stroke_width=3).move_to(DOWN * 3.5)
-        thanh = Rectangle(width=2.2, height=0.7, color=VANG, fill_color=VANG, fill_opacity=0.85, stroke_width=0).align_to(khung, LEFT)
-        ti_le = chu("đúng 1/3 hình vuông", co=44, mau=VANG, dam=True).move_to(DOWN * 4.6)
+        khung = Rectangle(width=6.4, height=0.7, color=XAM, stroke_width=3).move_to(DOWN * 3.1)
+        thanh = Rectangle(width=6.4 / 3, height=0.7, color=VANG, fill_color=VANG, fill_opacity=0.85, stroke_width=0).align_to(khung, LEFT)
+        ti_le = chu("đúng 1/3 hình vuông", co=44, mau=VANG, dam=True).move_to(DOWN * 4.3)
         self.play(Create(khung), FadeIn(thanh), FadeIn(ti_le), run_time=0.6)
 
     # ---------- Mô hình 3: Vườn elip (s23 - s29) ----------
@@ -246,16 +242,16 @@ class DienTich4MoHinh(KenVideo):
 
         ax = Axes(
             x_range=[-9, 9, 4], y_range=[-6, 6, 5],
-            x_length=7.0, y_length=4.4, tips=False,
+            x_length=6.0, y_length=3.9, tips=False,
             axis_config={"color": XAM, "stroke_width": 2.5},
-        ).move_to(UP * 2.2)
+        ).move_to(UP * 2.4)
         f_elip = lambda x: 5 * np.sqrt(max(0.0, 1 - x**2 / 64))
         nua_tren = ax.plot(f_elip, x_range=[-8, 8], color=XANH, stroke_width=4.5)
         nua_duoi = ax.plot(lambda x: -f_elip(x), x_range=[-8, 8], color=XANH, stroke_width=4.5)
         elip = VGroup(nua_tren, nua_duoi)
 
         l_lon = chu("16 m", co=36, mau=TRANG).next_to(ax.c2p(0, -5), DOWN, buff=0.18)
-        l_nho = chu("10 m", co=36, mau=TRANG).next_to(ax.c2p(8, 0), RIGHT, buff=0.12)
+        l_nho = chu("10 m", co=36, mau=TRANG).next_to(ax.c2p(8, 0), RIGHT, buff=0.14)
         self.play(Create(ax), Create(elip), FadeIn(l_lon), FadeIn(l_nho), run_time=0.8)
 
         self.den("s24")
@@ -267,16 +263,16 @@ class DienTich4MoHinh(KenVideo):
         self.play(FadeIn(VGroup(dai_tren, dai_duoi, rong_8, gia)), run_time=0.6)
 
         self.den("s25")
-        kn3 = the("Kỹ năng 3: Phương trình elip, rút y", XANH, co=38).move_to(DOWN * 2.8)
+        kn3 = the("Kỹ năng 3: Phương trình elip, rút y", XANH, co=38).move_to(DOWN * 3.0)
         self.hien(kn3, am="bup", run_time=0.4)
 
         self.den("s26")
         self.play(FadeOut(VGroup(l_lon, l_nho, gia, kn3)), run_time=0.25)
-        pt_elip = tex(r"\frac{x^2}{64} + \frac{y^2}{25} = 1", co=54, mau=TRANG).move_to(DOWN * 1.5)
+        pt_elip = tex(r"\frac{x^2}{64} + \frac{y^2}{25} = 1", co=52, mau=TRANG).move_to(DOWN * 1.0)
         self.play(Write(pt_elip), run_time=0.7)
 
         self.den("s27")
-        rut_y = tex(r"y = 5\sqrt{1 - \frac{x^2}{64}}", co=52, mau=VANG).move_to(DOWN * 3.1)
+        rut_y = tex(r"y = 5\sqrt{1 - \frac{x^2}{64}}", co=50, mau=VANG).move_to(DOWN * 3.3)
         self.am("ding")
         self.play(nua_tren.animate.set_color(VANG), Write(rut_y), run_time=0.7)
 
@@ -284,12 +280,17 @@ class DienTich4MoHinh(KenVideo):
         self.play(FadeOut(VGroup(pt_elip, rut_y)), run_time=0.25)
         l_am4 = tex("-4", co=32, mau=VANG).next_to(ax.c2p(-4, 0), DL, buff=0.06)
         l_duong4 = tex("4", co=32, mau=VANG).next_to(ax.c2p(4, 0), DR, buff=0.06)
-        s_elip = tex(r"S = 2\int_{-4}^{4} 5\sqrt{1-\frac{x^2}{64}}\,dx \approx 76,53", co=44, mau=VANG).move_to(DOWN * 2.0)
+        s_elip_1 = tex(r"S = 2\int_{-4}^{4} 5\sqrt{1-\frac{x^2}{64}}\,dx", co=46, mau=VANG).move_to(DOWN * 1.4)
+        s_elip_2 = VGroup(
+            tex(r"\approx 76{,}53", co=52, mau=VANG),
+            chu("m²", co=46, mau=VANG, dam=True),
+        ).arrange(RIGHT, buff=0.18).move_to(DOWN * 3.2)
         self.am("ding")
-        self.play(FadeIn(l_am4), FadeIn(l_duong4), Write(s_elip), run_time=0.9)
+        self.play(FadeIn(l_am4), FadeIn(l_duong4), Write(s_elip_1), run_time=0.7)
+        self.play(Write(s_elip_2[0]), FadeIn(s_elip_2[1]), run_time=0.4)
 
         self.den("s29")
-        chi_phi = chu("Chi phí ≈ 7 653 000 đ", co=50, mau=LUC, dam=True).move_to(DOWN * 3.8)
+        chi_phi = chu("Chi phí ≈ 7 653 000 đ", co=50, mau=LUC, dam=True).move_to(DOWN * 4.8)
         self.hien(chi_phi, am="ding", run_time=0.45)
 
     # ---------- Mô hình 4: Đường thẳng chia đôi diện tích (s30 - s36) ----------
@@ -301,61 +302,66 @@ class DienTich4MoHinh(KenVideo):
 
         ax = Axes(
             x_range=[-2.5, 2.5, 1], y_range=[0, 4.8, 1],
-            x_length=6.0, y_length=4.4, tips=False,
+            x_length=5.0, y_length=4.0, tips=False,
             axis_config={"color": XAM, "stroke_width": 2.5},
-        ).move_to(UP * 2.2)
+        ).move_to(UP * 2.4)
 
         self.den("s31")
-        pb = ax.plot(lambda x: x**2, x_range=[-2.15, 2.15], color=XANH, stroke_width=4.5)
-        y4 = ax.plot(lambda x: 4, x_range=[-2.15, 2.15], color=TRANG, stroke_width=3.5)
+        pb = ax.plot(lambda x: x**2, x_range=[-2.1, 2.1], color=XANH, stroke_width=4.5)
+        y4 = ax.plot(lambda x: 4, x_range=[-2.1, 2.1], color=TRANG, stroke_width=3.5)
         mien = ax.get_area(y4, x_range=[-2, 2], bounded_graph=pb, color=XANH, opacity=0.3)
-        l_pb = tex("y=x^2", co=36, mau=XANH).next_to(ax.c2p(2.1, 4.4), RIGHT, buff=0.08)
-        l_y4 = tex("y=4", co=36, mau=TRANG).next_to(ax.c2p(-2.1, 4), LEFT, buff=0.08)
+        l_pb = tex("y=x^2", co=34, mau=XANH).next_to(ax.c2p(2.05, 4.2), RIGHT, buff=0.08)
+        l_y4 = tex("y=4", co=34, mau=TRANG).next_to(ax.c2p(-2.05, 4.0), LEFT, buff=0.08)
         self.play(Create(ax), Create(pb), Create(y4), FadeIn(mien), FadeIn(l_pb), FadeIn(l_y4), run_time=0.8)
 
         self.den("s32")
         m_val = ValueTracker(1.4)
         duong_m = always_redraw(lambda: Line(
-            ax.c2p(-2.3, m_val.get_value()), ax.c2p(2.3, m_val.get_value()),
+            ax.c2p(-2.15, m_val.get_value()), ax.c2p(2.15, m_val.get_value()),
             color=VANG, stroke_width=4.5,
         ))
         nhan_m = always_redraw(lambda: chu(
-            f"y = {m_val.get_value():.2f}", co=34, mau=VANG, dam=True
-        ).next_to(ax.c2p(2.3, m_val.get_value()), RIGHT, buff=0.08))
+            f"y = {m_val.get_value():.1f}".replace(".", ","), co=34, mau=VANG, dam=True
+        ).next_to(ax.c2p(2.15, m_val.get_value()), RIGHT, buff=0.08))
         mien_duoi = always_redraw(lambda: ax.get_area(
             ax.plot(lambda x: m_val.get_value(), x_range=[-np.sqrt(m_val.get_value()), np.sqrt(m_val.get_value())]),
             x_range=[-np.sqrt(m_val.get_value()), np.sqrt(m_val.get_value())],
             bounded_graph=pb, color=VANG, opacity=0.55,
         ))
         self.play(FadeIn(mien_duoi), Create(duong_m), FadeIn(nhan_m), run_time=0.4)
-        self.play(m_val.animate.set_value(3.3), run_time=0.7)
+        self.play(m_val.animate.set_value(3.2), run_time=0.7)
         self.play(m_val.animate.set_value(2.0), run_time=0.5)
 
         self.den("s33")
-        kn4 = the("Kỹ năng 4: Đặt ẩn, lập phương trình", XANH, co=38).move_to(DOWN * 1.6)
+        kn4 = the("Kỹ năng 4: Đặt ẩn, lập phương trình", XANH, co=38).move_to(DOWN * 1.4)
         self.hien(kn4, am="bup", run_time=0.4)
 
         self.den("s34")
         self.play(FadeOut(kn4), run_time=0.25)
-        s_tong = tex(r"S = \frac{32}{3}", co=54, mau=TRANG).move_to(DOWN * 1.3)
+        s_tong = tex(r"S = \frac{32}{3}", co=50, mau=TRANG).move_to(DOWN * 0.9)
         self.am("pop")
         self.play(Write(s_tong), run_time=0.5)
 
         self.den("s35")
-        s_duoi = tex(r"S_1 = \int_{-\sqrt{m}}^{\sqrt{m}}(m - x^2)\,dx = \frac{4}{3}m^{3/2}", co=42, mau=VANG).move_to(DOWN * 2.8)
-        self.play(Write(s_duoi), run_time=0.9)
+        s_duoi_1 = tex(r"S_1 = \int_{-\sqrt{m}}^{\sqrt{m}}(m - x^2)\,dx", co=46, mau=VANG).move_to(DOWN * 2.6)
+        s_duoi_2 = tex(r"= \frac{4}{3}m^{3/2}", co=48, mau=VANG).move_to(DOWN * 4.3)
+        self.play(Write(s_duoi_1), run_time=0.6)
+        self.play(Write(s_duoi_2), run_time=0.4)
 
         self.den("s36")
+        self.play(FadeOut(VGroup(s_tong, s_duoi_1, s_duoi_2)), run_time=0.25)
         m_dung = 16 ** (1 / 3)
-        giai_m = tex(r"\frac{4}{3}m^{3/2}=\frac{16}{3} \Rightarrow m=\sqrt[3]{16}\approx 2,52", co=42, mau=LUC).move_to(DOWN * 4.5)
+        giai_1 = tex(r"\frac{4}{3}m^{3/2} = \frac{16}{3} \Rightarrow m^{3/2} = 4", co=46, mau=VANG).move_to(DOWN * 1.6)
+        giai_2 = tex(r"m = \sqrt[3]{16} \approx 2{,}52", co=52, mau=LUC).move_to(DOWN * 3.5)
         self.am("ding")
-        self.play(m_val.animate.set_value(m_dung), Write(giai_m), run_time=1.0)
+        self.play(m_val.animate.set_value(m_dung), Write(giai_1), run_time=0.7)
+        self.play(Write(giai_2), run_time=0.5)
 
     # ---------- Kết (s37 - s39) ----------
     def ket(self):
         self.den("s37")
         self.sang()
-        tieu = chu("4 bước làm bài diện tích", co=52, mau=VANG, dam=True).move_to(UP * 5.2)
+        tieu = chu("4 bước làm bài diện tích", co=52, mau=VANG, dam=True).move_to(UP * 4.8)
         self.hien(tieu, am="pop", run_time=0.4)
 
         buoc = [
@@ -364,7 +370,7 @@ class DienTich4MoHinh(KenVideo):
             "3. Xác định trên/dưới và cận",
             "4. Tính tích phân",
         ]
-        ys = [3.0, 1.2, -0.6, -2.4]
+        ys = [2.4, 0.4, -1.6, -3.6]
         for idx, (nd, y) in enumerate(zip(buoc, ys)):
             if idx > 0:
                 self.den("s37", 0.22 * idx)
@@ -377,8 +383,8 @@ class DienTich4MoHinh(KenVideo):
             "Cổng rộng 8 m, cao 6 m.",
             "Nếu cửa rộng 6 m thì",
             "diện tích trang trí là bao nhiêu?",
-        ], co=50, dam=True).move_to(UP * 2.0)
+        ], co=50, dam=True).move_to(UP * 1.8)
         self.hien(hoi, am="bup", run_time=0.5)
 
         self.den("s39")
-        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 1.6), am="ding")
+        self.hien(the("Bình luận nhé!", VANG, co=56).move_to(DOWN * 1.8), am="ding")
