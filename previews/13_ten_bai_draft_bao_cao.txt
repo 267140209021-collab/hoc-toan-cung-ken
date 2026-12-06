@@ -1,0 +1,8 @@
+BÁO CÁO BỐ CỤC: 13_ten_bai (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s04 (22.8s) CHỮ NHỎ (cỡ ~29): "Dây cáp:"
+s04 (22.8s) CHỮ NHỎ (cỡ ~28): "CM=22{,}5,\; AM=13{,}5"
+s17 (101.3s) TRÀN VÙNG AN TOÀN (dưới 0.51): "\Rightarrow MB = 13{,}5\;\mathrm{d…" — x[-3.88;3.88] y[-7.21;-6.33]
+s20 (114.7s) CHỮ NHỎ (cỡ ~28): "Tam giác MAB đều"
+s21 (119.8s) ĐÈ NHAU (chồng 0.55×0.29): "13,5" y[0.47;0.89]  với  "30^\circ" y[0.29;0.79]
