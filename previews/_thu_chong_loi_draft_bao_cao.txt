@@ -1,0 +1,6 @@
+BÁO CÁO BỐ CỤC: _thu_chong_loi (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+LỖI LATEX (đã tự sửa, nên viết lại): \text{Diện tích} = ① \Leftrightarrow x
+LỖI LATEX (đã tự sửa, nên viết lại): \text{thể tích} ⇔ V
+s03 (6.5s) ĐÈ NHAU (chồng 5.35×0.53): "Tốc độ 3,14 m/phút" y[-1.32;-0.68]  với  "\text{the tich} \Leftrightarrow V" y[-1.26;-0.55]
