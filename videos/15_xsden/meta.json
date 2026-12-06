@@ -1,0 +1,12 @@
+{
+  "scene": "MachDienCongTac",
+  "title": "Đèn đang sáng, xác suất công tắc K1 đóng là bao nhiêu?",
+  "caption": "Bốn công tắc mắc thành hai nhánh song song, mỗi cái có xác suất đóng là 0,8. Thay vì chia nhiều trường hợp, chỉ cần xét ngược lúc K1 hở mà đèn vẫn sáng là ra ngay. Nếu bỏ hẳn K2 đi thì đáp số tăng hay giảm?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuấtCóĐiềuKiện", "#ÔnThiTHPT"],
+  "bia": {
+    "nho": "Xác suất có điều kiện · Toán 12",
+    "dong": ["Đèn đang sáng,", "xác suất [[K1 đóng]]?"],
+    "hoi": "Vẫn là 0,8 hay tăng lên?",
+    "giay": 58
+  }
+}
