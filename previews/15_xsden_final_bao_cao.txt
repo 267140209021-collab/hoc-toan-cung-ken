@@ -1,0 +1,8 @@
+BÁO CÁO BỐ CỤC: 15_xsden (final)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s06 (16.7s) TRÀN VÙNG AN TOÀN (trái 0.94, phải 0.94): "P(K_1 \mid M) = \frac{P(K_1 \cap M…" — x[-5.09;5.09] y[4.48;6.62]
+s15 (49.5s) ĐÈ NHAU (chồng 0.22×0.02): "P(K_1 \mid M) = \frac{P(K_1 \cap M…" y[4.48;6.62]  với  "?" y[4.16;4.54]
+s20 (67.1s) CHỮ NHỎ (cỡ ~29): "P(\overline{K_1} \cap M) = 0{,}2 \…"
+s20 (67.1s) ĐÈ NHAU (chồng 0.76×0.29): "P(K_1 \mid M) = \frac{P(K_1 \cap M…" y[4.48;6.62]  với  "0{,}2" y[4.23;4.81]
+s24 (83.0s) TRÀN VÙNG AN TOÀN (dưới 0.25): "0,80 → 0,85" — x[-1.75;1.75] y[-6.95;-6.42]
