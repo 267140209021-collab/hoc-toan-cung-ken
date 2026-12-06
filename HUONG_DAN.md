@@ -134,3 +134,9 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
    - Hết lỗi: tải artifact "video", gửi mp4 cho Gem/Gemini xem soát đồng bộ nếu muốn.
 5. Bản cuối: tab Actions → "Làm video" → **Run workflow** → điền `videos/NN_ten`, chất lượng `final` → render 1080×1920 + ảnh bìa tự động. (Cách cũ: commit có chữ final, vẫn dùng được.)
 6. Tải artifact "video" (mp4 + bia.png) → đăng.
+
+## Làm nhiều video một lúc (cập nhật 12/2026)
+- File giọng đặt tên gì cũng được (.mp3/.m4a/.wav), miễn mỗi video ở một thư mục riêng. Không cần đổi thành giong.mp3.
+- Tải file vào nhiều thư mục trong cùng một lần commit → máy dựng song song tất cả, mỗi video một dòng trong lượt chạy.
+- Bản final nhiều video: Actions → Run workflow → ô video ghi các thư mục cách nhau dấu cách, vd `videos/12_dien_tich videos/13_the_tich`.
+- Mỗi video có artifact riêng: `video-<tên thư mục>`.
