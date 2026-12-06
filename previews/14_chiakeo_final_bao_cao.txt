@@ -1,11 +1,4 @@
 BÁO CÁO BỐ CỤC: 14_chiakeo (final)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-mở đầu (0.9s) CHỮ NHỎ (cỡ ~29): "Chia kẹo"
-mở đầu (0.9s) CHỮ NHỎ (cỡ ~29): "Đếm nghiệm"
-mở đầu (0.9s) CHỮ NHỎ (cỡ ~29): "Chọn đồ"
-s04 TRỄ NHỊP 0.4s: hình của câu s04 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s05 TRỄ NHỊP 2.0s: hình của câu s05 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s06 TRỄ NHỊP 2.4s: hình của câu s06 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s07 TRỄ NHỊP 3.0s: hình của câu s07 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s13 (43.4s) CHỮ NHỎ (cỡ ~28): "x_1 + x_2 + \dots + x_k = n \quad …"
+mở đầu (0.9s) CHỮ NHỎ (cỡ ~27): "x+y+z=7"
