@@ -1,0 +1,21 @@
+Chọn ngẫu nhiên ba số khác nhau từ một đến hai mươi, xác suất để hai số bất kỳ cách nhau ít nhất ba đơn vị là bao nhiêu?
+Đề rất ngắn, nhưng nếu ngồi chia từng trường hợp thì đếm mệt nghỉ luôn.
+Không gian mẫu trước nhé: chọn ba số bất kỳ trong hai mươi số là C ba của hai mươi, bằng một nghìn một trăm bốn mươi cách.
+Giờ xét điều kiện.
+Gọi ba số chọn được theo thứ tự từ bé đến lớn là a, b, c.
+Hiệu hai số bất kỳ lớn hơn hoặc bằng ba, nghĩa là b trừ a lớn hơn hoặc bằng ba, và c trừ b cũng lớn hơn hoặc bằng ba.
+Còn c trừ a khi đó chắc chắn lớn hơn hoặc bằng sáu rồi, khỏi cần xét.
+Nhìn lên dãy hai mươi số này: vì b cách a ít nhất ba đơn vị, nên hai ô ngay sau a chắc chắn phải bỏ trống.
+Tương tự, hai ô ngay sau b cũng chắc chắn phải bỏ trống.
+Bây giờ ta thử rút tạm bốn ô màu đỏ này ra khỏi dãy.
+Cả dãy bị đẩy dồn lại, chỉ còn đúng mười sáu ô.
+Lúc này ba số a, b, c rơi vào ba vị trí mới là a, b trừ hai và c trừ bốn.
+Chẳng còn điều kiện cách nhau gì nữa, miễn là ba ô khác nhau, đứng sát cạnh nhau cũng được.
+Ngược lại, bạn cứ chọn đại ba ô bất kỳ trong mười sáu ô, rồi nhét trả lại hai ô trống sau ô thứ nhất và hai ô trống sau ô thứ hai.
+Dãy lại đủ hai mươi số, mà ba số mình chọn chắc chắn cách nhau ít nhất ba đơn vị.
+Tức là mỗi cách chọn thỏa đề ứng với đúng một cách chọn ba ô bất kỳ trong mười sáu ô.
+Vậy số cách chọn thỏa mãn là C ba của mười sáu, bằng năm trăm sáu mươi cách.
+Lấy năm trăm sáu mươi chia một nghìn một trăm bốn mươi, ta được hai mươi tám phần năm mươi bảy, làm tròn là không phẩy bốn chín.
+Gần một nửa luôn, nhìn tưởng ít cách mà hóa ra lại khá nhiều.
+Áp dụng đúng cách rút bớt ô trống này: nếu đề đổi thành cách nhau ít nhất bốn đơn vị thì xác suất ra bao nhiêu?
+Bình luận nhé!
