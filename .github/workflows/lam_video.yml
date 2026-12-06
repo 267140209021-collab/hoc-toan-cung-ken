@@ -5,8 +5,8 @@ name: Lam video (1 nut)
 # Xem HUONG_DAN.md.
 
 on:
-  # Tự chạy khi bạn tải file lên thư mục video (bản nháp). Tải nhiều thư mục trong
-  # một lần commit thì dựng song song tất cả. Ghi "final" trong lời commit để ra bản đăng.
+  # Tự chạy khi bạn tải file lên thư mục video (dựng thẳng bản đăng + ảnh bìa). Tải nhiều thư mục trong
+  # một lần commit thì dựng song song tất cả. Ghi "nhap" trong lời commit nếu chỉ muốn bản nháp.
   push:
     branches: [main]
     paths:
@@ -58,8 +58,9 @@ jobs:
           else
             if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
             DS=$(git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -E '^videos/[^/]+/' | cut -d/ -f1-2 | sort -u || true)
-            CL=draft
-            if echo "$LOI_COMMIT" | grep -qi final; then CL=final; fi
+            # Mặc định dựng thẳng bản đăng; ghi "nhap" hoặc "draft" trong lời commit nếu chỉ muốn bản nháp
+            CL=final
+            if echo "$LOI_COMMIT" | grep -qiE "nhap|nháp|draft"; then CL=draft; fi
           fi
           OK=()
           while IFS= read -r v; do

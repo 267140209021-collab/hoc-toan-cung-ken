@@ -140,3 +140,8 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 - Tải file vào nhiều thư mục trong cùng một lần commit → máy dựng song song tất cả, mỗi video một dòng trong lượt chạy.
 - Bản final nhiều video: Actions → Run workflow → ô video ghi các thư mục cách nhau dấu cách, vd `videos/12_dien_tich videos/13_the_tich`.
 - Mỗi video có artifact riêng: `video-<tên thư mục>`.
+
+## Mặc định dựng thẳng bản đăng (cập nhật 12/2026)
+- Upload đủ file là máy tự dựng **bản final** 1080×1920 + ảnh bìa + caption, không cần bấm Run workflow.
+- Video xong nằm ở trang **Releases** của repo, mỗi video một mục.
+- Chỉ muốn bản nháp nhanh để soát: ghi chữ `nhap` trong lời commit.
