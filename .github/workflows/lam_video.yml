@@ -57,14 +57,15 @@ jobs:
             CL="${IN_CL:-final}"
           else
             if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
-            DS=$(git diff --name-only "$TRUOC" HEAD | grep -E '^videos/[^/]+/' | cut -d/ -f1-2 | sort -u || true)
+            DS=$(git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -E '^videos/[^/]+/' | cut -d/ -f1-2 | sort -u || true)
             CL=draft
             if echo "$LOI_COMMIT" | grep -qi final; then CL=final; fi
           fi
           OK=()
-          for v in $DS; do
+          while IFS= read -r v; do
+            [ -z "$v" ] && continue
             if [ -f "$v/scene.py" ] && [ -f "$v/meta.json" ]; then OK+=("$v"); else echo "Bỏ qua $v (chưa có scene.py hoặc meta.json)"; fi
-          done
+          done <<< "$DS"
           JSON=$(printf '%s\n' "${OK[@]}" | grep -v '^$' | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
           echo "Sẽ làm: $JSON ($CL)"
           echo "ds=$JSON" >> "$GITHUB_OUTPUT"
@@ -96,7 +97,7 @@ jobs:
           if [ -z "$IN_LAI" ]; then
             if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
             # đổi file giọng thì phiên âm lại
-            if git diff --name-only "$TRUOC" HEAD | grep -qiE "^$VIDEO/[^/]+\.(mp3|m4a|wav|aac|ogg)$"; then LAI=1; fi
+            if git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -qiE "^$VIDEO/[^/]+\.(mp3|m4a|wav|aac|ogg)$"; then LAI=1; fi
           fi
           echo "VIDEO=$VIDEO" >> "$GITHUB_ENV"
           echo "CL=$CL" >> "$GITHUB_ENV"
