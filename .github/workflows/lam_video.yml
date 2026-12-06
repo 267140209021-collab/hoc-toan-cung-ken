@@ -5,6 +5,15 @@ name: Lam video (1 nut)
 # Xem HUONG_DAN.md.
 
 on:
+  # Tự chạy khi bạn tải file lên một thư mục video (bản nháp).
+  # Muốn dựng bản đăng: ghi chữ "final" trong lời commit khi tải file lên.
+  push:
+    branches: [main]
+    paths:
+      - "videos/*/scene.py"
+      - "videos/*/meta.json"
+      - "videos/*/loi.txt"
+      - "videos/*/giong.*"
   workflow_dispatch:
     inputs:
       video:
@@ -26,17 +35,47 @@ jobs:
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 0. Xác định video cần làm
+        env:
+          IN_VIDEO: ${{ inputs.video }}
+          IN_CL: ${{ inputs.chat_luong }}
+          IN_LAI: ${{ inputs.phien_am_lai }}
+          TRUOC: ${{ github.event.before }}
+          LOI_COMMIT: ${{ github.event.head_commit.message }}
+        run: |
+          if [ -n "$IN_VIDEO" ]; then
+            VIDEO="${IN_VIDEO%/}"; CL="${IN_CL:-final}"; LAI="${IN_LAI:-0}"
+          else
+            if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
+            VIDEO=$(git diff --name-only "$TRUOC" HEAD | grep -E '^videos/[^/]+/' | cut -d/ -f1-2 | sort -u | head -1)
+            CL=draft
+            if echo "$LOI_COMMIT" | grep -qi final; then CL=final; fi
+            LAI=0
+            # đổi file giọng thì phiên âm lại
+            if git diff --name-only "$TRUOC" HEAD | grep -qE "^$VIDEO/giong\.(mp3|m4a|wav|aac|ogg|MP3|M4A)$"; then LAI=1; fi
+          fi
+          if [ -z "$VIDEO" ] || [ ! -f "$VIDEO/meta.json" ] || [ ! -f "$VIDEO/scene.py" ]; then
+            echo "Chưa đủ file (cần ít nhất scene.py và meta.json trong $VIDEO), bỏ qua."
+            echo "BO_QUA=1" >> "$GITHUB_ENV"; exit 0
+          fi
+          echo "VIDEO=$VIDEO" >> "$GITHUB_ENV"
+          echo "CL=$CL" >> "$GITHUB_ENV"
+          echo "LAI=$LAI" >> "$GITHUB_ENV"
+          echo "Làm video: $VIDEO, chất lượng: $CL, phiên âm lại: $LAI"
 
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: 1. Cài môi trường (Manim, LaTeX, ffmpeg, font)
+        if: env.BO_QUA != '1'
         run: bash tools/setup_env.sh
 
       - name: 2. Chuẩn bị file giọng
-        env:
-          VIDEO: ${{ inputs.video }}
+        if: env.BO_QUA != '1'
         run: |
           cd "$VIDEO"
           GOC=$(ls giong.mp3 giong.m4a giong.wav giong.aac giong.ogg giong.MP3 giong.M4A 2>/dev/null | head -1 || true)
@@ -56,9 +95,7 @@ jobs:
           echo "Độ dài giọng: $(ffprobe -v error -show_entries format=duration -of csv=p=0 giong.flac) giây"
 
       - name: 3. Phiên âm và căn từng câu
-        env:
-          VIDEO: ${{ inputs.video }}
-          LAI: ${{ inputs.phien_am_lai }}
+        if: env.BO_QUA != '1'
         run: |
           if [ "$KHONG_GIONG" = "1" ]; then echo "Video không lời, không cần phiên âm."; exit 0; fi
           if [ -f "$VIDEO/moc.json" ] && [ "$LAI" != "1" ]; then
@@ -70,9 +107,8 @@ jobs:
           python tools/can_cau.py "$VIDEO" large-v3
 
       - name: 4. Dựng video
+        if: env.BO_QUA != '1'
         env:
-          VIDEO: ${{ inputs.video }}
-          CL: ${{ inputs.chat_luong }}
           KEN_GIONG: "1"
         run: |
           FLAG=""
@@ -80,10 +116,8 @@ jobs:
           python tools/build.py "$VIDEO" $FLAG
 
       - name: 4b. Ảnh bìa (chỉ bản final)
-        if: inputs.chat_luong == 'final'
+        if: env.CL == 'final' && env.BO_QUA != '1'
         continue-on-error: true
-        env:
-          VIDEO: ${{ inputs.video }}
         run: |
           pip install -q playwright
           TEN=$(basename "$VIDEO")
@@ -91,9 +125,7 @@ jobs:
           python tools/lam_bia.py "$VIDEO" "dist/${TEN}_final.mp4" "dist/${TEN}_bia.png"
 
       - name: 5. Lưu mốc thời gian và ảnh kiểm tra vào repo
-        if: always()
-        env:
-          VIDEO: ${{ inputs.video }}
+        if: always() && env.BO_QUA != '1'
         run: |
           mkdir -p previews
           cp dist/*.png dist/*_bao_cao.txt previews/ 2>/dev/null || true
@@ -108,9 +140,26 @@ jobs:
             git pull --rebase --autostash origin main && git push origin HEAD:main && break
             sleep $((RANDOM % 10 + 5))
           done
+          # Tóm tắt hiện ngay trên trang lần chạy (xem được trên điện thoại)
+          TEN=$(basename "$VIDEO")
+          URL="https://github.com/${{ github.repository }}/blob/main/previews"
+          {
+            echo "## ${TEN} (${CL})"
+            echo ""
+            echo "Tải video, ảnh bìa, caption: kéo xuống mục **Artifacts** → **video**."
+            echo ""
+            echo "### Báo cáo bố cục (copy gửi Gemini nếu có lỗi)"
+            echo '```'
+            cat "previews/${TEN}_${CL}_bao_cao.txt" 2>/dev/null || echo "Không có báo cáo (có thể bước dựng bị lỗi, xem log bước 4)."
+            echo '```'
+            echo "### Ảnh kiểm tra"
+            for f in previews/${TEN}_${CL}_dense*.png previews/${TEN}_bia.png; do
+              [ -f "$f" ] && echo "- [$(basename "$f")](${URL}/$(basename "$f"))"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
 
       - name: 6. Lưu video để tải về
-        if: always()
+        if: always() && env.BO_QUA != '1'
         uses: actions/upload-artifact@v4
         with:
           name: video
