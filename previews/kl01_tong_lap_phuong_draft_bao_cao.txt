@@ -1,0 +1,4 @@
+BÁO CÁO BỐ CỤC: kl01_tong_lap_phuong (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+Không phát hiện lỗi bố cục.
