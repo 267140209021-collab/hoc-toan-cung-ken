@@ -204,3 +204,19 @@ jobs:
           name: video-${{ env.TEN_VIDEO }}
           path: dist/
           retention-days: 30
+
+      - name: 7. Đưa vào trang Releases (mỗi video một mục, giữ mãi)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TEN=$(basename "$VIDEO")
+          [ -f "dist/${TEN}_${CL}.mp4" ] || { echo "Chưa có video, bỏ qua."; exit 0; }
+          TAG="video-$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","-",s).strip("-") or "x")' "$TEN")"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TEN" --notes "Video $TEN. Bản mới nhất tự thay vào đây mỗi lần dựng."
+          FILES=("dist/${TEN}_${CL}.mp4")
+          [ -f "dist/${TEN}_caption.txt" ] && FILES+=("dist/${TEN}_caption.txt")
+          [ -f "dist/${TEN}_bia.png" ] && FILES+=("dist/${TEN}_bia.png")
+          gh release upload "$TAG" "${FILES[@]}" --clobber
+          echo "### Tải nhanh: https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
