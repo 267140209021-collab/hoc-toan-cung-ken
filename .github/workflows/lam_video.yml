@@ -154,7 +154,7 @@ jobs:
             echo '```'
             echo "### Ảnh kiểm tra"
             for f in previews/${TEN}_${CL}_dense*.png previews/${TEN}_bia.png; do
-              [ -f "$f" ] && echo "- [$(basename "$f")](${URL}/$(basename "$f"))"
+              if [ -f "$f" ]; then echo "- [$(basename "$f")](${URL}/$(basename "$f"))"; fi
             done
           } >> "$GITHUB_STEP_SUMMARY"
 
