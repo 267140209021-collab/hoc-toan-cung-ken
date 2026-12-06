@@ -136,7 +136,7 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 6. Tải artifact "video" (mp4 + bia.png) → đăng.
 
 ## Làm nhiều video một lúc (cập nhật 12/2026)
-- File giọng đặt tên gì cũng được (.mp3/.m4a/.wav), miễn mỗi video ở một thư mục riêng. Không cần đổi thành giong.mp3.
+- Tên thư mục video và tên file giọng đặt tùy ý (có dấu, dấu cách đều được). Chỉ loi.txt, meta.json, scene.py phải đúng tên.
 - Tải file vào nhiều thư mục trong cùng một lần commit → máy dựng song song tất cả, mỗi video một dòng trong lượt chạy.
 - Bản final nhiều video: Actions → Run workflow → ô video ghi các thư mục cách nhau dấu cách, vd `videos/12_dien_tich videos/13_the_tich`.
 - Mỗi video có artifact riêng: `video-<tên thư mục>`.
