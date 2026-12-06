@@ -11,7 +11,7 @@ Hãy trả về đúng 3 khối code, theo thứ tự: `loi.txt`, `scene.py`, `m
 
 ## 1. loi.txt – lời thu
 
-- Viết liền thành **một đoạn**, tiếng Việt tự nhiên như đang giảng, khoảng 450–600 từ cho 2–3 phút.
+- Viết liền thành **một đoạn**, tiếng Việt tự nhiên như đang giảng, độ dài theo nội dung: đủ để hiểu trọn ý, không thừa câu nào (xem skill ken-video).
 - Mỗi câu kết thúc bằng `.` `?` hoặc `!`. Máy tách câu theo đúng ba dấu này, nên **không** dùng dấu chấm ở chỗ khác (không viết tắt "v.v.", không viết số thập phân bằng dấu chấm).
 - **Mọi con số và công thức viết bằng chữ** để đọc đúng: "hai phẩy bảy một tám", "x bình phương", "căn của hai", "một phần n".
 - Câu đầu tiên phải là **hook**: một câu hỏi hoặc tình huống gây tò mò, vào thẳng vấn đề, không chào hỏi.
