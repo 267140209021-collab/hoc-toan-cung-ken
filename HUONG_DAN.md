@@ -127,10 +127,10 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 
 1. **Gem "Ken Video"** trên Gemini: phần hướng dẫn dán "Bạn viết scene.py cho kênh Học Toán Cùng Ken, theo đúng tài liệu đính kèm", đính kèm GOI_GEMINI.txt. Tạo một lần, dùng mãi.
 2. Gửi Gem: đề bài + kịch bản/lời thu (loi.txt) + file ghi âm → Gem trả `scene.py` và `meta.json`.
-3. Trên GitHub web (app hoặc trình duyệt): vào `videos/` → Add file → Upload files → kéo vào thư mục `videos/NN_ten/` gồm `scene.py`, `meta.json`, `loi.txt`, `giong.wav`. Commit.
+3. Trên GitHub web (app hoặc trình duyệt): vào `videos/` → Add file → Upload files → kéo vào thư mục `videos/NN_ten/` gồm `scene.py`, `meta.json`, `loi.txt`, `giong.m4a` (file ghi âm mặc định của Android, nhẹ hơn wav nhiều; web GitHub giới hạn 25 MB/file). Commit.
    → Tự chạy bản **draft** (~5–8 phút).
 4. Vào tab **Actions** → bấm lượt chạy mới nhất → trang **Summary** có báo cáo bố cục + ảnh xem trước.
-   - Có lỗi (TRÀN / ĐÈ / CHỮ NHỎ / TRỄ NHỊP): copy báo cáo gửi Gem → nhận scene.py mới → upload đè → tự chạy lại.
+   - Có lỗi (TRÀN / ĐÈ / CHỮ NHỎ / TRỄ NHỊP): gửi Gem cả báo cáo lẫn ảnh preview → nhận scene.py mới → mở scene.py trên GitHub, bấm bút chì, chọn hết, dán code mới, Commit → tự chạy lại (không phiên âm lại).
    - Hết lỗi: tải artifact "video", gửi mp4 cho Gem/Gemini xem soát đồng bộ nếu muốn.
-5. Bản cuối: sửa nhẹ bất kỳ file nào (vd meta.json) và ghi chữ **final** trong lời commit → render 1080×1920 + ảnh bìa tự động.
+5. Bản cuối: tab Actions → "Làm video" → **Run workflow** → điền `videos/NN_ten`, chất lượng `final` → render 1080×1920 + ảnh bìa tự động. (Cách cũ: commit có chữ final, vẫn dùng được.)
 6. Tải artifact "video" (mp4 + bia.png) → đăng.
