@@ -122,3 +122,15 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 - Mỗi lần bấm **Lam video (1 nut)**, máy tự soát chữ đè nhau, tràn mép, chữ quá nhỏ, hình trễ nhịp và ghi vào `previews/<thư_mục>_draft_bao_cao.txt` (hoặc `_final_bao_cao.txt`).
   Khi nhờ Gemini sửa, gửi file báo cáo này **trước**, sau đó mới gửi ảnh `dense`. Báo cáo ghi "Không phát hiện lỗi bố cục." là đạt.
 - Bản **final** tự làm ảnh bìa `previews/<thư_mục>_bia.png` (cũng có trong mục tải về). Nội dung bìa khai trong `meta.json`, mục `"bia"` (xem GEMINI_PROMPT.md).
+
+## Quy trình bán tự động (miễn phí, chỉ cần điện thoại)
+
+1. **Gem "Ken Video"** trên Gemini: phần hướng dẫn dán "Bạn viết scene.py cho kênh Học Toán Cùng Ken, theo đúng tài liệu đính kèm", đính kèm GOI_GEMINI.txt. Tạo một lần, dùng mãi.
+2. Gửi Gem: đề bài + kịch bản/lời thu (loi.txt) + file ghi âm → Gem trả `scene.py` và `meta.json`.
+3. Trên GitHub web (app hoặc trình duyệt): vào `videos/` → Add file → Upload files → kéo vào thư mục `videos/NN_ten/` gồm `scene.py`, `meta.json`, `loi.txt`, `giong.wav`. Commit.
+   → Tự chạy bản **draft** (~5–8 phút).
+4. Vào tab **Actions** → bấm lượt chạy mới nhất → trang **Summary** có báo cáo bố cục + ảnh xem trước.
+   - Có lỗi (TRÀN / ĐÈ / CHỮ NHỎ / TRỄ NHỊP): copy báo cáo gửi Gem → nhận scene.py mới → upload đè → tự chạy lại.
+   - Hết lỗi: tải artifact "video", gửi mp4 cho Gem/Gemini xem soát đồng bộ nếu muốn.
+5. Bản cuối: sửa nhẹ bất kỳ file nào (vd meta.json) và ghi chữ **final** trong lời commit → render 1080×1920 + ảnh bìa tự động.
+6. Tải artifact "video" (mp4 + bia.png) → đăng.
