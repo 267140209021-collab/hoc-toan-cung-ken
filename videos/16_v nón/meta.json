@@ -1,0 +1,12 @@
+{
+  "scene": "BeNonNuoc",
+  "title": "Bơm nước đều vào bể nón ngược, mặt nước dâng nhanh hay chậm?",
+  "caption": "Bơm nước với lưu lượng không đổi vào bể hình nón ngược, mực nước không dâng đều mà chậm dần theo bình phương chiều cao. Bài toán này cho thấy bản chất trực quan của đạo hàm hàm hợp: tốc độ dâng tỉ lệ nghịch với diện tích mặt thoáng. Nếu mực nước cao 2 m (gấp đôi lúc 1 m), tốc độ dâng giảm đi mấy lần?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#ĐạoHàm", "#ỨngDụngĐạoHàm", "#ÔnThiTHPT"],
+  "bia": {
+    "nho": "Ứng dụng đạo hàm 12",
+    "dong": ["Bơm nước đều vào [[bể nón ngược]]", "tốc độ dâng thay đổi ra sao?"],
+    "hoi": "Lúc h = 1 m, nước dâng bao nhiêu m/phút?",
+    "giay": 62
+  }
+}
