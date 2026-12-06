@@ -53,7 +53,7 @@ def main():
     anh = base64.b64encode(khung.read_bytes()).decode()
 
     co = 72 if len(dong) <= 2 else (64 if len(dong) == 3 else 56)
-    cao_anh = 980 if len(dong) <= 2 else 860
+    cao_anh = 1120 if len(dong) <= 2 else (1000 if len(dong) == 3 else 900)
     the_dong = "\n".join(
         f'<p style="margin:0;font-size:{co}px;font-weight:800;line-height:1.18">{to_mau(d)}</p>' for d in dong)
     the_nho = (f'<p style="margin:70px 0 0;font-size:38px;font-weight:700;color:#8FA0C4">{html.escape(nho)}</p>'

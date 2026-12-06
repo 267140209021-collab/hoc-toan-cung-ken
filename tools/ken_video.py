@@ -80,7 +80,7 @@ CO_TOI_THIEU_TEX = 55      # MathTex (cỡ thật = co * 1.9)
 
 def _ten(m):
     if isinstance(m, (Text, MarkupText)):
-        s = m.text
+        s = getattr(m, "original_text", None) or m.text
     else:
         s = getattr(m, "tex_string", "") or "công thức"
     s = " ".join(str(s).split())

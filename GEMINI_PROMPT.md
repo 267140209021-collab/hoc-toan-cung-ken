@@ -160,3 +160,24 @@ Khi tôi ghi "video không lời", chỉ trả về **2 khối**: `scene.py` và
 - Nội dung xếp quanh giữa màn hình (y từ khoảng 4,5 tới −4,5), không dồn hết lên nửa trên.
 - meta.json thêm dòng `"khong_giong": true`.
 - Mẫu tham khảo trong repo: `videos/kl01_tong_lap_phuong/scene.py` (hình 2D), `videos/kl02_the_tich_chop/scene.py` (hình 3D tự xoay), `videos/kl03_dao_ham_tu_ve/scene.py` (đồ thị, tiếp tuyến chạy).
+
+---
+
+## Phụ lục: tự soát bố cục, hàm mới, ảnh bìa (cập nhật 12/2026)
+
+**Báo cáo bố cục.** Mỗi lần dựng, máy tự soát mọi chữ và công thức đang hiện sau từng hiệu ứng, rồi ghi file `previews/<thư_mục>_<draft|final>_bao_cao.txt`. Mỗi dòng gồm: câu đang đọc (giây), loại lỗi, tọa độ. Các loại lỗi:
+- `TRÀN VÙNG AN TOÀN (phải 0.70)`: vượt lề bao nhiêu đơn vị → dời vào hoặc thu nhỏ.
+- `ĐÈ NHAU (chồng 5.66×0.77)`: hai khối chữ/công thức chồng lên nhau, kèm khoảng y của từng khối → giãn ra, nên dùng `.next_to(khối_trên, DOWN, buff=0.4)`.
+- `CHỮ NHỎ (cỡ ~28)`: khó đọc trên điện thoại → tách dòng hoặc rút gọn công thức.
+- `TRỄ NHỊP 0.8s`: hình của câu xuất hiện muộn hơn lời → rút ngắn run_time các hiệu ứng trước đó.
+Khi sửa, đọc báo cáo này TRƯỚC, sửa hết các dòng trong đó, rồi mới xem ảnh `dense` để chỉnh thẩm mỹ. Báo cáo "Không phát hiện lỗi bố cục." là đạt về kỹ thuật.
+
+**Hàm mới trong ken_video.py:**
+- `hang(chu("Cổng:"), tex(r"\int ... = 32"), buff=0.2)`: xếp chữ + công thức thành một hàng, tự thu nhỏ nếu quá rộng. Luôn dùng hàm này thay cho `VGroup(...).arrange(RIGHT)`.
+- `so(2.52)` → "2,52" cho chữ thường. Trong `tex(...)`, viết "4,5" sẽ tự đổi thành `4{,}5`.
+
+**Ảnh bìa tự động** (chỉ bản final, ra file `previews/<thư_mục>_bia.png` và trong mục tải về). Khai báo trong meta.json:
+```json
+"bia": {"nho": "Đề thi thử Sở ...", "dong": ["Dòng tiêu đề 1", "dòng 2 có [[chữ tô vàng]]"], "hoi": "Câu hỏi gợi tò mò?", "giay": 40}
+```
+`giay` = khung hình ở giây thứ mấy dùng làm hình minh họa (chọn lúc hình đẹp và đầy đủ nhất). `{{...}}` = tô đỏ.
