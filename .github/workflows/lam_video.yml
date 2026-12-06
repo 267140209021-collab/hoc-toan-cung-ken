@@ -97,7 +97,7 @@ jobs:
           if [ -z "$IN_LAI" ]; then
             if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
             # đổi file giọng thì phiên âm lại
-            if git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -qiE "^$VIDEO/[^/]+\.(mp3|m4a|wav|aac|ogg)$"; then LAI=1; fi
+            if git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -F "$VIDEO/" | grep -qiE "\.(mp3|m4a|wav|aac|ogg)$"; then LAI=1; fi
           fi
           echo "VIDEO=$VIDEO" >> "$GITHUB_ENV"
           echo "CL=$CL" >> "$GITHUB_ENV"
@@ -192,8 +192,8 @@ jobs:
             cat "previews/${TEN}_${CL}_bao_cao.txt" 2>/dev/null || echo "Không có báo cáo (có thể bước dựng bị lỗi, xem log bước 4)."
             echo '```'
             echo "### Ảnh kiểm tra"
-            for f in previews/${TEN}_${CL}_dense*.png previews/${TEN}_bia.png; do
-              if [ -f "$f" ]; then echo "- [$(basename "$f")](${URL}/$(basename "$f"))"; fi
+            for f in "previews/${TEN}_${CL}"_dense*.png "previews/${TEN}_bia.png"; do
+              if [ -f "$f" ]; then B=$(basename "$f"); echo "- [$B](${URL}/$(python3 -c 'import sys,urllib.parse;print(urllib.parse.quote(sys.argv[1]))' "$B"))"; fi
             done
           } >> "$GITHUB_STEP_SUMMARY"
 
