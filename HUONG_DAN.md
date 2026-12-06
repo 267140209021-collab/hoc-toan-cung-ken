@@ -141,8 +141,9 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 - Bản final nhiều video: Actions → Run workflow → ô video ghi các thư mục cách nhau dấu cách, vd `videos/12_dien_tich videos/13_the_tich`.
 - Mỗi video có artifact riêng: `video-<tên thư mục>`.
 
-## Mặc định dựng thẳng bản đăng (cập nhật 12/2026)
-- Upload đủ file là máy tự dựng **bản final** 1080×1920 + ảnh bìa + caption, không cần bấm Run workflow.
+## Chế độ dựng (cập nhật 12/2026, mới nhất)
+- Upload đủ file là máy tự **dựng nháp → tự soát báo cáo → nếu sạch thì tự dựng final** 1080×1920 + ảnh bìa + caption. Nếu còn lỗi nặng (tràn, đè, hiệu ứng lỗi, LaTeX lỗi, trễ ≥ 1 giây) thì dừng ở nháp, Summary ghi rõ lỗi.
+- Lời commit có `final` = dựng thẳng final, bỏ qua soát.
 - Video xong nằm ở trang **Releases** của repo, mỗi video một mục.
 - Chỉ muốn bản nháp nhanh để soát: ghi chữ `nhap` trong lời commit.
 
@@ -159,3 +160,9 @@ Xem lỗi của lần chạy gần nhất: `gh run view --log-failed`
 | Muốn dựng lại một video bất kỳ | Actions → **Lam video (1 nut)** → Run workflow → điền `videos/<tên>` → `final`. |
 
 Sửa thư viện `tools/ken_video.py` xong thì chạy `python tools/tao_goi_gemini.py` để cập nhật GOI_GEMINI.txt, rồi tải file mới lên skill ken-video.
+
+## Làm trên laptop với Antigravity (nhanh nhất)
+1. Cài một lần: Git, GitHub CLI (`winget install GitHub.cli`, rồi `gh auth login`), Antigravity. Clone repo: `gh repo clone 267140209021-collab/hoc-toan-cung-ken`, mở thư mục đó trong Antigravity.
+2. Mỗi video: chép 4 file (loi.txt, scene.py, meta.json, file giọng) vào `videos/<tên>/`, rồi nhắn agent: **"làm video <tên> theo AGENTS.md"**. Agent tự kiểm tra, đẩy lên, chờ máy dựng, đọc báo cáo, tự sửa scene.py tối đa 3 vòng, xong báo link Releases.
+3. Hệ thống hỏng (workflow đỏ không phải do scene.py): nhắn agent "sửa lỗi hệ thống, đây là log: ..." — agent đọc AGENTS.md mục 6.
+Không có laptop: dùng Jules (jules.google.com) nối repo, giao việc tương tự; Jules mở Pull Request, bạn bấm Merge.
