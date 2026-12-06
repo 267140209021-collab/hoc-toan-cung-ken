@@ -36,6 +36,48 @@ Y_TREN = 6.5
 Y_DUOI = -6.5
 
 
+# ---------- LaTeX chống lỗi ----------
+# Gemini hay viết tiếng Việt trong \text{} hoặc ký tự lạ (①, ⇔...) làm LaTeX báo lỗi và hỏng
+# cả video. Hai lớp dưới đây thay cho MathTex/Tex gốc: lỗi thì tự bỏ dấu tiếng Việt, thay ký tự
+# lạ rồi dựng lại, đồng thời ghi vào báo cáo thay vì làm dừng máy.
+import unicodedata as _ud
+
+_KY_TU_LA = {"⇔": r"\Leftrightarrow ", "⇒": r"\Rightarrow ", "→": r"\to ", "≤": r"\le ", "≥": r"\ge ",
+             "≠": r"\ne ", "≈": r"\approx ", "×": r"\times ", "·": r"\cdot ", "−": "-", "∞": r"\infty ",
+             "π": r"\pi ", "α": r"\alpha ", "β": r"\beta ", "°": r"^\circ ", "√": r"\sqrt "}
+CANH_BAO_LATEX = []
+
+
+def _lam_sach_tex(chuoi):
+    for k, v in _KY_TU_LA.items():
+        chuoi = chuoi.replace(k, v)
+    chuoi = chuoi.replace("đ", "d").replace("Đ", "D")
+    chuoi = "".join(c for c in _ud.normalize("NFD", chuoi) if _ud.category(c) != "Mn")
+    return "".join(c if ord(c) < 128 else " " for c in chuoi)
+
+
+class MathTex(MathTex):
+    def __init__(self, *chuoi, **kw):
+        try:
+            super().__init__(*chuoi, **kw)
+        except Exception as e:
+            sach = [_lam_sach_tex(c) if isinstance(c, str) else c for c in chuoi]
+            CANH_BAO_LATEX.append(f"LỖI LATEX (đã tự sửa, nên viết lại): {''.join(map(str, chuoi))[:70]}")
+            print("[ken_video] LaTeX lỗi, dựng lại bản đã làm sạch:", e)
+            super().__init__(*sach, **kw)
+
+
+class Tex(Tex):
+    def __init__(self, *chuoi, **kw):
+        try:
+            super().__init__(*chuoi, **kw)
+        except Exception as e:
+            sach = [_lam_sach_tex(c) if isinstance(c, str) else c for c in chuoi]
+            CANH_BAO_LATEX.append(f"LỖI LATEX (đã tự sửa, nên viết lại): {''.join(map(str, chuoi))[:70]}")
+            print("[ken_video] LaTeX lỗi, dựng lại bản đã làm sạch:", e)
+            super().__init__(*sach, **kw)
+
+
 def tex(s, co=60, mau=TRANG):
     """Công thức LaTeX (chỉ ký hiệu toán, KHÔNG viết tiếng Việt trong này).
     MathTex trông nhỏ hơn Text cùng cỡ ~2 lần nên nhân 1,9; tự thu nhỏ nếu quá rộng."""
@@ -175,8 +217,44 @@ class KenVideo(KenScene):
                         khoa = ("de",) + tuple(sorted((ta, tb)))
                         self._bao(khoa, f"ĐÈ NHAU (chồng {w:.2f}×{h:.2f}): \"{ta}\" y[{ad:.2f};{at:.2f}]  với  \"{tb}\" y[{bd:.2f};{bt:.2f}]")
 
+    # Hiệu ứng hiện/ẩn mà áp lên hình tự vẽ lại (always_redraw, có updater) dễ làm Manim
+    # dừng với lỗi "zip() argument ... shorter". Tạm dừng updater trong lúc hiệu ứng chạy.
+    _HIEN_AN = (FadeIn, FadeOut, Create, Uncreate, Write, Unwrite, DrawBorderThenFill,
+                GrowFromCenter, GrowFromPoint, GrowFromEdge, SpinInFromNothing, ShowIncreasingSubsets)
+
     def play(self, *args, **kwargs):
-        super().play(*args, **kwargs)
+        tam_dung = []
+        for an in args:
+            if isinstance(an, self._HIEN_AN):
+                m = getattr(an, "mobject", None)
+                if m is not None and any(x.updaters for x in m.get_family()):
+                    m.suspend_updating()
+                    tam_dung.append(m)
+        try:
+            super().play(*args, **kwargs)
+        except Exception as e:
+            # Không để một hiệu ứng lỗi làm hỏng cả video: hiện/ẩn ngay rồi chờ đúng thời lượng.
+            self._bao(("loi_play", self._cau_hien, type(e).__name__),
+                      f"HIỆU ỨNG LỖI (đã bỏ qua, nên sửa): {type(e).__name__}: {str(e)[:80]}")
+            print("[ken_video] hiệu ứng lỗi, bỏ qua:", repr(e))
+            for an in args:
+                m = getattr(an, "mobject", None)
+                if m is None:
+                    continue
+                if isinstance(an, (FadeOut, Uncreate, Unwrite)) or getattr(an, "remover", False):
+                    self.remove(m)
+                elif m not in self.mobjects:
+                    self.add(m)
+            rt = kwargs.get("run_time")
+            if not rt:
+                rt = max([getattr(a, "run_time", 0) or 0 for a in args] + [0.3])
+            try:
+                self.wait(max(0.05, float(rt)))
+            except Exception:
+                pass
+        finally:
+            for m in tam_dung:
+                m.resume_updating()
         try:
             self.kiem_tra_bo_cuc()
         except Exception as e:      # không bao giờ để việc soát làm hỏng video
@@ -189,7 +267,7 @@ class KenVideo(KenScene):
         dist.mkdir(exist_ok=True)
         dong = [f"BÁO CÁO BỐ CỤC: {ten} ({cl})",
                 "Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.", ""]
-        dong += self._loi or ["Không phát hiện lỗi bố cục."]
+        dong += CANH_BAO_LATEX + (self._loi or ([] if CANH_BAO_LATEX else ["Không phát hiện lỗi bố cục."]))
         (dist / f"{ten}_{cl}_bao_cao.txt").write_text("\n".join(dong) + "\n", encoding="utf-8")
         print("\n".join(dong))
 
