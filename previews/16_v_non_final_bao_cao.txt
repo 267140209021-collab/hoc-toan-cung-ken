@@ -2,3 +2,4 @@ BÁO CÁO BỐ CỤC: 16_v_non (final)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
 s04 (11.7s) TRÀN VÙNG AN TOÀN (trái 0.02): "H = 4 m" — x[-4.17;-2.33] y[2.21;2.59]
+s22 (75.1s) ĐÈ NHAU (chồng 5.73×0.53): "h'(t) = \frac{Q}{S(h)}" y[-4.65;-2.18]  với  "Tốc độ dâng h'(t): 1,51 m/phút" y[-4.31;-3.75]
