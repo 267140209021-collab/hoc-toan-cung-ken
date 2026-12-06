@@ -44,6 +44,10 @@ Người dùng sẽ đọc to lời này. Nó phải nghe như một anh sinh vi
 - Mở bằng "Nhiều bạn nghĩ ngay tới X, nhưng..." hoặc "Mẹo ở đây là..." (công thức mở đầu kiểu AI). Nếu cần nói học sinh hay làm cách nào, nói cụ thể và ngắn ("Gắn tọa độ rồi đạo hàm? Làm được, nhưng mất mười phút.").
 - Bộ ba tính từ, câu cân đối kiểu văn mẫu, câu cảm thán liên tục.
 - Đọc nguyên văn công thức dài: màn hình hiện công thức, lời chỉ nói Ý NGHĨA của nó. Sai: "tan alpha bằng tan góc lớn trừ tan góc nhỏ chia cho một cộng tích hai tan đó". Đúng: "Góc sút bằng góc lớn trừ góc nhỏ. Lấy tan hai vế là ra một phân số."
+- Tự đặt tên cho cách giải ("nén ô đệm", "kỹ thuật nén hình", "thủ thuật X", "phương pháp Y"). Học sinh không biết các tên đó và nghe rất giả. Dùng đúng thuật ngữ SGK (song ánh, tương ứng một – một, biến cố đối, quy tắc nhân...) hoặc tả việc làm bằng lời thường ("bỏ bớt hai ô sau a", "trừ b đi hai").
+- Câu tự xưng là ý then chốt: "Đây là ý then chốt", "Điểm hay của cách này là...". Ý then chốt phải tự lộ ra nhờ hình và câu hỏi.
+- Hứa hẹn độ nhanh: "giải trong đúng hai dòng", "chỉ vài giây".
+- Câu chuyển cảnh không có nội dung: "Bây giờ xét điều kiện.", "Đầu tiên, không gian mẫu là...".
 - Tổng kết chung chung ở cuối ("Bài học rút ra là...", "Qua bài này ta thấy...").
 
 ### Nên làm
