@@ -1,0 +1,40 @@
+Chia kẹo cho bạn, đếm nghiệm phương trình, hay chọn đồ trong cửa hàng.
+Trông khác nhau hẳn, nhưng đều giải bằng một hình ảnh duy nhất: xếp kẹo rồi đặt vách ngăn.
+Đó là bài toán chia kẹo Euler.
+Thử bài dễ nhất: chia bảy viên kẹo giống hệt nhau cho ba bạn, mỗi bạn ít nhất một viên.
+Xếp cả bảy viên thành một hàng ngang.
+Giữa bảy viên kẹo có đúng sáu khoảng trống.
+Đặt hai vách ngăn vào hai khoảng trống bất kỳ, hàng kẹo tách làm ba phần.
+Phần trái cho bạn một, phần giữa cho bạn hai, phần phải cho bạn ba.
+Vì vách chỉ nằm giữa các viên kẹo, nên phần nào cũng có ít nhất một viên.
+Dịch vách đi chỗ khác là ra một cách chia mới.
+Đếm cách chia kẹo hóa ra chỉ là chọn hai trong sáu khoảng trống để đặt vách.
+Kết quả là tổ hợp chập hai của sáu, bằng mười lăm cách.
+Tổng quát với n viên kẹo và k bạn.
+Có n trừ một khoảng trống, cần đặt k trừ một vách ngăn, ra ngay công thức này.
+Nhớ kỹ hai điều: kẹo phải giống hệt nhau, còn người nhận thì khác nhau.
+Giờ đổi luật: vẫn bảy viên kẹo, ba bạn, nhưng có bạn có thể không nhận viên nào.
+Nếu đặt vách luôn thì hai vách dễ dính nhau, khó đếm.
+Cách xử lý rất gọn: mượn tạm ba viên kẹo, phát trước cho mỗi bạn một viên.
+Tổng kẹo tăng lên mười viên, còn điều kiện thì đổi thành mỗi bạn ít nhất một viên.
+Quay đúng về bài gốc: mười viên, chín khoảng trống, đặt hai vách.
+Ta có tổ hợp chập hai của chín, bằng ba mươi sáu cách.
+Khó hơn chút: mười viên kẹo cho ba bạn, điều kiện mỗi bạn một kiểu.
+Bạn một ít nhất ba, bạn hai ít nhất hai, bạn ba thì sao cũng được.
+Đừng nhớ thêm công thức, cứ chỉnh kẹo để cả ba đều cần ít nhất một viên.
+Bạn một đòi ba, phát trước hai viên là còn cần ít nhất một.
+Bạn hai đòi hai, phát trước một viên.
+Bạn ba có thể bằng không, ta mượn thêm một viên đưa vào.
+Nhìn số kẹo còn lại để chia: mười trừ hai, trừ một, cộng một, còn tám viên.
+Chia tám viên cho ba bạn, mỗi bạn ít nhất một.
+Bảy khoảng trống, hai vách ngăn, đáp án là hai mươi mốt cách.
+Đôi khi đề dùng dấu bé hơn hoặc bằng, như tổng ba số nguyên dương không quá bảy.
+Nói theo ngôn ngữ chia kẹo: có bảy viên, nhưng không bắt buộc chia hết.
+Phần kẹo dư cứ bỏ vào một chiếc hộp thừa, coi như bạn thứ tư.
+Hộp thừa có thể rỗng, nên mượn thêm một viên bỏ sẵn vào hộp.
+Thành tám viên kẹo chia cho bốn phần, phần nào cũng có ít nhất một viên.
+Bảy khoảng trống, ba vách ngăn, được ba mươi lăm nghiệm.
+Tất cả các dạng đều chỉ làm một việc: chỉnh lại số kẹo để đưa về mô hình vách ngăn.
+Thử ngay một câu: chia mười viên kẹo giống nhau cho bốn bạn, mỗi bạn ít nhất hai viên.
+Có bao nhiêu cách chia?
+Bình luận nhé!
