@@ -298,8 +298,7 @@ class BeNonNuoc(KenVideo):
         self.den("s22")
         self.play(FadeOut(self.nhom_mat), run_time=0.25)
         self.h_tr.set_value(0.65)
-        self.play(self.ct_tyle.animate.shift(UP * 0.9), run_time=0.25)
-        khung_v2, thanh_v2, nhan_v2 = self._tao_thanh_toc_do(self.h_tr, y_tam=-5.2)
+        khung_v2, thanh_v2, nhan_v2 = self._tao_thanh_toc_do(self.h_tr, y_tam=-5.85)
         self.nhom_v2 = VGroup(khung_v2, thanh_v2, nhan_v2)
         # thanh/nhãn tự vẽ lại theo h nên thêm thẳng, chỉ hiện dần khung
         self.add(thanh_v2, nhan_v2)

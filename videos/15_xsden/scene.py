@@ -318,7 +318,7 @@ class MachDienCongTac(KenVideo):
 
         self.den("s20")
         self.play(FadeOut(VGroup(ghi_tren, ghi_duoi)), run_time=0.2)
-        tag_02 = tex("0,2", co=34, mau=DO).move_to([-1.35, Y_TREN_M + 0.72, 0])
+        tag_02 = tex("0,2", co=34, mau=DO).move_to([-1.85, Y_TREN_M + 0.45, 0])
         tag_64 = tex("0,64", co=34, mau=LUC).move_to([-0.40, Y_DUOI_M + 0.48, 0])
         eq_tu = tex(r"P(\overline{K_1} \cap M) = 0,2 \cdot 0,64 = 0,128", co=50, mau=DO).next_to(hdr_nguoc, DOWN, buff=0.5)
         self.am("pop")
@@ -361,7 +361,9 @@ class MachDienCongTac(KenVideo):
         )
 
         self.den("s24")
-        tang_txt = chu("0,80 → 0,85", co=42, mau=VANG, dam=True).next_to(nen_thanh, UP, buff=0.25)
+        tang_txt = chu("0,80 → 0,85", co=40, mau=VANG, dam=True).next_to(nen_thanh, RIGHT, buff=0.2)
+        if tang_txt.get_right()[0] > 3.9:
+            tang_txt.next_to(nen_thanh, DOWN, buff=0.2)
         self.play(
             FadeIn(tang_txt),
             Indicate(self.bong, color=VANG, scale_factor=1.15),

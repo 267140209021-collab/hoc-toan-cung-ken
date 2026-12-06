@@ -250,11 +250,8 @@ class GocSutLonNhat(KenVideo):
         self.hien(mau_min, am="pop", run_time=0.4)
 
         self.den("s16")
-        self.play(FadeOut(mau_min), ct_gon.animate.move_to(DOWN * 2.25), run_time=0.3)
-        cosi = VGroup(
-            tex(r"x + \frac{146,88}{x} \ge 2\sqrt{x \cdot \frac{146,88}{x}}", co=46, mau=TRANG),
-            tex(r"= 2\sqrt{146,88}", co=46, mau=TRANG),
-        ).arrange(DOWN, buff=0.2).next_to(ct_gon, DOWN, buff=0.45)
+        self.play(FadeOut(mau_min), run_time=0.3)
+        cosi = tex(r"x + \frac{146,88}{x} \ge 2\sqrt{146,88}", co=48, mau=TRANG).next_to(ct_gon, DOWN, buff=0.45)
         self.am("pop")
         self.play(Write(cosi), run_time=0.8)
 
@@ -298,7 +295,7 @@ class GocSutLonNhat(KenVideo):
         tam_i = p_san((9.0 + 16.32) / 2.0, X_OPT)
         ban_kinh = ((9.0 + 16.32) / 2.0) * S
         duong_tron = Circle(radius=ban_kinh, color=LUC, stroke_width=4.5).move_to(tam_i)
-        chu_tiep = chu("Tiếp điểm M → góc sút lớn nhất (16,8°)", co=44, mau=LUC, dam=True).next_to(he_thuc, DOWN, buff=0.55)
+        chu_tiep = khoi(["Tiếp điểm M:", "góc sút lớn nhất (16,8°)"], co=44, mau=LUC, dam=True).next_to(he_thuc, DOWN, buff=0.55)
         self.am("ding")
         self.play(Create(duong_tron), run_time=0.9)
         self.play(Flash(p_san(0, X_OPT), color=VANG, line_length=0.28), FadeIn(chu_tiep), run_time=0.45)
@@ -335,8 +332,9 @@ class GocSutLonNhat(KenVideo):
         hinh_ket = VGroup(b_ngang, d_chay, doan_4, khung_k, t1, t2, dot_m, n_4, n_732, n_x)
 
         hoi = khoi([
-            "Chạy cách cột dọc 4 m thì",
-            "đứng cách biên ngang bao nhiêu mét?",
+            "Chạy cách cột dọc 4 m",
+            "thì đứng cách biên ngang",
+            "bao nhiêu mét?",
         ], co=46, dam=True).move_to(DOWN * 0.55)
         self.play(FadeIn(hinh_ket), FadeIn(hoi, shift=UP * 0.2), run_time=0.6)
 
