@@ -45,7 +45,7 @@ jobs:
             TEN=$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1].rsplit(".",1)[0]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","_",s).strip("_") or "giong")' "$F")
             mkdir -p "cb/$TEN"
             cp "cat_giong/$F" "cb/$TEN/goc.${F##*.}"
-            ffmpeg -v error -y -i "cat_giong/$F" -ac 1 -ar 16000 -c:a pcm_s16le "cb/$TEN/pa.wav"
+            ffmpeg -nostdin -v error -y -i "cat_giong/$F" -ac 1 -ar 16000 -c:a pcm_s16le "cb/$TEN/pa.wav"
             echo "$TEN: $(python tools/cum_loi.py "cb/$TEN/pa.wav" "cb/$TEN" 12)"
             for P in "cb/$TEN"/phan_*.json; do
               K=$(basename "$P" .json); K=${K#phan_}
@@ -132,7 +132,7 @@ jobs:
             python3 tools/gop_phien_am.py "$TEN"
             GOC=$(ls "$D"goc.* | head -1)
             python tools/cat_giong.py "$GOC" "cb/$TEN/pa.json" "lam/$TEN"
-            ffmpeg -v error -y -i "lam/$TEN/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
+            ffmpeg -nostdin -v error -y -i "lam/$TEN/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
             cp "dist/${TEN}_cat_doc_lai.txt" "ra/${TEN}_da_cat.txt"
             { echo "### ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
