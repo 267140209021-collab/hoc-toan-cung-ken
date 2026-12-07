@@ -61,6 +61,8 @@ jobs:
             python tools/cat_giong.py "cat_giong/$F" "$W/pa.json" "$W"
             ffmpeg -v error -y -i "$W/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
             cp "dist/${TEN}_cat_doc_lai.txt" "ra/${TEN}_da_cat.txt"
+            # phiên âm bản gốc (để soát khi cần): giây | chữ
+            python3 -c "import json,sys;d=json.load(open(sys.argv[1]));d=d[next(iter(d))] if isinstance(d,dict) else d;print('\n'.join('%7.2f %7.2f  %s'%(s['start'],s['end'],s['text']) for s in d))" "$W/pa.json" > "ra/${TEN}_phien_am_goc.txt"
             { echo "### $F → ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done < ds.txt
 

@@ -119,8 +119,18 @@ def rut_lang(x, khong_noi=()):
             i = j
         else:
             i += 1
-    # gộp với khoảng không lời theo phiên âm, rồi hợp các khoảng chồng nhau
-    chay = sorted(list(chay) + [(max(0.0, a), min(tong, b)) for a, b in khong_noi if b - a > 0.05])
+    # gộp với khoảng không lời theo phiên âm — CHỈ khi khoảng đó không có tiếng kéo dài
+    # (máy nghe có thể bỏ sót lời; lời nói thật luôn có chuỗi âm to liên tục > 0,35 s)
+    def co_tieng(a, b):
+        i0, i1 = int(a * SR / k), int(b * SR / k)
+        dai = 0
+        for v in lang[i0:i1]:
+            dai = 0 if v else dai + 1
+            if dai * 0.02 > 0.35:
+                return True
+        return False
+    them = [(max(0.0, a), min(tong, b)) for a, b in khong_noi if b - a > 0.05 and not co_tieng(a, b)]
+    chay = sorted(list(chay) + them)
     hop = []
     for a, b in chay:
         if hop and a <= hop[-1][1] + 0.02:
