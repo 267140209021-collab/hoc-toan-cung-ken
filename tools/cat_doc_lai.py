@@ -218,6 +218,10 @@ def do_doc_lai(A, B, gio, tong):
             while q > het_cat and p_ - q < 2 and gio[q][0] - gio[q - 1][1] < 0.2:
                 q -= 1
             if q < p_ and (q == 0 or gio[q][0] - gio[q - 1][1] >= 0.2) and not any(khop[q:p_]):
+                # lần đọc lại cũng có chữ đầu bị nghe sai tương ứng ("Đổi ra…" ↔ "Được ra…") → lùi theo
+                k = p_ - q
+                while k and r - 1 > p_ and gio[r][0] - gio[r - 1][1] < 0.2:
+                    r -= 1; k -= 1
                 p_ = q
             doan, sau = B[p_:r], B[r:r + (r - p_)]
             giong = difflib.SequenceMatcher(None, doan, sau).ratio()
