@@ -157,6 +157,14 @@ def rut_lang(x, khong_noi=()):
 RUT_LANG = "--rut-lang" in sys.argv     # chỉ công cụ cắt giọng thô bật; khi dựng video thì giữ nhịp nghỉ
 
 
+# Tên chữ cái máy hay nghe thành chữ khác: "R" → "error"/"rơ", "h" → "hắt"/"hát"…
+CHU_CAI = {"error": "r", "ro": "r", "erro": "r", "hat": "h", "hach": "h", "tay": "t", "te": "t"}
+
+
+def chuan(am):
+    return [CHU_CAI.get(a, a) for a in am]
+
+
 def do_doc_lai(A, B, gio, tong):
     """So lời thu (A) với phiên âm (B). Lần đọc trọn vẹn khớp thành khối dài nhất; lần đọc dở
     nằm ngoài các khối khớp. Một đoạn KHÔNG khớp được coi là "đọc lại" khi ngay sau nó người
@@ -166,10 +174,20 @@ def do_doc_lai(A, B, gio, tong):
     n = len(B)
     sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
     khop = [False] * n
+    a_cua = {}                                   # chỉ số B → chỉ số A mà nó khớp
     for blk in sm.get_matching_blocks():
         for i in range(blk.size):
             khop[blk.b + i] = True
+            a_cua[blk.b + i] = blk.a + i
     khop_tong = sum(khop)
+
+    def cung_cho(p_, r):
+        """Lần đọc dở B[p:r] khớp vào CÙNG chỗ trong lời thu với lần đọc lại từ r → đúng là đọc lại
+        (dù máy nghe lần đọc lại méo chữ). Cụm từ lặp thật trong lời thu thì khớp vào chỗ khác."""
+        L = r - p_
+        a0 = next((a_cua[k] - (k - r) for k in range(r, min(n, r + L + 4)) if k in a_cua), None)
+        cu = [a_cua[k] for k in range(p_, r) if k in a_cua]
+        return L >= 4 and a0 is not None and bool(cu) and all(a0 - 3 <= a <= a0 + L + 3 for a in cu)
     DEM_LAI = {"nham", "lai", "thoi", "sai"}
     cat, het_cat, i = [], 0, 0
     while i < n:
@@ -196,13 +214,20 @@ def do_doc_lai(A, B, gio, tong):
             # lùi cả hai mốc khi chữ đứng trước cũng giống nhau ("TẤT cả các dạng…" đọc lại)
             while p_ > het_cat and B[p_ - 1] == B[r - 1] and r - 1 > p_:
                 p_ -= 1; r -= 1
+            # lần đọc dở thường bắt đầu ở đầu một cụm lời; nếu chỉ lệch 1–2 âm tiết (máy nghe sai
+            # chữ đầu, ví dụ "Lát" thành "Hắt") thì kéo mốc cắt về đầu cụm
+            q = p_
+            while q > het_cat and p_ - q < 2 and gio[q][0] - gio[q - 1][1] < 0.2:
+                q -= 1
+            if q < p_ and (q == 0 or gio[q][0] - gio[q - 1][1] >= 0.2) and not any(khop[q:p_]):
+                p_ = q
             doan, sau = B[p_:r], B[r:r + (r - p_)]
             giong = difflib.SequenceMatcher(None, doan, sau).ratio()
             # Kiểm chứng: bỏ đoạn này mà lời thu vẫn khớp gần đủ như cũ thì đó là phần thừa;
             # cụm từ lặp THẬT trong lời thu thì bỏ đi sẽ hụt gần hết độ dài đoạn → không cắt.
             bo_di = B[:p_] + B[r:]
             khop_sau = sum(b.size for b in difflib.SequenceMatcher(None, A, bo_di, autojunk=False).get_matching_blocks())
-            thua = khop_sau >= khop_tong - max(1, int(0.3 * (r - p_)))
+            thua = khop_sau >= khop_tong - max(1, int(0.3 * (r - p_))) or cung_cho(p_, r)
             dai = gio[r][0] - gio[p_][0]
             if thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and 0.3 <= dai < 25:
                 cat.append((p_, r))
@@ -254,7 +279,7 @@ def main():
     if A:
         con = list(range(len(B)))
         for _ in range(5):
-            moi = do_doc_lai(A, [B[k] for k in con], [gio[k] for k in con], tong)
+            moi = do_doc_lai(chuan(A), chuan([B[k] for k in con]), [gio[k] for k in con], tong)
             if not moi:
                 break
             xoa = set()
