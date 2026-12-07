@@ -3,7 +3,8 @@ name: Cat giong tho
 # Thả file thu thô (tên gì cũng được) vào thư mục cat_giong/ → máy tự:
 #   bỏ đoạn đọc sai rồi đọc lại (giữ lần đọc cuối) + rút khoảng lặng dài, lặng đầu/cuối.
 # KHÔNG lọc ồn. Kết quả: Releases → mục "Giọng đã cắt" → <tên>_da_cat.wav (đem đi Adobe Enhance).
-# Máy tự tìm loi.txt của video khớp với bản thu; xong thì xóa file thô khỏi cat_giong/ cho gọn.
+# Cách làm: tách file thành từng cụm lời (giữa các chỗ ngừng), chia cho nhiều máy nghe SONG SONG
+# (nghe riêng từng cụm để Whisper không bỏ sót lần đọc lặp), gộp lại rồi dò và cắt.
 
 on:
   push:
@@ -20,9 +21,87 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  cat:
+  chuan_bi:
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    outputs:
+      ds: ${{ steps.c.outputs.ds }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - id: c
+        name: Tách cụm lời, chia việc
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get -o Acquire::Retries=5 update -y >/dev/null || true
+            sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends ffmpeg >/dev/null
+          fi
+          pip install -q numpy
+          mkdir -p cb
+          DS="["
+          while IFS= read -r F; do
+            [ -z "$F" ] && continue
+            TEN=$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1].rsplit(".",1)[0]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","_",s).strip("_") or "giong")' "$F")
+            mkdir -p "cb/$TEN"
+            cp "cat_giong/$F" "cb/$TEN/goc.${F##*.}"
+            ffmpeg -v error -y -i "cat_giong/$F" -ac 1 -ar 16000 -c:a pcm_s16le "cb/$TEN/pa.wav"
+            echo "$TEN: $(python tools/cum_loi.py "cb/$TEN/pa.wav" "cb/$TEN" 12)"
+            for P in "cb/$TEN"/phan_*.json; do
+              K=$(basename "$P" .json); K=${K#phan_}
+              DS="$DS{\"ten\":\"$TEN\",\"phan\":$K},"
+            done
+          done < <(ls cat_giong/ 2>/dev/null | grep -iE '\.(mp3|m4a|wav|flac|aac|ogg|opus|webm|mp4)$' || true)
+          DS="${DS%,}]"
+          echo "Việc: $DS"
+          echo "ds=$DS" >> "$GITHUB_OUTPUT"
+      - if: steps.c.outputs.ds != '[]'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cb
+          path: cb
+          retention-days: 1
+
+  nghe:
+    needs: chuan_bi
+    if: needs.chuan_bi.outputs.ds != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        viec: ${{ fromJSON(needs.chuan_bi.outputs.ds) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-large-v3
+      - uses: actions/download-artifact@v4
+        with:
+          name: cb
+          path: cb
+      - name: Nghe phần ${{ matrix.viec.phan }} của ${{ matrix.viec.ten }}
+        env:
+          TEN: ${{ matrix.viec.ten }}
+          K: ${{ matrix.viec.phan }}
+        run: |
+          pip install -q numpy faster-whisper
+          mkdir -p pa
+          DOAN_JSON="cb/$TEN/phan_$K.json" MO_HINH=large-v3 python tools/phien_am.py "cb/$TEN/pa.wav" "pa/pa__${TEN}__$K.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pa-${{ matrix.viec.ten }}-${{ matrix.viec.phan }}
+          path: pa
+          retention-days: 1
+
+  cat:
+    needs: [chuan_bi, nghe]
+    runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -30,56 +109,35 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: 1. Tìm file cần cắt
-        run: |
-          ls cat_giong/ 2>/dev/null | grep -iE '\.(mp3|m4a|wav|flac|aac|ogg|opus|webm|mp4)$' > ds.txt || true
-          if [ ! -s ds.txt ]; then echo "Thư mục cat_giong/ không có file âm thanh."; echo "TRONG=1" >> "$GITHUB_ENV"; exit 0; fi
-          echo "Sẽ cắt:"; cat ds.txt
-
-      - name: 2. Cài ffmpeg + Whisper
-        if: env.TRONG != '1'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cb
+          path: cb
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pa-*
+          path: pa
+          merge-multiple: true
+      - name: Gộp, dò đọc lại, cắt
         run: |
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get -o Acquire::Retries=5 update -y >/dev/null || true
             sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends ffmpeg >/dev/null
           fi
-          pip install -q numpy faster-whisper
-
-      - name: 3. Cắt từng file
-        if: env.TRONG != '1'
-        run: |
+          pip install -q numpy
           mkdir -p dist ra
           echo "## ✂️ Giọng đã cắt" >> "$GITHUB_STEP_SUMMARY"
-          while IFS= read -r F; do
-            [ -z "$F" ] && continue
-            TEN=$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1].rsplit(".",1)[0]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","_",s).strip("_") or "giong")' "$F")
-            echo "=== $F → $TEN ==="
-            W="lam/$TEN"; mkdir -p "$W"
-            cp "cat_giong/$F" "$W/vao_1.${F##*.}"
-            VAO="$W/vao_1.${F##*.}"
-            : > "ra/${TEN}_da_cat.txt"
-            # Cắt nhiều vòng: cắt xong máy NGHE LẠI bản đã cắt, còn chỗ đọc lại thì cắt tiếp (tối đa 3 vòng)
-            for VONG in 1 2 3; do
-              ffmpeg -v error -y -i "$VAO" -ac 1 -ar 16000 -c:a pcm_s16le "$W/pa.wav"
-              THEO_CUM=1 MO_HINH=large-v3 python tools/phien_am.py "$W/pa.wav" "$W/pa.json"
-              rm -f "$W/giong_goc.flac" "dist/${TEN}_cat_doc_lai.txt"
-              python tools/cat_giong.py "$VAO" "$W/pa.json" "$W"
-              { echo "--- Vòng $VONG ---"; cat "dist/${TEN}_cat_doc_lai.txt"; } >> "ra/${TEN}_da_cat.txt"
-              if grep -qE "Đoạn đọc lại đã cắt: [1-9]" "dist/${TEN}_cat_doc_lai.txt"; then
-                VAO="$W/vao_$((VONG+1)).flac"; cp "$W/giong.flac" "$VAO"
-              else
-                break
-              fi
-            done
-            ffmpeg -v error -y -i "$W/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
-            # phiên âm bản cuối (từng cụm lời) để soát: giây | lời
-            python3 -c "import json,sys;d=json.load(open(sys.argv[1]));d=d[next(iter(d))] if isinstance(d,dict) else d;print('\n'.join('%7.2f %7.2f  %s'%(s['start'],s['end'],s['text']) for s in d))" "$W/pa.json" > "ra/${TEN}_phien_am_ban_cat.txt"
-            { echo "### $F → ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
-          done < ds.txt
+          for D in cb/*/; do
+            TEN=$(basename "$D")
+            python3 tools/gop_phien_am.py "$TEN"
+            GOC=$(ls "$D"goc.* | head -1)
+            python tools/cat_giong.py "$GOC" "cb/$TEN/pa.json" "lam/$TEN"
+            ffmpeg -v error -y -i "lam/$TEN/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
+            cp "dist/${TEN}_cat_doc_lai.txt" "ra/${TEN}_da_cat.txt"
+            { echo "### ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          done
 
-      - name: 4. Đưa vào Releases → "Giọng đã cắt"
-        if: env.TRONG != '1'
+      - name: Đưa vào Releases → "Giọng đã cắt"
         run: |
           TAG=giong-da-cat
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "Giọng đã cắt" --notes "File giọng thô đã bỏ đoạn đọc lại và khoảng lặng dài (chưa lọc ồn). Tải về → Adobe Enhance → tải lên thư mục video."
@@ -87,12 +145,11 @@ jobs:
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "**Tải:** https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: 5. Dọn file thô khỏi cat_giong/
-        if: env.TRONG != '1'
+      - name: Dọn file thô khỏi cat_giong/
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          while IFS= read -r F; do [ -n "$F" ] && git rm -q "cat_giong/$F"; done < ds.txt
+          ls cat_giong/ | grep -iE '\.(mp3|m4a|wav|flac|aac|ogg|opus|webm|mp4)$' | while IFS= read -r F; do git rm -q "cat_giong/$F"; done
           touch cat_giong/.gitkeep && git add cat_giong/.gitkeep
           git commit -qm "Đã cắt giọng, dọn cat_giong/ [skip ci]" || exit 0
           for i in 1 2 3 4 5; do git pull --rebase -q && git push -q && break; sleep 5; done

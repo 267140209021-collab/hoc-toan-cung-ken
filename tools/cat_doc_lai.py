@@ -157,6 +157,62 @@ def rut_lang(x, khong_noi=()):
 RUT_LANG = "--rut-lang" in sys.argv     # chỉ công cụ cắt giọng thô bật; khi dựng video thì giữ nhịp nghỉ
 
 
+def do_doc_lai(A, B, gio, tong):
+    """So lời thu (A) với phiên âm (B). Lần đọc trọn vẹn khớp thành khối dài nhất; lần đọc dở
+    nằm ngoài các khối khớp. Một đoạn KHÔNG khớp được coi là "đọc lại" khi ngay sau nó người
+    đọc bắt đầu lại đúng những chữ đầu của đoạn đó (hoặc có chữ "nhầm", "lại"...).
+    Trả [(p, r)]: bỏ B[p:r], r là chỗ bắt đầu lần đọc được giữ."""
+    import difflib
+    n = len(B)
+    sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
+    khop = [False] * n
+    for blk in sm.get_matching_blocks():
+        for i in range(blk.size):
+            khop[blk.b + i] = True
+    khop_tong = sum(khop)
+    DEM_LAI = {"nham", "lai", "thoi", "sai"}
+    cat, het_cat, i = [], 0, 0
+    while i < n:
+        if khop[i]:
+            i += 1
+            continue
+        j = i
+        while j < n and not khop[j]:
+            j += 1
+        # B[i:j] không khớp lời thu. Tìm lần bắt đầu lại MUỘN NHẤT r (≤ j) mà hai chữ đầu
+        # đã xuất hiện trước đó ở p (lần đọc dở) trong vòng 12 âm tiết trước đoạn này.
+        lo = max(het_cat, i - 12)
+        tot = None
+        for p_ in range(lo, j):
+            bg = B[p_:p_ + 2]
+            for r in range(min(j, n - 2), max(p_, i - 1), -1):
+                if r > p_ and B[r:r + 2] == bg:
+                    tot = (p_, r)
+                    break
+            if tot:
+                break
+        if tot:
+            p_, r = tot
+            # lùi cả hai mốc khi chữ đứng trước cũng giống nhau ("TẤT cả các dạng…" đọc lại)
+            while p_ > het_cat and B[p_ - 1] == B[r - 1] and r - 1 > p_:
+                p_ -= 1; r -= 1
+            doan, sau = B[p_:r], B[r:r + (r - p_)]
+            giong = difflib.SequenceMatcher(None, doan, sau).ratio()
+            # Kiểm chứng: bỏ đoạn này mà lời thu vẫn khớp gần đủ như cũ thì đó là phần thừa;
+            # cụm từ lặp THẬT trong lời thu thì bỏ đi sẽ hụt gần hết độ dài đoạn → không cắt.
+            bo_di = B[:p_] + B[r:]
+            khop_sau = sum(b.size for b in difflib.SequenceMatcher(None, A, bo_di, autojunk=False).get_matching_blocks())
+            thua = khop_sau >= khop_tong - max(1, int(0.3 * (r - p_)))
+            dai = gio[r][0] - gio[p_][0]
+            if thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and 0.3 <= dai < 25:
+                cat.append((p_, r))
+                het_cat = r
+                i = max(r, i + 1)
+                continue
+        i = j
+    return cat
+
+
 def main():
     vdir = Path([a for a in sys.argv[1:] if not a.startswith("--")][0])
     ten = vdir.name
@@ -185,82 +241,46 @@ def main():
             for i, a in enumerate(am):
                 B.append(a)
                 gio.append((w["s"] + i * d, w["s"] + (i + 1) * d))
-    n = len(B)
-    cat = []                                  # (chỉ số đầu, chỉ số bắt đầu lần đọc cuối)
-    if n == 0 or not cau:
-        print("Không có loi.txt/phiên âm → chỉ rút khoảng lặng.")
-        n = 0
-
-    # So lời thu (A) với phiên âm (B). Lần đọc trọn vẹn khớp thành khối dài nhất; lần đọc dở
-    # nằm ngoài các khối khớp. Một đoạn KHÔNG khớp được coi là "đọc lại" khi ngay sau nó người
-    # đọc bắt đầu lại đúng những chữ đầu của đoạn đó (hoặc có chữ "nhầm", "lại"...).
     import difflib
-    A = [a for c in S for a in c] if n else []
-    sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
-    khop = [False] * n
-    for blk in sm.get_matching_blocks():
-        for i in range(blk.size):
-            khop[blk.b + i] = True
-
-    khop_tong = sum(khop)
-    DEM_LAI = {"nham", "lai", "thoi", "sai"}
-    het_cat = 0
-    i = 0
-    while i < n:
-        if khop[i]:
-            i += 1
-            continue
-        j = i
-        while j < n and not khop[j]:
-            j += 1
-        # B[i:j] không khớp lời thu. Tìm lần bắt đầu lại MUỘN NHẤT r (≤ j) mà hai chữ đầu
-        # đã xuất hiện trước đó ở p (lần đọc dở) trong vòng 12 âm tiết trước đoạn này.
-        lo = max(het_cat, i - 12)
-        tot = None
-        for p_ in range(lo, j):                  # lần đọc dở sớm nhất ...
-            bg = B[p_:p_ + 2]
-            for r in range(min(j, n - 2), max(p_, i - 1), -1):   # ... và lần đọc lại muộn nhất
-                if r > p_ and B[r:r + 2] == bg:
-                    tot = (p_, r)
-                    break
-            if tot:
-                break
-        if tot:
-            p_, r = tot
-            # lùi cả hai mốc khi chữ đứng trước cũng giống nhau ("TẤT cả các dạng…" đọc lại)
-            while p_ > het_cat and B[p_ - 1] == B[r - 1] and r - 1 > p_:
-                p_ -= 1; r -= 1
-            doan, sau = B[p_:r], B[r:r + (r - p_)]
-            giong = difflib.SequenceMatcher(None, doan, sau).ratio()
-            # Kiểm chứng: bỏ đoạn này đi mà lời thu vẫn khớp đủ như cũ thì đó đúng là phần thừa;
-            # nếu khớp kém đi (đoạn chứa lời thật, ví dụ hai câu có cụm từ giống nhau) thì KHÔNG cắt.
-            bo_di = B[:p_] + B[r:]
-            khop_sau = sum(b.size for b in difflib.SequenceMatcher(None, A, bo_di, autojunk=False).get_matching_blocks())
-            # Cho hụt vài âm tiết vì máy nghe hai lần đọc hơi khác nhau; cụm từ lặp THẬT trong lời
-            # thu thì bỏ đi sẽ hụt gần hết độ dài đoạn → vẫn bị chặn.
-            thua = khop_sau >= khop_tong - max(1, int(0.3 * (r - p_)))
-            if thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and gio[r][0] - gio[p_][0] < 25:
-                cat.append((p_, r))
-                het_cat = r
-                # một đoạn không khớp có thể chứa nhiều lần đọc lại liền nhau → dò tiếp từ lần đọc lại
-                i = max(r, i + 1)
-                continue
-        i = j
+    A = [a for c in S for a in c]
+    if not B or not A:
+        print("Không có loi.txt/phiên âm → chỉ rút khoảng lặng.")
 
     x = doc_am_thanh(vdir / "giong.flac")
     tong = len(x) / SR
-    # đoạn cắt quá ngắn (< 0,3 s) là do mốc phiên âm lệch, không phải đọc lại thật
-    cat = [(a, b) for a, b in cat if gio[b][0] - gio[a][0] >= 0.3]
-    bo = [(gio[a][0], gio[b][0], " ".join(B[a:b])) for a, b in cat]
+    # Dò nhiều lượt trên chính phiên âm: lượt sau bỏ các chữ đã cắt rồi dò lại
+    # (cắt xong một chỗ thì cách khớp lời thu đổi, lộ thêm chỗ đọc lại khác) — không cần nghe lại.
+    bo = []
+    if A:
+        con = list(range(len(B)))
+        for _ in range(5):
+            moi = do_doc_lai(A, [B[k] for k in con], [gio[k] for k in con], tong)
+            if not moi:
+                break
+            xoa = set()
+            for p_, r in moi:
+                bo.append((gio[con[p_]][0], gio[con[r]][0] if r < len(con) else tong,
+                           " ".join(B[con[k]] for k in range(p_, r))))
+                xoa.update(range(p_, r))
+            con = [k for i, k in enumerate(con) if i not in xoa]
+    bo.sort()
+    gop = []
+    for t in bo:                                   # gộp các đoạn chồng nhau
+        if gop and t[0] <= gop[-1][1] + 0.05:
+            gop[-1] = (gop[-1][0], max(gop[-1][1], t[1]), gop[-1][2] + " | " + t[2])
+        else:
+            gop.append(t)
+    bo = gop
     if sum(b - a for a, b, _ in bo) > 0.4 * tong:
         print("Đoạn cần cắt quá dài (>40%) → nghi nhận nhầm, KHÔNG cắt đoạn đọc lại.")
-        cat, bo = [], []
+        bo = []
+    cat = bo
 
     # Lượt 1: bỏ đoạn đọc lại, lấp bằng tiếng nền phòng ngắn
     giu, dau_t = [], 0.0
-    for a, b in cat:
-        t_cat = max(dau_t, gio[a][0] - 0.03)
-        t_tiep = max(t_cat, gio[b][0] - DEM) if b < n else tong
+    for a, b, _ in cat:
+        t_cat = max(dau_t, a - 0.03)
+        t_tiep = max(t_cat, b - DEM) if b < tong else tong
         giu.append((dau_t, t_cat))
         giu.append(("lang", (NGHI_THAY, nen_phong(x, t_cat, t_tiep, NGHI_THAY))))
         dau_t = t_tiep

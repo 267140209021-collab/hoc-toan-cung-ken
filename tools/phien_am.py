@@ -6,6 +6,7 @@ hay "bịa chữ" (kiểu "hãy subscribe cho kênh...") khi phiên âm một m�
 import json, os, re, sys, wave
 import numpy as np
 from faster_whisper import WhisperModel
+from cum_loi import diem_cum  # noqa: E402
 
 SR = 16000
 RAC = re.compile(r"subscribe|đăng ký kênh|ghiền mì gõ|like và share|cảm ơn các bạn đã (theo dõi|xem|lắng nghe)|hẹn gặp lại các bạn", re.I)
@@ -32,46 +33,6 @@ def diem_cat(x, dai=20.0, lech=4.0):
     return cat
 
 
-def diem_cum(x, nghi=0.25, dai_max=8.0):
-    """Tách theo từng CỤM LỜI (giữa các chỗ ngừng ≥ nghi giây). Nghe từng cụm riêng thì Whisper
-    không gộp/bỏ những lần đọc lặp lại — cần cho việc dò đọc sai rồi đọc lại."""
-    k = int(0.02 * SR)
-    m = len(x) // k
-    e = 10 * np.log10(np.mean(x[:m * k].reshape(m, k) ** 2, axis=1) + 1e-10)
-    nen, noi = np.percentile(e, 10), np.percentile(e, 90)
-    lang = e < nen + max(6.0, 0.25 * (noi - nen))
-    cum, i = [], 0
-    while i < m:
-        while i < m and lang[i]:
-            i += 1
-        if i >= m:
-            break
-        j, dem = i, 0
-        while j < m:
-            dem = dem + 1 if lang[j] else 0
-            if dem * 0.02 >= nghi:
-                break
-            j += 1
-        cum.append([i * k / SR, (j - dem + 1) * k / SR])
-        i = j
-    # gộp mảnh quá ngắn (< 0,5 s) vào mảnh sát bên; tách mảnh quá dài tại chỗ lặng nhất
-    gop = []
-    for a, b in cum:
-        if gop and (b - a < 0.5 or gop[-1][1] - gop[-1][0] < 0.5) and a - gop[-1][1] < 0.8:
-            gop[-1][1] = b
-        else:
-            gop.append([a, b])
-    ra = []
-    for a, b in gop:
-        while b - a > dai_max:
-            i0, i1 = int((a + dai_max / 2) / 0.02), int((a + dai_max) / 0.02)
-            c = (i0 + int(np.argmin(e[i0:i1]))) * 0.02
-            ra.append((a, c)); a = c
-        ra.append((a, b))
-    tong = len(x) / SR
-    return [(max(0.0, a - 0.15), min(tong, b + 0.2)) for a, b in ra]
-
-
 # Gợi ý từ vựng: lấy từ loi.txt cạnh file giọng nếu có (giúp nghe đúng thuật ngữ)
 loi = os.path.join(os.path.dirname(src), "loi.txt")
 goi_y = "Toán học, tích phân, đạo hàm, hình trụ, hình nón, mặt cầu, căn, bình phương, pi."
@@ -84,7 +45,7 @@ if os.path.exists(loi):
 
 ket_qua = {}
 for ten in os.environ.get("MO_HINH", "large-v3").split(","):
-    model = WhisperModel(ten, device="cpu", compute_type="int8")
+    model = WhisperModel(ten, device="cpu", compute_type="int8", cpu_threads=os.cpu_count() or 4)
     res = []
     print("=====", ten, flush=True)
     cat = diem_cat(audio)
@@ -135,7 +96,12 @@ for ten in os.environ.get("MO_HINH", "large-v3").split(","):
                        "words": [{"w": w.word, "s": w.start + a, "e": w.end + a} for w in x.words]})
         return ra
 
-    cap = diem_cum(audio) if os.environ.get("THEO_CUM") == "1" else list(zip(cat[:-1], cat[1:]))
+    if os.environ.get("DOAN_JSON"):        # chỉ nghe các cụm được giao (chạy song song nhiều máy)
+        cap = [tuple(c) for c in json.load(open(os.environ["DOAN_JSON"]))]
+    elif os.environ.get("THEO_CUM") == "1":
+        cap = diem_cum(audio)
+    else:
+        cap = list(zip(cat[:-1], cat[1:]))
     for a, b in cap:
         for x in phien(audio[int(a * SR):int(b * SR)], a):
             res.append(x)
