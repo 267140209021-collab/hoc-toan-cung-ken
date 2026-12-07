@@ -134,6 +134,7 @@ jobs:
             python tools/cat_giong.py "$GOC" "cb/$TEN/pa.json" "lam/$TEN"
             ffmpeg -nostdin -v error -y -i "lam/$TEN/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
             cp "dist/${TEN}_cat_doc_lai.txt" "ra/${TEN}_da_cat.txt"
+            cp "cb/$TEN/pa.json" "ra/${TEN}_phien_am.json"
             { echo "### ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
 

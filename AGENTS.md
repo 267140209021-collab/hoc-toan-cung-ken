@@ -19,6 +19,8 @@ tools/
   phien_am.py            faster-whisper large-v3, cắt đoạn ~20 s; gợi ý bằng danh sách từ
   cat_doc_lai.py         tự cắt đoạn đọc sai rồi đọc lại (giữ lần đọc cuối), ghi đè giong.flac; bản gốc giong_goc.flac
                          (--rut-lang: rút thêm khoảng lặng dài; chỉ công cụ cắt giọng thô dùng)
+  do_doc_lai.py          dò đọc lại: dóng từng cụm lời vào loi.txt (Smith–Waterman), chỗ nào của lời thu
+                         được đọc lại phía sau thì lần trước là thừa (cat_doc_lai.py gọi)
   cat_giong.py           công cụ cắt giọng thô: tự tìm loi.txt khớp rồi gọi cat_doc_lai --rut-lang
   cum_loi.py             tách giọng thành cụm lời (giữa chỗ ngừng) + chia phần cho nhiều máy nghe song song
   gop_phien_am.py        gộp phiên âm các phần

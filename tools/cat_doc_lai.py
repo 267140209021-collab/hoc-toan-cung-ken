@@ -300,21 +300,17 @@ def main():
 
     x = doc_am_thanh(vdir / "giong.flac")
     tong = len(x) / SR
-    # Dò nhiều lượt trên chính phiên âm: lượt sau bỏ các chữ đã cắt rồi dò lại
-    # (cắt xong một chỗ thì cách khớp lời thu đổi, lộ thêm chỗ đọc lại khác) — không cần nghe lại.
+    # Đặt từng chữ nghe được vào chỗ của nó trong lời thu; chỗ nào của lời thu được đọc lại
+    # ở phía sau thì lần đọc trước là thừa (xem tools/do_doc_lai.py).
     bo = []
-    if A:
-        con = list(range(len(B)))
-        for _ in range(5):
-            moi = do_doc_lai(chuan(A), chuan([B[k] for k in con]), [gio[k] for k in con], tong)
-            if not moi:
-                break
-            xoa = set()
-            for p_, r in moi:
-                bo.append((gio[con[p_]][0], gio[con[r]][0] if r < len(con) else tong,
-                           " ".join(B[con[k]] for k in range(p_, r))))
-                xoa.update(range(p_, r))
-            con = [k for i, k in enumerate(con) if i not in xoa]
+    if A and B:
+        from do_doc_lai import tim_doc_lai
+        doan, _ = tim_doc_lai(chuan(A), chuan(B), gio)
+        for k0, k1 in doan:
+            t0 = gio[k0][0]
+            t1 = gio[k1][0] if k1 < len(B) else tong
+            if 0.3 <= t1 - t0 < 25:
+                bo.append((t0, t1, " ".join(B[k0:k1])))
     bo.sort()
     gop = []
     for t in bo:                                   # gộp các đoạn chồng nhau
