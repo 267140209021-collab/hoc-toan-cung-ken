@@ -165,6 +165,11 @@ def chuan(am):
     return [CHU_CAI.get(a, a) for a in am]
 
 
+def gan(a, b):
+    import difflib
+    return a == b or (len(a) > 1 and len(b) > 1 and difflib.SequenceMatcher(None, a, b).ratio() >= 0.6)
+
+
 def do_doc_lai(A, B, gio, tong):
     """So lời thu (A) với phiên âm (B). Lần đọc trọn vẹn khớp thành khối dài nhất; lần đọc dở
     nằm ngoài các khối khớp. Một đoạn KHÔNG khớp được coi là "đọc lại" khi ngay sau nó người
@@ -199,20 +204,13 @@ def do_doc_lai(A, B, gio, tong):
             j += 1
         # B[i:j] không khớp lời thu. Tìm lần bắt đầu lại MUỘN NHẤT r (≤ j) mà hai chữ đầu
         # đã xuất hiện trước đó ở p (lần đọc dở) trong vòng 12 âm tiết trước đoạn này.
-        lo = max(het_cat, i - 12)
-        tot = None
-        for p_ in range(lo, j):
-            bg = B[p_:p_ + 2]
-            for r in range(min(j, n - 2), max(p_, i - 1), -1):
-                if r > p_ and B[r:r + 2] == bg:
-                    tot = (p_, r)
-                    break
-            if tot:
-                break
-        if tot:
-            p_, r = tot
+        lo = max(het_cat, i - 30)
+
+        def thu(p_, r):
+            """Kiểm cặp (lần đọc dở p, lần đọc lại r); đạt thì trả (p, r) đã chỉnh mốc, không thì None."""
             # lùi cả hai mốc khi chữ đứng trước cũng giống nhau ("TẤT cả các dạng…" đọc lại)
-            while p_ > het_cat and B[p_ - 1] == B[r - 1] and r - 1 > p_:
+            while (p_ > het_cat and r - 1 > p_ and gan(B[p_ - 1], B[r - 1])
+                   and gio[p_][0] - gio[p_ - 1][1] < 0.2):   # không lùi qua chỗ ngừng sang câu trước
                 p_ -= 1; r -= 1
             # lần đọc dở thường bắt đầu ở đầu một cụm lời; nếu chỉ lệch 1–2 âm tiết (máy nghe sai
             # chữ đầu, ví dụ "Lát" thành "Hắt") thì kéo mốc cắt về đầu cụm
@@ -233,10 +231,32 @@ def do_doc_lai(A, B, gio, tong):
             # tránh nhầm chỗ máy nghe một chữ thành chữ lặp ("cho ba bạn, mỗi bạn" → "ba bạn, ba bạn")
             ngung = gio[r][0] - gio[r - 1][1] >= 0.2
             if (r - p_ >= 4 or ngung) and thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and 0.3 <= dai < 25:
-                cat.append((p_, r))
-                het_cat = r
-                i = max(r, i + 1)
+                return p_, r
+            return None
+
+        # B[i:j] không khớp lời thu. Thử lần lượt: lần đọc dở p sớm nhất (trong 12 âm tiết trước
+        # đoạn, hoặc tới 30 nếu p ở đầu một cụm lời) với lần đọc lại MUỘN NHẤT r ≤ j có hai chữ đầu
+        # giống p; cặp đầu tiên qua được kiểm chứng thì cắt.
+        tot = None
+        for p_ in range(lo, j):
+            if p_ < i - 12 and not (p_ == 0 or gio[p_][0] - gio[p_ - 1][1] >= 0.2):
                 continue
+            bg = B[p_:p_ + 2]
+            for r in range(min(j, n - 2), max(p_, i - 1), -1):
+                # hai chữ đầu phải liền nhau trong một cụm lời (không vắt qua chỗ ngừng sang câu khác)
+                if (r > p_ and B[r:r + 2] == bg and gio[p_ + 1][0] - gio[p_][1] < 0.25
+                        and gio[r + 1][0] - gio[r][1] < 0.25):
+                    tot = thu(p_, r)
+                    if tot:
+                        break
+            if tot:
+                break
+        if tot:
+            p_, r = tot
+            cat.append((p_, r))
+            het_cat = r
+            i = max(r, i + 1)
+            continue
         i = j
     return cat
 
