@@ -1,0 +1,19 @@
+BÁO CÁO BỐ CỤC: 19_ma_soi (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s02 TRỄ NHỊP 0.3s: hình của câu s02 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s07 TRỄ NHỊP 0.9s: hình của câu s07 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s10 TRỄ NHỊP 0.4s: hình của câu s10 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s11 TRỄ NHỊP 1.5s: hình của câu s11 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s12 TRỄ NHỊP 1.6s: hình của câu s12 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s13 TRỄ NHỊP 2.7s: hình của câu s13 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s14 TRỄ NHỊP 3.7s: hình của câu s14 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s15 TRỄ NHỊP 3.8s: hình của câu s15 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s16 TRỄ NHỊP 3.9s: hình của câu s16 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s17 TRỄ NHỊP 4.8s: hình của câu s17 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s18 TRỄ NHỊP 5.2s: hình của câu s18 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s19 TRỄ NHỊP 5.9s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s20 TRỄ NHỊP 3.5s: hình của câu s20 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 TRỄ NHỊP 5.3s: hình của câu s21 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s22 TRỄ NHỊP 3.0s: hình của câu s22 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s23 TRỄ NHỊP 0.6s: hình của câu s23 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
