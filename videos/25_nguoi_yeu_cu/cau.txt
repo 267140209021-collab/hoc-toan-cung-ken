@@ -1,0 +1,25 @@
+Ba cặp người yêu cũ vô tình đặt vé cùng một hàng sáu ghế trong rạp phim.
+Cả sáu người ngồi ngẫu nhiên, không ai biết trước chỗ của ai.
+Xác suất để không cặp nào phải ngồi sát cạnh nhau là bao nhiêu?
+Theo bạn, cơ hội thoát nạn này cao hay thấp?
+Xếp sáu người vào sáu ghế có sáu giai thừa, tức bảy trăm hai mươi cách.
+Thử tính bằng biến cố đối xem sao.
+Buộc một cặp ngồi dính nhau thành một khối, cùng bốn người kia là năm phần tử.
+Xếp năm phần tử có năm giai thừa cách, hai người trong cặp đổi chỗ được thêm nhân hai.
+Có ba cặp nên nhân ba là bảy trăm hai mươi.
+Khoan đã, lấy tổng trừ đi thì ra bằng không à?
+Vô lý, rõ ràng vẫn có cách xếp không ai ngồi cạnh nhau.
+Lỗi nằm ở chỗ ta đã trừ trùng những cách có hai cặp cùng ngồi dính nhau.
+Cách dính hai cặp bị trừ hai lần, còn dính cả ba cặp bị trừ tới ba lần.
+Lúc này phải dùng nguyên lý bù trừ.
+Ta trừ dính một cặp, cộng bù dính hai cặp, rồi trừ lại dính cả ba.
+Xét trường hợp hai cặp ngồi dính nhau.
+Buộc hai cặp lại còn bốn phần tử, mỗi cặp lại đổi chỗ được hai cách.
+Chọn hai trong ba cặp có ba cách, nên phần cộng bù là hai trăm tám mươi tám.
+Còn trường hợp cả ba cặp cùng ngồi cạnh nhau.
+Ba khối có ba giai thừa cách, mỗi cặp đổi chỗ nhân hai, ra bốn mươi tám.
+Ghép lại, ta còn đúng hai trăm bốn mươi cách ngồi không đụng mặt.
+Chia cho không gian mẫu bảy trăm hai mươi, xác suất bằng đúng một phần ba.
+Tức là khoảng ba mươi ba phần trăm, cứ ba lần đi xem phim thì có một lần thoát.
+Thử một bài nhẹ hơn, nếu chỉ có hai cặp ngồi vào bốn ghế thì xác suất là bao nhiêu?
+Bình luận nhé!
