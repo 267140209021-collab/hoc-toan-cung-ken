@@ -56,13 +56,25 @@ jobs:
             TEN=$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1].rsplit(".",1)[0]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","_",s).strip("_") or "giong")' "$F")
             echo "=== $F → $TEN ==="
             W="lam/$TEN"; mkdir -p "$W"
-            ffmpeg -v error -y -i "cat_giong/$F" -ac 1 -ar 16000 -c:a pcm_s16le "$W/pa.wav"
-            MO_HINH=large-v3 python tools/phien_am.py "$W/pa.wav" "$W/pa.json"
-            python tools/cat_giong.py "cat_giong/$F" "$W/pa.json" "$W"
+            cp "cat_giong/$F" "$W/vao_1.${F##*.}"
+            VAO="$W/vao_1.${F##*.}"
+            : > "ra/${TEN}_da_cat.txt"
+            # Cắt nhiều vòng: cắt xong máy NGHE LẠI bản đã cắt, còn chỗ đọc lại thì cắt tiếp (tối đa 3 vòng)
+            for VONG in 1 2 3; do
+              ffmpeg -v error -y -i "$VAO" -ac 1 -ar 16000 -c:a pcm_s16le "$W/pa.wav"
+              THEO_CUM=1 MO_HINH=large-v3 python tools/phien_am.py "$W/pa.wav" "$W/pa.json"
+              rm -f "$W/giong_goc.flac" "dist/${TEN}_cat_doc_lai.txt"
+              python tools/cat_giong.py "$VAO" "$W/pa.json" "$W"
+              { echo "--- Vòng $VONG ---"; cat "dist/${TEN}_cat_doc_lai.txt"; } >> "ra/${TEN}_da_cat.txt"
+              if grep -qE "Đoạn đọc lại đã cắt: [1-9]" "dist/${TEN}_cat_doc_lai.txt"; then
+                VAO="$W/vao_$((VONG+1)).flac"; cp "$W/giong.flac" "$VAO"
+              else
+                break
+              fi
+            done
             ffmpeg -v error -y -i "$W/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
-            cp "dist/${TEN}_cat_doc_lai.txt" "ra/${TEN}_da_cat.txt"
-            # phiên âm bản gốc (để soát khi cần): giây | chữ
-            python3 -c "import json,sys;d=json.load(open(sys.argv[1]));d=d[next(iter(d))] if isinstance(d,dict) else d;print('\n'.join('%7.2f %7.2f  %s'%(s['start'],s['end'],s['text']) for s in d))" "$W/pa.json" > "ra/${TEN}_phien_am_goc.txt"
+            # phiên âm bản cuối (từng cụm lời) để soát: giây | lời
+            python3 -c "import json,sys;d=json.load(open(sys.argv[1]));d=d[next(iter(d))] if isinstance(d,dict) else d;print('\n'.join('%7.2f %7.2f  %s'%(s['start'],s['end'],s['text']) for s in d))" "$W/pa.json" > "ra/${TEN}_phien_am_ban_cat.txt"
             { echo "### $F → ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done < ds.txt
 
