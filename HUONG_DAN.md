@@ -176,7 +176,7 @@ Không có laptop: dùng Jules (jules.google.com) nối repo, giao việc tươn
 
 ## Cắt giọng thô trước khi Enhance (chỉ cắt, không lọc ồn, không dựng)
 1. Vào repo trên GitHub → mở thư mục **`cat_giong`** → Add file → Upload files → kéo file thu vào (**tên gì cũng được**, kéo nhiều file một lúc cũng được) → Commit.
-2. Chờ ~5–10 phút (tab Actions, mục **"Cat giong tho"**). Máy tự:
+2. Chờ ~7–10 phút (tab Actions, mục **"Cat giong tho"**; nhiều file một lúc cũng chừng đó). Máy tự:
    - tìm `loi.txt` của video khớp với bản thu (không cần nói file thuộc video nào);
    - bỏ các lần đọc sai/đọc dở, giữ lần đọc cuối; chỗ cắt lấp bằng tiếng nền phòng cho tự nhiên;
    - rút khoảng lặng dài hơn 1 giây và lặng đầu/cuối file.

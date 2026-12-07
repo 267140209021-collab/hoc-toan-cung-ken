@@ -20,6 +20,9 @@ tools/
   cat_doc_lai.py         tự cắt đoạn đọc sai rồi đọc lại (giữ lần đọc cuối), ghi đè giong.flac; bản gốc giong_goc.flac
                          (--rut-lang: rút thêm khoảng lặng dài; chỉ công cụ cắt giọng thô dùng)
   cat_giong.py           công cụ cắt giọng thô: tự tìm loi.txt khớp rồi gọi cat_doc_lai --rut-lang
+  cum_loi.py             tách giọng thành cụm lời (giữa chỗ ngừng) + chia phần cho nhiều máy nghe song song
+  gop_phien_am.py        gộp phiên âm các phần
+                         (workflow cat_giong: chuan_bi → nghe [matrix, phien_am.py DOAN_JSON=…] → cat)
   can_cau.py             căn từng câu loi.txt với phiên âm → moc.json
   build.py               manim → mp4 + ảnh kiểm tra + caption (dist/)
   lam_bia.py             ảnh bìa từ meta "bia" (Playwright)

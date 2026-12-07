@@ -229,7 +229,10 @@ def do_doc_lai(A, B, gio, tong):
             khop_sau = sum(b.size for b in difflib.SequenceMatcher(None, A, bo_di, autojunk=False).get_matching_blocks())
             thua = khop_sau >= khop_tong - max(1, int(0.3 * (r - p_))) or cung_cho(p_, r)
             dai = gio[r][0] - gio[p_][0]
-            if thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and 0.3 <= dai < 25:
+            # đoạn rất ngắn (≤ 3 âm tiết) chỉ tính là đọc lại khi có ngừng trước lần đọc lại —
+            # tránh nhầm chỗ máy nghe một chữ thành chữ lặp ("cho ba bạn, mỗi bạn" → "ba bạn, ba bạn")
+            ngung = gio[r][0] - gio[r - 1][1] >= 0.2
+            if (r - p_ >= 4 or ngung) and thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and 0.3 <= dai < 25:
                 cat.append((p_, r))
                 het_cat = r
                 i = max(r, i + 1)
