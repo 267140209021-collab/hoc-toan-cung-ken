@@ -1,0 +1,23 @@
+Xung quanh sân khấu tròn có hai mươi cột đèn cách đều nhau.
+Chọn ngẫu nhiên hai cặp cột rời nhau để căng hai dây đèn thẳng.
+Xác suất để hai dây này cắt nhau bên trong sân khấu là bao nhiêu?
+Bạn đoán xem, con số này lớn hơn hay nhỏ hơn một nửa?
+Nếu chọn trước dây thứ nhất rồi đếm cột bên trái, bên phải thì sao?
+Dây càng gần tâm càng nhiều cách cắt, chia trường hợp rất dễ rối.
+Đổi cách nhìn một chút.
+Đừng chọn từng dây vội, cứ chọn sẵn bốn cột đèn bất kỳ trước.
+Với bốn cột sáng này, có mấy cách ghép thành hai dây rời nhau?
+Nối thử từng cách xem.
+Cách thứ nhất, nối kiểu này thì hai dây nằm tách hẳn nhau.
+Cách thứ hai, đổi cặp đi, hai dây vẫn không hề chạm nhau.
+Còn đúng một cách cuối, nối chéo qua giữa là hai dây cắt nhau ngay.
+Bốn cột này luôn có ba cách nối, chỉ đúng một cách cắt nhau.
+Đổi sang bốn cột bất kỳ khác trên vòng tròn thì sao?
+Vẫn chỉ có đúng ba kiểu nối, và vẫn duy nhất một kiểu cắt chéo.
+Thế là xong rồi đấy.
+Dù có bao nhiêu bộ bốn cột, mỗi bộ đều cho tỉ lệ cắt là một phần ba.
+Thậm chí tăng từ hai mươi lên một trăm cột đèn thì kết quả vẫn thế.
+Con số hai mươi trong đề chỉ để đánh lạc hướng thôi.
+Giờ thử tăng độ khó chút, chọn ba cặp rời nhau để căng ba dây.
+Xác suất để cả ba dây đôi một cắt nhau là bao nhiêu?
+Bình luận nhé!
