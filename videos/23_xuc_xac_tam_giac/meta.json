@@ -1,0 +1,12 @@
+{
+  "scene": "XucXacTamGiac",
+  "title": "Tung 3 con xúc xắc, xác suất 3 số chấm ghép được thành tam giác?",
+  "caption": "Xếp đủ 216 kết quả tung 3 con xúc xắc vào khối lập phương 6×6×6. Những bộ không tạo thành tam giác tạo thành đúng 3 khối chóp bậc thang đối xứng ở 3 góc, mỗi khối 35 ô. Tách ra 105 ô còn 111 ô ở lõi, ra xác suất 37/72 (khoảng 51%). Nếu đổi thành 3 xúc xắc 4 mặt (từ 1 đến 4) thì xác suất là bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#TổHợp", "#HìnhHọcKhôngGian"],
+  "bia": {
+    "nho": "Xác suất trực quan 3D",
+    "dong": ["Tung 3 xúc xắc,", "[[ghép thành tam giác?]]"],
+    "hoi": "Tách 3 góc khối 6×6×6 là ra ngay!",
+    "giay": 75
+  }
+}

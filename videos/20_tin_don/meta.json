@@ -1,0 +1,12 @@
+{
+  "scene": "TinDonBaBan",
+  "title": "Tin đồn qua 3 đứa bạn uy tín 67%, tới tai bạn còn đáng tin bao nhiêu?",
+  "caption": "Mỗi đứa bạn có xác suất 2/3 nói thật, nhưng truyền qua 3 người thì tin giữ nguyên chỉ còn 14/27 (khoảng 52%) — gần như tung đồng xu. Lý do là thẻ tin chỉ giữ nguyên khi số đứa nói dối là số chẵn. Nếu tin truyền qua 4 đứa bạn, xác suất sự thật ban đầu đúng là Có còn bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#XácSuấtCóĐiềuKiện", "#Bayes"],
+  "bia": {
+    "nho": "Xác suất có điều kiện 12",
+    "dong": ["Mỗi đứa uy tín 67%", "qua 3 miệng [[còn bao nhiêu %?]]"],
+    "hoi": "Tầm 70% hay chỉ ngang tung đồng xu?",
+    "giay": 58
+  }
+}

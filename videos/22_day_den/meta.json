@@ -1,0 +1,12 @@
+{
+  "scene": "DayDenSanKhau",
+  "title": "20 cột đèn quanh sân khấu tròn: xác suất 2 dây đèn cắt nhau?",
+  "caption": "20 cột đèn quanh sân khấu tròn, chọn ngẫu nhiên 2 cặp cột rời nhau để căng 2 dây đèn. Chỉ cần chọn sẵn 4 cột trước là thấy ngay: 4 cột luôn có đúng 3 cách nối và duy nhất 1 cách cắt chéo, nên xác suất luôn bằng 1/3 dù có 20 hay 100 cột. Nếu chọn 3 cặp để căng 3 dây, xác suất cả 3 dây đôi một cắt nhau là bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#TổHợp", "#HìnhHọc"],
+  "bia": {
+    "nho": "Tư duy xác suất đẹp",
+    "dong": ["20 cột đèn quanh sân khấu", "[[xác suất 2 dây cắt nhau?]]"],
+    "hoi": "Số 20 chỉ để đánh lạc hướng!",
+    "giay": 32
+  }
+}

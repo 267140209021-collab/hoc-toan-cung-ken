@@ -1,0 +1,12 @@
+{
+  "scene": "MaSoiBanTron",
+  "title": "Chơi Ma Sói 12 người, xác suất không có 2 Sói ngồi cạnh nhau?",
+  "caption": "Bàn tròn 12 người, chia ngẫu nhiên 3 lá bài Sói. Đếm ngược 2 tình huống có Sói ngồi sát nhau ra ngay xác suất 28/55 (khoảng 51%) — hơn một nửa số ván. Nếu bàn chỉ còn 10 người mà vẫn chia 3 Sói thì xác suất còn bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#TổHợp", "#MaSói"],
+  "bia": {
+    "nho": "Xác suất bàn tròn",
+    "dong": ["Ma Sói 12 người, 3 Sói:", "[[không 2 Sói nào kề nhau?]]"],
+    "hoi": "Trên hay dưới 50%?",
+    "giay": 38
+  }
+}

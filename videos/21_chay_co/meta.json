@@ -1,0 +1,12 @@
+{
+  "scene": "ChayQuaBaiCo",
+  "title": "Chạy trên đường bê tông bao nhiêu mét rồi rẽ qua bãi cỏ là nhanh nhất?",
+  "caption": "Nam chạy 5 m/s trên đường bê tông và 3 m/s trên bãi cỏ. Đặt x là đoạn không chạy HM giúp đạo hàm ra ngay tam giác vuông 3-4-5, không cần bình phương giải phương trình: chạy 70 m rồi rẽ sẽ mất ít nhất (30,67 giây). Nếu AH chỉ dài 20 m, giữ nguyên mọi số khác, Nam cần chạy trên đường bê tông bao nhiêu mét?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#CựcTrị", "#ỨngDụngĐạoHàm", "#ÔnThiTHPT"],
+  "bia": {
+    "nho": "Bài toán thực tế Toán 12",
+    "dong": ["Chạy bê tông bao nhiêu mét", "rồi [[rẽ vào cỏ là nhanh nhất?]]"],
+    "hoi": "Đặt ẩn khéo ra ngay tam giác 3-4-5!",
+    "giay": 56
+  }
+}

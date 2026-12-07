@@ -1,0 +1,12 @@
+{
+  "scene": "HaiQuanHau",
+  "title": "Thả bừa 2 quân Hậu lên bàn cờ vua, xác suất chúng ăn nhau là bao nhiêu?",
+  "caption": "Thay vì cộng từng đường chéo dài ngắn dễ sót, chia bàn cờ 8×8 thành 4 vòng vuông đồng tâm: số ô mỗi vòng giảm 8 còn số ô quân Hậu khống chế tăng đều 2 (21, 23, 25, 27). Nhớ chia đôi vì 2 quân giống nhau, ra ngay 13/36 (khoảng 36%). Nếu đổi 2 quân Hậu thành 2 quân Tượng thì xác suất ăn nhau là bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#TổHợp", "#CờVua"],
+  "bia": {
+    "nho": "Xác suất bàn cờ vua",
+    "dong": ["Thả bừa 2 quân Hậu,", "[[khả năng ăn nhau?]]"],
+    "hoi": "Chia 4 vòng đồng tâm là tính cực gọn!",
+    "giay": 48
+  }
+}

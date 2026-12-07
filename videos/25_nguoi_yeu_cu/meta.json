@@ -1,0 +1,12 @@
+{
+  "scene": "NguoiYeuCuRapPhim",
+  "title": "3 cặp người yêu cũ ngồi 6 ghế rạp phim, xác suất không cặp nào ngồi cạnh nhau?",
+  "caption": "Trừ biến cố đối kiểu thường ra 720 − 720 = 0 vì trừ trùng cách dính nhiều cặp. Dùng nguyên lý bù trừ (trừ 1 cặp, cộng bù 2 cặp, trừ lại 3 cặp) ra đúng 240 cách hợp lệ, xác suất bằng 1/3. Nếu chỉ có 2 cặp ngồi vào 4 ghế thì xác suất là bao nhiêu?",
+  "hashtags": ["#HọcToánCùngKen", "#Toán12", "#XácSuất", "#TổHợp", "#NguyênLýBùTrừ"],
+  "bia": {
+    "nho": "Nguyên lý bù trừ",
+    "dong": ["3 cặp người yêu cũ", "[[ngồi cùng hàng 6 ghế!]]"],
+    "hoi": "Vì sao 720 − 720 lại ra 0?",
+    "giay": 40
+  }
+}
