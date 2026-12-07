@@ -4,11 +4,12 @@ Cách thu: đọc sai thì cứ dừng một nhịp rồi đọc lại từ đ�
 Nguyên tắc: với mỗi câu trong loi.txt, giữ LẦN ĐỌC CUỐI CÙNG; mọi tiếng nói nằm giữa hai câu
 được giữ mà không thuộc lời thu (đọc vấp, đọc dở, "à nhầm") bị cắt bỏ.
 
-    python tools/cat_doc_lai.py videos/<tên>
+    python tools/cat_doc_lai.py videos/<tên> [--rut-lang]
 
 Cần có sẵn: <vdir>/giong.flac, <vdir>/giong_16k_phien_am.json (từ phien_am.py), loi.txt.
 Ghi đè: giong.flac, giong_16k.wav, giong_16k_phien_am.json (thời gian đã dời theo bản cắt).
 Bản gốc giữ ở giong_goc.flac. Báo cáo: dist/<tên>_cat_doc_lai.txt.
+Rút khoảng lặng dài (> NGHI_MAX) và lặng đầu/cuối file. Không có loi.txt → chỉ rút khoảng lặng.
 Tắt: thêm "cat_doc_lai": false vào meta.json.
 """
 import json
@@ -25,7 +26,9 @@ from can_cau import tach_am_tiet  # noqa: E402
 SR = 48000
 DEM = 0.12          # giữ thêm trước/sau mỗi câu (giây)
 NGHI_THAY = 0.35    # khoảng lặng chèn vào chỗ vừa cắt
-NGHI_MAX = 1.2      # khoảng lặng tự nhiên dài hơn thì rút về mức này
+NGHI_MAX = 1.0      # khoảng lặng dài hơn thì rút về mức này
+DAU_GIU = 0.3       # giữ lại bao nhiêu giây lặng ở đầu file
+CUOI_GIU = 0.6      # ... và ở cuối file
 
 
 def doc_am_thanh(f):
@@ -39,22 +42,128 @@ def ghi_am_thanh(x, f, *args):
                     *args, str(f)], input=x.astype(np.float32).tobytes(), check=True)
 
 
+
+def ghep(x, giu):
+    """giu: danh sách (a, b) giây cần giữ, hoặc ("lang", (giây, mẫu_lặng)).
+    Trả (tín hiệu mới, bảng dời [(a, b, t_mới)])."""
+    ra, bang, t_moi = [], [], 0.0
+    mo = int(0.012 * SR)
+    for g in giu:
+        if g[0] == "lang":
+            d, mau = g[1]
+            n = int(d * SR)
+            ra.append(mau[:n] if mau is not None and len(mau) >= n else np.zeros(n, dtype=np.float32))
+            t_moi += n / SR
+            continue
+        a, b = g
+        doan = x[int(a * SR):int(b * SR)].copy()
+        if len(doan) > 2 * mo:
+            doan[:mo] *= np.linspace(0, 1, mo); doan[-mo:] *= np.linspace(1, 0, mo)
+        bang.append((a, b, t_moi))
+        ra.append(doan); t_moi += len(doan) / SR
+    return (np.concatenate(ra) if ra else x[:0]), bang
+
+
+def lam_doi(bang):
+    def doi(t):
+        if t is None:
+            return None
+        for a, b, t0 in bang:
+            if a - 1e-3 <= t <= b + 1e-3:
+                return t0 + (min(max(t, a), b) - a)
+        return None
+    return doi
+
+
+def muc_db(x):
+    """Độ lớn từng khung 20 ms (dB) và ngưỡng 'lặng'."""
+    k = int(0.02 * SR)
+    m = len(x) // k
+    if m == 0:
+        return np.array([]), 0.0, k
+    e = 10 * np.log10(np.mean(x[:m * k].reshape(m, k) ** 2, axis=1) + 1e-10)
+    nen = np.percentile(e, 10)
+    noi = np.percentile(e, 90)
+    return e, nen + max(6.0, 0.25 * (noi - nen)), k
+
+
+def nen_phong(x, a, b, d):
+    """Lấy đoạn yên nhất dài d giây trong [a, b] (tiếng nền phòng) để lấp chỗ cắt cho tự nhiên."""
+    i0, i1, n = int(a * SR), int(b * SR), int(d * SR)
+    if i1 - i0 < n:
+        return None
+    buoc = int(0.02 * SR)
+    tot, best = None, None
+    for i in range(i0, i1 - n + 1, buoc):
+        v = float(np.mean(x[i:i + n] ** 2))
+        if best is None or v < best:
+            best, tot = v, i
+    return x[tot:tot + n].copy()
+
+
+def rut_lang(x, khong_noi=()):
+    """Rút khoảng lặng dài hơn NGHI_MAX và lặng đầu/cuối. Trả danh sách đoạn giữ + số giây bỏ.
+    khong_noi: các khoảng không có lời theo phiên âm (tiếng động, thở) — coi như lặng."""
+    e, nguong, k = muc_db(x)
+    tong = len(x) / SR
+    if len(e) == 0:
+        return [(0.0, tong)], 0.0
+    lang = e < nguong
+    chay, i = [], 0
+    while i < len(lang):
+        if lang[i]:
+            j = i
+            while j < len(lang) and lang[j]:
+                j += 1
+            chay.append((i * k / SR, min(j * k / SR, tong)))
+            i = j
+        else:
+            i += 1
+    # gộp với khoảng không lời theo phiên âm, rồi hợp các khoảng chồng nhau
+    chay = sorted(list(chay) + [(max(0.0, a), min(tong, b)) for a, b in khong_noi if b - a > 0.05])
+    hop = []
+    for a, b in chay:
+        if hop and a <= hop[-1][1] + 0.02:
+            hop[-1] = (hop[-1][0], max(hop[-1][1], b))
+        else:
+            hop.append((a, b))
+    chay = hop
+    giu, dau = [], 0.0
+    for a, b in chay:
+        if a <= 0.001 and b - a > DAU_GIU:                 # lặng đầu file
+            dau = b - DAU_GIU
+            continue
+        if b >= tong - 0.03 and b - a > CUOI_GIU:          # lặng cuối file
+            giu.append((dau, a + CUOI_GIU)); dau = None
+            break
+        if b - a > NGHI_MAX:
+            giu.append((dau, a + NGHI_MAX / 2)); dau = b - NGHI_MAX / 2
+    if dau is not None:
+        giu.append((dau, tong))
+    giu = [g for g in giu if g[1] - g[0] > 0.01]
+    return giu, tong - sum(b - a for a, b in giu)
+
+
+RUT_LANG = "--rut-lang" in sys.argv     # chỉ công cụ cắt giọng thô bật; khi dựng video thì giữ nhịp nghỉ
+
+
 def main():
-    vdir = Path(sys.argv[1])
+    vdir = Path([a for a in sys.argv[1:] if not a.startswith("--")][0])
     ten = vdir.name
-    meta = json.loads((vdir / "meta.json").read_text(encoding="utf-8"))
+    f_meta = vdir / "meta.json"
+    meta = json.loads(f_meta.read_text(encoding="utf-8")) if f_meta.exists() else {}
     if meta.get("cat_doc_lai") is False:
         print("meta.json tắt cat_doc_lai, bỏ qua.")
         return
-    van = " ".join((vdir / "loi.txt").read_text(encoding="utf-8").split())
+    f_loi = vdir / "loi.txt"
+    van = " ".join(f_loi.read_text(encoding="utf-8").split()) if f_loi.exists() else ""
     cau = [c.strip() for c in re.split(r"(?<=[.?!])\s+", van) if c.strip()]
     S = [tach_am_tiet(c) for c in cau]
 
     pa_file = vdir / "giong_16k_phien_am.json"
-    pa_goc = json.loads(pa_file.read_text(encoding="utf-8"))
-    khoa = next(iter(pa_goc)) if isinstance(pa_goc, dict) else None
+    pa_goc = json.loads(pa_file.read_text(encoding="utf-8")) if pa_file.exists() else []
+    khoa = next(iter(pa_goc)) if isinstance(pa_goc, dict) and pa_goc else None
     pa = pa_goc[khoa] if khoa else pa_goc
-
     # Âm tiết phiên âm kèm thời gian
     B, gio = [], []
     for seg in pa:
@@ -67,15 +176,16 @@ def main():
                 B.append(a)
                 gio.append((w["s"] + i * d, w["s"] + (i + 1) * d))
     n = len(B)
+    cat = []                                  # (chỉ số đầu, chỉ số bắt đầu lần đọc cuối)
     if n == 0 or not cau:
-        print("Không có phiên âm, bỏ qua.")
-        return
+        print("Không có loi.txt/phiên âm → chỉ rút khoảng lặng.")
+        n = 0
 
     # So lời thu (A) với phiên âm (B). Lần đọc trọn vẹn khớp thành khối dài nhất; lần đọc dở
     # nằm ngoài các khối khớp. Một đoạn KHÔNG khớp được coi là "đọc lại" khi ngay sau nó người
     # đọc bắt đầu lại đúng những chữ đầu của đoạn đó (hoặc có chữ "nhầm", "lại"...).
     import difflib
-    A = [a for c in S for a in c]
+    A = [a for c in S for a in c] if n else []
     sm = difflib.SequenceMatcher(None, A, B, autojunk=False)
     khop = [False] * n
     for blk in sm.get_matching_blocks():
@@ -84,7 +194,6 @@ def main():
 
     khop_tong = sum(khop)
     DEM_LAI = {"nham", "lai", "thoi", "sai"}
-    cat = []                                  # (chỉ số đầu, chỉ số bắt đầu lần đọc cuối)
     het_cat = 0
     i = 0
     while i < n:
@@ -108,13 +217,18 @@ def main():
                 break
         if tot:
             p_, r = tot
+            # lùi cả hai mốc khi chữ đứng trước cũng giống nhau ("TẤT cả các dạng…" đọc lại)
+            while p_ > het_cat and B[p_ - 1] == B[r - 1] and r - 1 > p_:
+                p_ -= 1; r -= 1
             doan, sau = B[p_:r], B[r:r + (r - p_)]
             giong = difflib.SequenceMatcher(None, doan, sau).ratio()
             # Kiểm chứng: bỏ đoạn này đi mà lời thu vẫn khớp đủ như cũ thì đó đúng là phần thừa;
             # nếu khớp kém đi (đoạn chứa lời thật, ví dụ hai câu có cụm từ giống nhau) thì KHÔNG cắt.
             bo_di = B[:p_] + B[r:]
             khop_sau = sum(b.size for b in difflib.SequenceMatcher(None, A, bo_di, autojunk=False).get_matching_blocks())
-            thua = khop_sau >= khop_tong - 1
+            # Cho hụt vài âm tiết vì máy nghe hai lần đọc hơi khác nhau; cụm từ lặp THẬT trong lời
+            # thu thì bỏ đi sẽ hụt gần hết độ dài đoạn → vẫn bị chặn.
+            thua = khop_sau >= khop_tong - max(1, int(0.3 * (r - p_)))
             if thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and gio[r][0] - gio[p_][0] < 25:
                 cat.append((p_, r))
                 het_cat = r
@@ -122,53 +236,61 @@ def main():
 
     x = doc_am_thanh(vdir / "giong.flac")
     tong = len(x) / SR
-    if not cat:
-        print("Không thấy đoạn đọc lại nào, giữ nguyên file giọng.")
-        return
+    # đoạn cắt quá ngắn (< 0,3 s) là do mốc phiên âm lệch, không phải đọc lại thật
+    cat = [(a, b) for a, b in cat if gio[b][0] - gio[a][0] >= 0.3]
     bo = [(gio[a][0], gio[b][0], " ".join(B[a:b])) for a, b in cat]
     if sum(b - a for a, b, _ in bo) > 0.4 * tong:
-        print("Đoạn cần cắt quá dài (>40%) → nghi nhận nhầm, KHÔNG cắt gì.")
-        return
+        print("Đoạn cần cắt quá dài (>40%) → nghi nhận nhầm, KHÔNG cắt đoạn đọc lại.")
+        cat, bo = [], []
+
+    # Lượt 1: bỏ đoạn đọc lại, lấp bằng tiếng nền phòng ngắn
     giu, dau_t = [], 0.0
     for a, b in cat:
         t_cat = max(dau_t, gio[a][0] - 0.03)
         t_tiep = max(t_cat, gio[b][0] - DEM) if b < n else tong
         giu.append((dau_t, t_cat))
-        giu.append(("lang", NGHI_THAY))
+        giu.append(("lang", (NGHI_THAY, nen_phong(x, t_cat, t_tiep, NGHI_THAY))))
         dau_t = t_tiep
     giu.append((dau_t, tong))
     giu = [g for g in giu if g[0] == "lang" or g[1] - g[0] > 0.01]
+    y1, bang1 = ghep(x, giu)
+    doi1 = lam_doi(bang1)
 
-
-    # Ghép âm thanh + bảng dời thời gian
-    ra, bang, t_moi = [], [], 0.0
-    mo = int(0.012 * SR)
-    for g in giu:
-        if g[0] == "lang":
-            ra.append(np.zeros(int(g[1] * SR), dtype=np.float32)); t_moi += g[1]
-            continue
-        a, b = g
-        doan = x[int(a * SR):int(b * SR)].copy()
-        if len(doan) > 2 * mo:
-            doan[:mo] *= np.linspace(0, 1, mo); doan[-mo:] *= np.linspace(1, 0, mo)
-        bang.append((a, b, t_moi))
-        ra.append(doan); t_moi += len(doan) / SR
-    y = np.concatenate(ra)
+    # Lượt 2: rút khoảng lặng dài và lặng đầu/cuối (theo độ lớn âm + chỗ không có lời trong phiên âm)
+    tg = [(doi1(w["s"]), doi1(w["e"])) for seg in pa for w in seg["words"]]
+    tg = sorted((a, b) for a, b in tg if a is not None and b is not None)
+    t1 = len(y1) / SR
+    khong_noi = []
+    if tg:
+        khong_noi.append((0.0, tg[0][0] - 0.15))
+        het = tg[0][1]
+        for a, b in tg[1:]:
+            if a - het > NGHI_MAX + 0.4:                # chừa 0,2 s mỗi bên vì mốc phiên âm hơi lệch
+                khong_noi.append((het + 0.2, a - 0.2))
+            het = max(het, b)
+        khong_noi.append((het + 0.3, t1))
+    if RUT_LANG:
+        giu2, bo_lang = rut_lang(y1, khong_noi)
+    else:
+        giu2, bo_lang = [(0.0, t1)], 0.0
+    y, bang2 = ghep(y1, giu2)
+    doi2 = lam_doi(bang2)
 
     def doi(t):
-        for a, b, t0 in bang:
-            if a - 1e-3 <= t <= b + 1e-3:
-                return t0 + (min(max(t, a), b) - a)
-        return None
+        return doi2(doi1(t))
+
+    if not cat and bo_lang < 0.05:
+        print("Không có gì cần cắt, giữ nguyên file giọng.")
+        return
 
     # Phiên âm mới theo thời gian mới
     pa_moi = []
     for seg in pa:
         tu = []
         for w in seg["words"]:
-            s, e = doi(w["s"]), doi(w["e"])
-            if s is not None and e is not None and e >= s:
-                tu.append({**w, "s": round(s, 3), "e": round(e, 3)})
+            s_, e_ = doi(w["s"]), doi(w["e"])
+            if s_ is not None and e_ is not None and e_ >= s_:
+                tu.append({**w, "s": round(s_, 3), "e": round(e_, 3)})
         if tu:
             pa_moi.append({"start": tu[0]["s"], "end": tu[-1]["e"],
                            "text": " ".join(t["w"].strip() for t in tu), "words": tu})
@@ -178,12 +300,16 @@ def main():
         (vdir / "giong.flac").rename(goc)
     ghi_am_thanh(y, vdir / "giong.flac", "-c:a", "flac")
     ghi_am_thanh(y, vdir / "giong_16k.wav", "-ar", "16000", "-c:a", "pcm_s16le")
-    pa_file.write_text(json.dumps({khoa: pa_moi} if khoa else pa_moi, ensure_ascii=False), encoding="utf-8")
+    if pa_file.exists():
+        pa_file.write_text(json.dumps({khoa: pa_moi} if khoa else pa_moi, ensure_ascii=False), encoding="utf-8")
 
-    dong = [f"TỰ CẮT ĐOẠN ĐỌC LẠI: {ten}",
-            f"Độ dài: {tong:.1f} s → {len(y) / SR:.1f} s (bỏ {tong - len(y) / SR:.1f} s)"]
+    dong = [f"TỰ CẮT: {ten}",
+            f"Độ dài: {tong:.1f} s → {len(y) / SR:.1f} s (bỏ {tong - len(y) / SR:.1f} s)",
+            f"Đoạn đọc lại đã cắt: {len(bo)}" + ("" if cau else " (không có loi.txt nên không dò đọc lại)")]
     for a, b, chu in bo:
         dong.append(f"  cắt {a:6.1f}–{b:6.1f}s: {chu[:90]}")
+    if RUT_LANG:
+        dong.append(f"Rút khoảng lặng dài (> {NGHI_MAX:g} s) và lặng đầu/cuối: bỏ {bo_lang:.1f} s")
     Path("dist").mkdir(exist_ok=True)
     Path("dist", f"{ten}_cat_doc_lai.txt").write_text("\n".join(dong) + "\n", encoding="utf-8")
     print("\n".join(dong))

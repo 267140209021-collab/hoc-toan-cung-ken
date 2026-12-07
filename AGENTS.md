@@ -18,14 +18,18 @@ tools/
   kiem_tra_truoc.py      kiểm tra nhanh trước khi dựng (cú pháp, khớp số câu, lỗi hay gặp)
   phien_am.py            faster-whisper large-v3, cắt đoạn ~20 s; gợi ý bằng danh sách từ
   cat_doc_lai.py         tự cắt đoạn đọc sai rồi đọc lại (giữ lần đọc cuối), ghi đè giong.flac; bản gốc giong_goc.flac
+                         (--rut-lang: rút thêm khoảng lặng dài; chỉ công cụ cắt giọng thô dùng)
+  cat_giong.py           công cụ cắt giọng thô: tự tìm loi.txt khớp rồi gọi cat_doc_lai --rut-lang
   can_cau.py             căn từng câu loi.txt với phiên âm → moc.json
   build.py               manim → mp4 + ảnh kiểm tra + caption (dist/)
   lam_bia.py             ảnh bìa từ meta "bia" (Playwright)
   tao_goi_gemini.py      gom tài liệu → GOI_GEMINI.txt (chạy lại khi sửa thư viện)
   loi_hay_gap.md, quy_tac_bo_cuc.md
 .github/workflows/lam_video.yml   workflow "Lam video (1 nut)"
-.github/workflows/cat_giong.yml   workflow "Cat giong tho": file videos/<tên>/tho* → chỉ cắt đoạn đọc lại → Releases <tên>_giong_da_cat.wav
-                                  (lam_video bỏ qua mọi file tho*)
+.github/workflows/cat_giong.yml   workflow "Cat giong tho": file âm thanh bất kỳ trong cat_giong/ → tools/cat_giong.py
+                                  (tự tìm loi.txt khớp, bỏ đoạn đọc lại + rút lặng, KHÔNG lọc ồn)
+                                  → Releases tag giong-da-cat: <tên>_da_cat.wav; file thô tự xóa
+cat_giong/                        hộp thả file thu thô. Người dùng nói "cắt giọng file X" → copy X vào đây, push, chờ, tải từ Releases
 skill/ken-video/SKILL.md          skill cho Gemini (người dùng dán vào Gemini)
 previews/                         báo cáo + ảnh kiểm tra máy commit lại sau mỗi lần dựng
 HUONG_DAN.md                      hướng dẫn cho người dùng

@@ -174,9 +174,14 @@ Không có laptop: dùng Jules (jules.google.com) nối repo, giao việc tươn
 - Xem đã cắt gì: Summary mục "Đoạn đọc lại đã tự cắt" (hoặc file `<tên>_cat_doc_lai.txt` trong Releases).
 - Không muốn máy cắt: thêm `"cat_doc_lai": false` vào meta.json.
 
-## Cắt giọng thô trước khi Enhance (chỉ cắt, không dựng)
-1. Thư mục video đã có `loi.txt`. Tải file thu thô lên, **tên bắt đầu bằng `tho`** (`tho.mp3`, `tho 2.m4a`…). Commit.
-2. Workflow **"Cat giong tho"** tự chạy (~5–10 phút): bỏ đoạn đọc lại, rút khoảng lặng quá dài. Không lọc ồn, không dựng video.
-3. Releases → mục của video → tải **`<tên>_giong_da_cat.wav`**. Summary ghi rõ đã cắt những giây nào.
-4. Đem file đó qua Adobe Enhance → tải bản đã lọc lên lại thư mục video (tên gì cũng được, **không** bắt đầu bằng `tho`) → dựng như bình thường.
-- File `tho*` không bao giờ được dùng làm giọng video, cứ để nguyên trong thư mục cũng được.
+## Cắt giọng thô trước khi Enhance (chỉ cắt, không lọc ồn, không dựng)
+1. Vào repo trên GitHub → mở thư mục **`cat_giong`** → Add file → Upload files → kéo file thu vào (**tên gì cũng được**, kéo nhiều file một lúc cũng được) → Commit.
+2. Chờ ~5–10 phút (tab Actions, mục **"Cat giong tho"**). Máy tự:
+   - tìm `loi.txt` của video khớp với bản thu (không cần nói file thuộc video nào);
+   - bỏ các lần đọc sai/đọc dở, giữ lần đọc cuối; chỗ cắt lấp bằng tiếng nền phòng cho tự nhiên;
+   - rút khoảng lặng dài hơn 1 giây và lặng đầu/cuối file.
+3. Vào **Releases → "Giọng đã cắt"** → tải **`<tên>_da_cat.wav`**. File `<tên>_da_cat.txt` (và Summary) ghi rõ đã cắt những giây nào.
+4. Đem file .wav qua Adobe Enhance → tải bản đã lọc vào thư mục video như bình thường.
+- File thô tự được xóa khỏi `cat_giong/` sau khi cắt (bạn vẫn còn bản gốc trên máy).
+- Video chưa có `loi.txt` thì máy chỉ rút khoảng lặng, không dò đọc lại được.
+- Đọc lại nên đọc **từ đầu câu hoặc đầu vế**; đọc lại 1–2 chữ máy có thể để nguyên.
