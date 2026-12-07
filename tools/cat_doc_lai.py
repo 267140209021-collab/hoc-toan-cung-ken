@@ -242,6 +242,9 @@ def main():
             if thua and (giong >= 0.45 or any(t in DEM_LAI for t in doan)) and gio[r][0] - gio[p_][0] < 25:
                 cat.append((p_, r))
                 het_cat = r
+                # một đoạn không khớp có thể chứa nhiều lần đọc lại liền nhau → dò tiếp từ lần đọc lại
+                i = max(r, i + 1)
+                continue
         i = j
 
     x = doc_am_thanh(vdir / "giong.flac")

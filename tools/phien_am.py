@@ -48,29 +48,56 @@ for ten in os.environ.get("MO_HINH", "large-v3").split(","):
     res = []
     print("=====", ten, flush=True)
     cat = diem_cat(audio)
-    for a, b in zip(cat[:-1], cat[1:]):
-        doan = audio[int(a * SR):int(b * SR)]
-        def nghe(prompt):
-            segs, _ = model.transcribe(
-                doan, language="vi", word_timestamps=True, beam_size=5,
-                vad_filter=True, vad_parameters={"min_silence_duration_ms": 250},
-                condition_on_previous_text=False, initial_prompt=prompt)
-            return list(segs)
-        segs = nghe(goi_y)
-        # Soát sót chữ: tiếng Việt đọc ~3–4 từ/giây; đoạn có tiếng mà ra quá ít từ thì nghe lại không gợi ý
-        so_tu = sum(len(s.words or []) for s in segs)
+
+    def nghe(doan, prompt):
+        segs, _ = model.transcribe(
+            doan, language="vi", word_timestamps=True, beam_size=5,
+            vad_filter=True, vad_parameters={"min_silence_duration_ms": 250},
+            condition_on_previous_text=False, initial_prompt=prompt)
+        return list(segs)
+
+    def danh_gia(segs):
+        """(số từ thật, có đoạn bịa không)"""
+        bia = any(RAC.search(x.text) for x in segs)
+        return sum(len(x.words or []) for x in segs if not RAC.search(x.text)), bia
+
+    def phien(doan, a, sau=0):
+        """Phiên âm một đoạn; nếu bịa chữ hoặc sót chữ thì nghe lại không gợi ý, rồi chia nhỏ ra nghe."""
+        segs = nghe(doan, goi_y)
+        so_tu, bia = danh_gia(segs)
         co_tieng = float((np.abs(doan) > 0.04).mean()) * len(doan) / SR
-        if co_tieng > 3 and so_tu < 1.2 * co_tieng:
-            lai = nghe(None)
-            if sum(len(s.words or []) for s in lai) > so_tu:
-                print(f"  (đoạn {a:.0f}-{b:.0f}s nghe lại vì sót chữ: {so_tu} từ / {co_tieng:.0f}s có tiếng)", flush=True)
-                segs = lai
-        for s in segs:
-            if RAC.search(s.text) or not s.words:
-                print(f"  (bỏ đoạn bịa: {s.text.strip()})", flush=True)
+        kem = lambda n, b_: b_ or (co_tieng > 3 and n < 1.2 * co_tieng)
+        if kem(so_tu, bia):
+            lai = nghe(doan, None)
+            n2, b2 = danh_gia(lai)
+            if n2 > so_tu or (bia and not b2):
+                print(f"  (đoạn {a:.0f}s nghe lại không gợi ý: {so_tu} → {n2} từ)", flush=True)
+                segs, so_tu, bia = lai, n2, b2
+        if kem(so_tu, bia) and sau < 2 and len(doan) > 8 * SR:
+            # chia đôi tại chỗ lặng nhất ở giữa rồi nghe từng nửa
+            giua = len(doan) // 2
+            khung = int(0.05 * SR)
+            rms = np.sqrt(np.convolve(doan ** 2, np.ones(khung) / khung, mode="same"))
+            lo, hi = giua - int(2.5 * SR), giua + int(2.5 * SR)
+            m = lo + int(np.argmin(rms[lo:hi]))
+            trai = phien(doan[:m], a, sau + 1)
+            phai = phien(doan[m:], a + m / SR, sau + 1)
+            n3 = sum(len(x["words"]) for x in trai + phai)
+            if n3 > so_tu:
+                print(f"  (đoạn {a:.0f}s chia nhỏ nghe lại: {so_tu} → {n3} từ)", flush=True)
+                return trai + phai
+        ra = []
+        for x in segs:
+            if RAC.search(x.text) or not x.words:
+                print(f"  (bỏ đoạn bịa: {x.text.strip()})", flush=True)
                 continue
-            res.append({"start": s.start + a, "end": s.end + a, "text": s.text.strip(),
-                        "words": [{"w": w.word, "s": w.start + a, "e": w.end + a} for w in s.words]})
-            print(f"[{s.start + a:6.2f}-{s.end + a:6.2f}] {s.text.strip()}", flush=True)
+            ra.append({"start": x.start + a, "end": x.end + a, "text": x.text.strip(),
+                       "words": [{"w": w.word, "s": w.start + a, "e": w.end + a} for w in x.words]})
+        return ra
+
+    for a, b in zip(cat[:-1], cat[1:]):
+        for x in phien(audio[int(a * SR):int(b * SR)], a):
+            res.append(x)
+            print(f"[{x['start']:6.2f}-{x['end']:6.2f}] {x['text']}", flush=True)
     ket_qua[ten] = res
 json.dump(ket_qua, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
