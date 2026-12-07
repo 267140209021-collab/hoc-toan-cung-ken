@@ -1,0 +1,111 @@
+name: Cat giong tho (bo doan doc lai)
+
+# Chỉ CẮT file giọng thu thô: bỏ các đoạn đọc sai rồi đọc lại (giữ lần đọc cuối), rút khoảng lặng quá dài.
+# KHÔNG lọc ồn, KHÔNG dựng video. Kết quả: <tên>_giong_da_cat.wav trong Releases → đem đi Adobe Enhance.
+# Cách dùng: tải file thu thô lên thư mục video, đặt tên bắt đầu bằng "tho" (tho.mp3, tho 2.m4a, ...).
+# Thư mục cần có loi.txt. Xem HUONG_DAN.md, mục "Cắt giọng thô trước khi Enhance".
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "videos/*/tho*"
+      - "videos/*/Tho*"
+      - "videos/*/THO*"
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Thư mục video; nhiều video cách nhau dấu cách, ví dụ: videos/12_dien_tich"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  chon:
+    runs-on: ubuntu-24.04
+    outputs:
+      ds: ${{ steps.c.outputs.ds }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: c
+        name: Chọn thư mục có giọng thô
+        env:
+          IN_VIDEO: ${{ inputs.video }}
+          TRUOC: ${{ github.event.before }}
+        run: |
+          if [ -n "$IN_VIDEO" ]; then
+            DS=$(echo "$IN_VIDEO" | tr ',' ' ' | tr -s ' ' '\n' | sed 's#/*$##' | grep -v '^$' || true)
+          else
+            if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
+            DS=$(git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -iE '^videos/[^/]+/tho[^/]*$' | cut -d/ -f1-2 | sort -u || true)
+          fi
+          JSON=$(printf '%s\n' "$DS" | python3 -c 'import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')
+          echo "Sẽ cắt: $JSON"
+          echo "ds=$JSON" >> "$GITHUB_OUTPUT"
+
+  cat:
+    needs: chon
+    if: needs.chon.outputs.ds != '[]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        video: ${{ fromJSON(needs.chon.outputs.ds) }}
+    env:
+      VIDEO: ${{ matrix.video }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 1. Cài ffmpeg + Whisper
+        run: |
+          sudo apt-get -o Acquire::Retries=5 update -y >/dev/null || true
+          sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends ffmpeg >/dev/null
+          pip install -q numpy faster-whisper
+
+      - name: 2. Chuẩn bị file thô
+        run: |
+          TEN=$(basename "$VIDEO")
+          echo "TEN=$TEN" >> "$GITHUB_ENV"
+          [ -f "$VIDEO/loi.txt" ] || { echo "::error::Thiếu $VIDEO/loi.txt (máy cần lời thu để biết đoạn nào là đọc lại)"; exit 1; }
+          GOC=$(cd "$VIDEO" && ls -t | grep -iE '^tho.*\.(mp3|m4a|wav|flac|aac|ogg)$' | head -1 || true)
+          [ -n "$GOC" ] || { echo "::error::Không thấy file tên bắt đầu bằng 'tho' trong $VIDEO"; exit 1; }
+          echo "File thô: $GOC"
+          W="lam/$TEN"; mkdir -p "$W"
+          cp "$VIDEO/loi.txt" "$W/"
+          echo '{}' > "$W/meta.json"
+          ffmpeg -v error -y -i "$VIDEO/$GOC" -ac 1 -ar 48000 -c:a flac "$W/giong.flac"
+          ffmpeg -v error -y -i "$W/giong.flac" -ac 1 -ar 16000 -c:a pcm_s16le "$W/giong_16k.wav"
+          echo "W=$W" >> "$GITHUB_ENV"
+          echo "Độ dài thô: $(ffprobe -v error -show_entries format=duration -of csv=p=0 "$W/giong.flac") giây"
+
+      - name: 3. Phiên âm + cắt đoạn đọc lại
+        run: |
+          MO_HINH=large-v3 python tools/phien_am.py "$W/giong_16k.wav" "$W/giong_16k_phien_am.json"
+          python tools/cat_doc_lai.py "$W"
+          mkdir -p dist
+          ffmpeg -v error -y -i "$W/giong.flac" -c:a pcm_s16le "dist/${TEN}_giong_da_cat.wav"
+          [ -f "dist/${TEN}_cat_doc_lai.txt" ] || echo "Không có đoạn đọc lại nào cần cắt." > "dist/${TEN}_cat_doc_lai.txt"
+
+      - name: 4. Đưa vào Releases
+        run: |
+          TAG="video-$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","-",s).strip("-") or "x")' "$TEN")"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$TEN" --notes "Video $TEN. Bản mới nhất tự thay vào đây mỗi lần dựng."
+          gh release upload "$TAG" "dist/${TEN}_giong_da_cat.wav" "dist/${TEN}_cat_doc_lai.txt" --clobber
+          {
+            echo "## ✂️ $TEN — giọng đã cắt"
+            echo "Tải: https://github.com/${{ github.repository }}/releases/tag/$TAG → **${TEN}_giong_da_cat.wav**"
+            echo ""
+            echo '```'
+            cat "dist/${TEN}_cat_doc_lai.txt"
+            echo '```'
+            echo "Tiếp theo: đem file .wav đi Adobe Enhance → tải bản đã lọc lên lại thư mục video (tên gì cũng được, KHÔNG bắt đầu bằng 'tho')."
+          } >> "$GITHUB_STEP_SUMMARY"

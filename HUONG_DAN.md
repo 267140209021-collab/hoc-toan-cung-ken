@@ -173,3 +173,10 @@ Không có laptop: dùng Jules (jules.google.com) nối repo, giao việc tươn
 - Chỉ cắt khi chắc chắn: đoạn bị cắt phải trùng với lời đọc lại ngay sau và bỏ đi không làm mất chữ nào của loi.txt.
 - Xem đã cắt gì: Summary mục "Đoạn đọc lại đã tự cắt" (hoặc file `<tên>_cat_doc_lai.txt` trong Releases).
 - Không muốn máy cắt: thêm `"cat_doc_lai": false` vào meta.json.
+
+## Cắt giọng thô trước khi Enhance (chỉ cắt, không dựng)
+1. Thư mục video đã có `loi.txt`. Tải file thu thô lên, **tên bắt đầu bằng `tho`** (`tho.mp3`, `tho 2.m4a`…). Commit.
+2. Workflow **"Cat giong tho"** tự chạy (~5–10 phút): bỏ đoạn đọc lại, rút khoảng lặng quá dài. Không lọc ồn, không dựng video.
+3. Releases → mục của video → tải **`<tên>_giong_da_cat.wav`**. Summary ghi rõ đã cắt những giây nào.
+4. Đem file đó qua Adobe Enhance → tải bản đã lọc lên lại thư mục video (tên gì cũng được, **không** bắt đầu bằng `tho`) → dựng như bình thường.
+- File `tho*` không bao giờ được dùng làm giọng video, cứ để nguyên trong thư mục cũng được.

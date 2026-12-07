@@ -19,6 +19,10 @@ on:
       - "videos/*/*.MP3"
       - "videos/*/*.M4A"
       - "videos/*/*.WAV"
+      # file thô "tho*" chỉ để workflow "Cat giong tho" cắt, không dựng video
+      - "!videos/*/tho*"
+      - "!videos/*/Tho*"
+      - "!videos/*/THO*"
   workflow_dispatch:
     inputs:
       video:
@@ -100,7 +104,7 @@ jobs:
           if [ -z "$IN_LAI" ]; then
             if [ -z "$TRUOC" ] || [ "$TRUOC" = "0000000000000000000000000000000000000000" ]; then TRUOC=HEAD~1; fi
             # đổi file giọng thì phiên âm lại
-            if git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -F "$VIDEO/" | grep -qiE "\.(mp3|m4a|wav|aac|ogg)$"; then LAI=1; fi
+            if git -c core.quotepath=false diff --name-only "$TRUOC" HEAD | grep -F "$VIDEO/" | grep -viE "/tho[^/]*$" | grep -qiE "\.(mp3|m4a|wav|aac|ogg)$"; then LAI=1; fi
           fi
           echo "VIDEO=$VIDEO" >> "$GITHUB_ENV"
           echo "CL=$CL" >> "$GITHUB_ENV"
@@ -124,7 +128,7 @@ jobs:
           # Ưu tiên giong.*, không có thì lấy file âm thanh bất kỳ (tên gì cũng được)
           GOC=$(ls giong.mp3 giong.m4a giong.wav giong.aac giong.ogg giong.MP3 giong.M4A 2>/dev/null | head -1 || true)
           if [ -z "$GOC" ]; then
-            GOC=$(ls -t *.mp3 *.m4a *.wav *.aac *.ogg *.MP3 *.M4A *.WAV 2>/dev/null | grep -v '^giong_16k' | head -1 || true)
+            GOC=$(ls -t *.mp3 *.m4a *.wav *.aac *.ogg *.MP3 *.M4A *.WAV 2>/dev/null | grep -v '^giong_16k' | grep -viE '^tho' | head -1 || true)
           fi
           if [ -f giong.flac ] && [ -f moc.json ] && [ "$LAI" != "1" ]; then
             echo "Dùng giong.flac đã xử lý (đã cắt đoạn đọc lại) từ lần trước."

@@ -24,6 +24,8 @@ tools/
   tao_goi_gemini.py      gom tài liệu → GOI_GEMINI.txt (chạy lại khi sửa thư viện)
   loi_hay_gap.md, quy_tac_bo_cuc.md
 .github/workflows/lam_video.yml   workflow "Lam video (1 nut)"
+.github/workflows/cat_giong.yml   workflow "Cat giong tho": file videos/<tên>/tho* → chỉ cắt đoạn đọc lại → Releases <tên>_giong_da_cat.wav
+                                  (lam_video bỏ qua mọi file tho*)
 skill/ken-video/SKILL.md          skill cho Gemini (người dùng dán vào Gemini)
 previews/                         báo cáo + ảnh kiểm tra máy commit lại sau mỗi lần dựng
 HUONG_DAN.md                      hướng dẫn cho người dùng
