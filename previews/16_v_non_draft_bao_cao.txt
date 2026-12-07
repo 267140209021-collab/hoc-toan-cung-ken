@@ -1,4 +1,4 @@
 BÁO CÁO BỐ CỤC: 16_v_non (draft)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-s04 (11.7s) TRÀN VÙNG AN TOÀN (trái 0.02): "H = 4 m" — x[-4.17;-2.33] y[2.21;2.59]
+Không phát hiện lỗi bố cục.
