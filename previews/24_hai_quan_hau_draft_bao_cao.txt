@@ -1,0 +1,25 @@
+BÁO CÁO BỐ CỤC: 24_hai_quan_hau (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s03 (9.2s) CHỮ NHỎ (cỡ ~25): "Cùng hàng, cùng cột, hoặc cùng đườ…"
+s04 TRỄ NHỊP 1.1s: hình của câu s04 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s06 TRỄ NHỊP 0.7s: hình của câu s06 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s09 TRỄ NHỊP 0.6s: hình của câu s09 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s10 TRỄ NHỊP 1.6s: hình của câu s10 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s11 TRỄ NHỊP 2.9s: hình của câu s11 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s12 TRỄ NHỊP 3.4s: hình của câu s12 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s13 TRỄ NHỊP 4.1s: hình của câu s13 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s13 (49.2s) CHỮ NHỎ (cỡ ~24): "Tia chéo ngắn đi = tia kia dài thê…"
+s14 TRỄ NHỊP 5.1s: hình của câu s14 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s15 TRỄ NHỊP 5.7s: hình của câu s15 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s16 TRỄ NHỊP 6.0s: hình của câu s16 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s17 TRỄ NHỊP 6.8s: hình của câu s17 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s18 TRỄ NHỊP 7.6s: hình của câu s18 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s19 TRỄ NHỊP 6.3s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s19 (53.6s) CHỮ NHỎ (cỡ ~28): "28\cdot 21 + 20\cdot 23 + 12\cdot …"
+s20 TRỄ NHỊP 6.7s: hình của câu s20 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 TRỄ NHỊP 6.4s: hình của câu s21 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 (55.4s) CHỮ NHỎ (cỡ ~25): "2 quân giống nhau → mỗi cặp bị đếm…"
+s22 TRỄ NHỊP 7.0s: hình của câu s22 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s23 TRỄ NHỊP 4.0s: hình của câu s23 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s24 (76.6s) TRÀN VÙNG AN TOÀN (trái 0.68): "Hơn một phần ba một chút!" — x[-4.83;2.57] y[-4.03;-3.39]
