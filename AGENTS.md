@@ -17,6 +17,7 @@ tools/
   ken_style.py           màu, font Be Vietnam Pro, khung dọc
   kiem_tra_truoc.py      kiểm tra nhanh trước khi dựng (cú pháp, khớp số câu, lỗi hay gặp)
   phien_am.py            faster-whisper large-v3, cắt đoạn ~20 s; gợi ý bằng danh sách từ
+  cat_doc_lai.py         tự cắt đoạn đọc sai rồi đọc lại (giữ lần đọc cuối), ghi đè giong.flac; bản gốc giong_goc.flac
   can_cau.py             căn từng câu loi.txt với phiên âm → moc.json
   build.py               manim → mp4 + ảnh kiểm tra + caption (dist/)
   lam_bia.py             ảnh bìa từ meta "bia" (Playwright)

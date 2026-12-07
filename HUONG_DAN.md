@@ -166,3 +166,10 @@ Sửa thư viện `tools/ken_video.py` xong thì chạy `python tools/tao_goi_ge
 2. Mỗi video: chép 4 file (loi.txt, scene.py, meta.json, file giọng) vào `videos/<tên>/`, rồi nhắn agent: **"làm video <tên> theo AGENTS.md"**. Agent tự kiểm tra, đẩy lên, chờ máy dựng, đọc báo cáo, tự sửa scene.py tối đa 3 vòng, xong báo link Releases.
 3. Hệ thống hỏng (workflow đỏ không phải do scene.py): nhắn agent "sửa lỗi hệ thống, đây là log: ..." — agent đọc AGENTS.md mục 6.
 Không có laptop: dùng Jules (jules.google.com) nối repo, giao việc tương tự; Jules mở Pull Request, bạn bấm Merge.
+
+## Thu âm đọc sai thì cứ đọc lại (máy tự cắt)
+- Đọc sai: dừng một nhịp rồi **đọc lại từ đầu câu** (hoặc đầu vế). Không cần cắt trong CapCut.
+- Máy so lời đọc với loi.txt, giữ **lần đọc cuối** của mỗi câu, cắt các lần đọc dở và các câu kiểu "à nhầm", rồi mới khớp hình.
+- Chỉ cắt khi chắc chắn: đoạn bị cắt phải trùng với lời đọc lại ngay sau và bỏ đi không làm mất chữ nào của loi.txt.
+- Xem đã cắt gì: Summary mục "Đoạn đọc lại đã tự cắt" (hoặc file `<tên>_cat_doc_lai.txt` trong Releases).
+- Không muốn máy cắt: thêm `"cat_doc_lai": false` vào meta.json.

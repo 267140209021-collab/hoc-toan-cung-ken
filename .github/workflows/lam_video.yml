@@ -126,6 +126,10 @@ jobs:
           if [ -z "$GOC" ]; then
             GOC=$(ls -t *.mp3 *.m4a *.wav *.aac *.ogg *.MP3 *.M4A *.WAV 2>/dev/null | grep -v '^giong_16k' | head -1 || true)
           fi
+          if [ -f giong.flac ] && [ -f moc.json ] && [ "$LAI" != "1" ]; then
+            echo "Dùng giong.flac đã xử lý (đã cắt đoạn đọc lại) từ lần trước."
+            GOC=""
+          fi
           if [ -n "$GOC" ]; then
             echo "Dùng file giọng: $GOC"
             ffmpeg -v error -y -i "$GOC" -ac 1 -c:a flac giong.flac
@@ -150,6 +154,8 @@ jobs:
           fi
           pip install -q faster-whisper
           MO_HINH=large-v3 python tools/phien_am.py "$VIDEO/giong_16k.wav" "$VIDEO/giong_16k_phien_am.json"
+          # Tự cắt đoạn đọc sai rồi đọc lại (giữ lần đọc cuối); tắt bằng "cat_doc_lai": false trong meta.json
+          python tools/cat_doc_lai.py "$VIDEO" || echo "Bỏ qua bước cắt đoạn đọc lại (lỗi)."
           python tools/can_cau.py "$VIDEO" large-v3
 
       - name: 4. Dựng video
@@ -225,6 +231,12 @@ jobs:
             echo ""
             echo "Tải video, ảnh bìa, caption: trang **Releases** của repo (mục ${TEN})."
             echo ""
+            if [ -f "dist/${TEN}_cat_doc_lai.txt" ]; then
+              echo "### Đoạn đọc lại đã tự cắt (nghe lại chỗ này nếu thấy lạ)"
+              echo '```'
+              cat "dist/${TEN}_cat_doc_lai.txt"
+              echo '```'
+            fi
             if [ -f "dist/${TEN}_kiem_tra.txt" ]; then
               echo "### Kiểm tra trước khi dựng"
               echo '```'
@@ -271,6 +283,7 @@ jobs:
           [ -f "dist/${TEN}_caption.txt" ] && FILES+=("dist/${TEN}_caption.txt")
           [ -f "dist/${TEN}_bia.png" ] && FILES+=("dist/${TEN}_bia.png")
           [ -f "dist/${TEN}_${CL}_bao_cao.txt" ] && FILES+=("dist/${TEN}_${CL}_bao_cao.txt")
+          [ -f "dist/${TEN}_cat_doc_lai.txt" ] && FILES+=("dist/${TEN}_cat_doc_lai.txt")
           for f in "dist/${TEN}_${CL}"_dense*.png; do if [ -f "$f" ]; then FILES+=("$f"); fi; done
           gh release upload "$TAG" "${FILES[@]}" --clobber
           echo "### Tải nhanh: https://github.com/${{ github.repository }}/releases/tag/$TAG" >> "$GITHUB_STEP_SUMMARY"
