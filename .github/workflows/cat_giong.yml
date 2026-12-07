@@ -2,7 +2,7 @@ name: Cat giong tho
 
 # Thả file thu thô (tên gì cũng được) vào thư mục cat_giong/ → máy tự:
 #   bỏ đoạn đọc sai rồi đọc lại (giữ lần đọc cuối) + rút khoảng lặng dài, lặng đầu/cuối.
-# KHÔNG lọc ồn. Kết quả: Releases → mục "Giọng đã cắt" → <tên>_da_cat.wav (đem đi Adobe Enhance).
+# KHÔNG lọc ồn. Kết quả: Releases → mục "Giọng đã cắt" → <thư mục video>.wav, ví dụ 19_ma_soi.wav (đem đi Adobe Enhance).
 # Cách làm: tách file thành từng cụm lời (giữa các chỗ ngừng), chia cho nhiều máy nghe SONG SONG
 # (nghe riêng từng cụm để Whisper không bỏ sót lần đọc lặp), gộp lại rồi dò và cắt.
 
@@ -45,6 +45,7 @@ jobs:
             TEN=$(python3 -c 'import sys,re,unicodedata as u;s=u.normalize("NFD",sys.argv[1].rsplit(".",1)[0]).replace("đ","d").replace("Đ","D");s="".join(c for c in s if u.category(c)!="Mn");print(re.sub(r"[^A-Za-z0-9_-]+","_",s).strip("_") or "giong")' "$F")
             mkdir -p "cb/$TEN"
             cp "cat_giong/$F" "cb/$TEN/goc.${F##*.}"
+            echo "$F" > "cb/$TEN/ten_goc.txt"
             ffmpeg -nostdin -v error -y -i "cat_giong/$F" -ac 1 -ar 16000 -c:a pcm_s16le "cb/$TEN/pa.wav"
             echo "$TEN: $(python tools/cum_loi.py "cb/$TEN/pa.wav" "cb/$TEN" 12)"
             for P in "cb/$TEN"/phan_*.json; do
@@ -132,10 +133,14 @@ jobs:
             python3 tools/gop_phien_am.py "$TEN"
             GOC=$(ls "$D"goc.* | head -1)
             python tools/cat_giong.py "$GOC" "cb/$TEN/pa.json" "lam/$TEN"
-            ffmpeg -nostdin -v error -y -i "lam/$TEN/giong.flac" -c:a pcm_s16le "ra/${TEN}_da_cat.wav"
-            cp "dist/${TEN}_cat_doc_lai.txt" "ra/${TEN}_da_cat.txt"
-            cp "cb/$TEN/pa.json" "ra/${TEN}_phien_am.json"
-            { echo "### ${TEN}_da_cat.wav"; echo '```'; cat "ra/${TEN}_da_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            # Đặt tên file ra theo video khớp (vd 19_ma_soi.wav) → Enhance xong biết ngay bỏ vào thư mục nào
+            RA="$TEN"
+            if [ -f "lam/$TEN/video.txt" ]; then RA=$(cat "lam/$TEN/video.txt"); fi
+            if [ -f "ra/${RA}.wav" ]; then RA="${RA}__${TEN}"; fi
+            ffmpeg -nostdin -v error -y -i "lam/$TEN/giong.flac" -c:a pcm_s16le "ra/${RA}.wav"
+            { echo "File thu: $(cat "$D"ten_goc.txt 2>/dev/null || echo "$TEN")"; cat "dist/${TEN}_cat_doc_lai.txt"; } > "ra/${RA}_bao_cao_cat.txt"
+            cp "cb/$TEN/pa.json" "ra/${RA}_phien_am.json"
+            { echo "### $TEN → ${RA}.wav"; echo '```'; cat "ra/${RA}_bao_cao_cat.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           done
 
       - name: Đưa vào Releases → "Giọng đã cắt"

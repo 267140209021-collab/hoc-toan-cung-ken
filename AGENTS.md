@@ -2,6 +2,43 @@
 
 Repo dựng video toán dọc 1080×1920 cho page Facebook **"Học Toán Cùng Ken"** (học sinh lớp 12) bằng Manim, chạy trên GitHub Actions. Chủ repo là sinh viên Sư phạm Toán, **không chuyên code**: trả lời bằng tiếng Việt, ngắn gọn, làm thay chứ đừng bắt họ sửa code.
 
+## 0. LỆNH TẮT — người dùng chỉ gõ mấy chữ, agent làm trọn
+
+Nguyên tắc: tự làm hết, không hỏi lại những gì đọc được từ repo; chỉ báo kết quả ngắn (bảng/gạch đầu dòng)
+và bước người dùng phải tự làm tiếp. Bước lặp lại đã gói sẵn trong `python tools/may.py …` — dùng nó, đừng
+tự viết lệnh git/gh dài (tốn lượt, dễ sai). Thư mục làm việc trên laptop: `_lam/` trong repo (không đẩy lên GitHub).
+
+| Người dùng gõ | Agent làm |
+|---|---|
+| **`tạo`** + dán các đoạn lời | Mỗi đoạn (cách nhau dòng trống) → `videos/<số tiếp theo>_<tên ngắn không dấu theo nội dung>/loi.txt`. Số tiếp theo = số lớn nhất hiện có + 1. Không sửa chữ trong lời. Commit + push. Báo danh sách thư mục. |
+| **`cắt`** | `python tools/may.py cat` (lấy mọi file trong `_lam/1_thu_am/`, cắt đọc lại trên GitHub, tải về `_lam/2_da_cat/` tên theo video). Báo bảng kết quả và nhắc: Enhance rồi lưu vào `_lam/3_enhance/`. |
+| **`dựng`** (hoặc `dựng <video>`) | Mục 0.1 bên dưới cho mọi video có giọng mới trong `_lam/3_enhance/` (hoặc video được nêu). |
+| **`sửa <video>: <ý kiến>`** | Sửa `scene.py` theo ý kiến (giữ luật mục 3 + skill), kiểm tra trước, push, `python tools/may.py cho_dung <video>`, rồi `python tools/may.py tai <video>`. |
+| **`tình hình`** | `python tools/may.py tinh_hinh` rồi tóm tắt: video nào thiếu gì, bước tiếp theo. |
+| **`tải <video>`** | `python tools/may.py tai <video>` → `_lam/4_xong/<video>/`. |
+
+Thư mục `_lam/` chưa có thì tạo: `_lam/1_thu_am`, `_lam/2_da_cat`, `_lam/3_enhance`, `_lam/4_xong`.
+
+### 0.1. Quy trình `dựng` (chất lượng là trên hết)
+
+1. `git pull`, rồi `python tools/may.py dua_giong` (đưa file Enhance vào đúng `videos/<video>/`, tên file phải
+   bắt đầu bằng tên thư mục video — file cắt từ lệnh `cắt` đã được đặt tên như vậy).
+2. Với mỗi video thiếu `scene.py`/`meta.json`: ĐỌC KỸ `skill/ken-video/SKILL.md` (giọng văn, hình ảnh động,
+   cấu trúc, checklist), `GEMINI_PROMPT.md`, `tools/quy_tac_bo_cuc.md`, `tools/loi_hay_gap.md`, và hai mẫu
+   `videos/11_cua_hang/scene.py`, `videos/12_dien_tich/scene.py`. Viết `scene.py` + `meta.json` bám đúng
+   `loi.txt` (mỗi câu một `self.den("sNN")`), hình chuyển động minh họa đúng nội dung từng câu, không làm
+   kiểu slide chữ. Đây là bước quyết định chất lượng — làm cẩn thận, tự rà checklist mục F của skill.
+3. `python tools/kiem_tra_truoc.py videos/<video>` → sửa hết `LỖI:`.
+4. Commit + push MỘT lần cho cả lô (máy dựng song song tối đa 5). Rồi `python tools/may.py cho_dung <video>`
+   cho từng video (lượt chạy chung nên lần sau trả về ngay).
+5. Đọc báo cáo in ra + xem ảnh `previews/<video>_*_dense*.png`. Lỗi nặng (TRÀN / ĐÈ NHAU / HIỆU ỨNG LỖI /
+   LỖI LATEX / TRỄ NHỊP ≥ 1 s / lượt đỏ) → sửa theo mục 3 → quay lại bước 3. Tối đa 3 vòng mỗi video.
+6. Video đã final → `python tools/may.py tai <video>`. Báo bảng: video | trạng thái | thư mục tải về.
+   Video còn lỗi sau 3 vòng → ghi rõ lỗi còn lại để người dùng quyết.
+
+Tiết kiệm lượt: gom nhiều video vào một lần push; không đọc lại cả file lớn khi chỉ cần một đoạn; không in
+nguyên log dài — chỉ lấy dòng lỗi.
+
 ## 1. Cấu trúc
 
 ```
@@ -33,8 +70,10 @@ tools/
 .github/workflows/lam_video.yml   workflow "Lam video (1 nut)"
 .github/workflows/cat_giong.yml   workflow "Cat giong tho": file âm thanh bất kỳ trong cat_giong/ → tools/cat_giong.py
                                   (tự tìm loi.txt khớp, bỏ đoạn đọc lại + rút lặng, KHÔNG lọc ồn)
-                                  → Releases tag giong-da-cat: <tên>_da_cat.wav; file thô tự xóa
-cat_giong/                        hộp thả file thu thô. Người dùng nói "cắt giọng file X" → copy X vào đây, push, chờ, tải từ Releases
+                                  → Releases tag giong-da-cat: <thư mục video>.wav (+ _bao_cao_cat.txt); file thô tự xóa
+cat_giong/                        hộp thả file thu thô (trên laptop dùng `python tools/may.py cat`)
+tools/may.py                      trợ lý laptop: cat / dua_giong / cho_dung / tai / tinh_hinh (xem mục 0)
+_lam/                             thư mục làm việc trên laptop, không đẩy lên GitHub
 skill/ken-video/SKILL.md          skill cho Gemini (người dùng dán vào Gemini)
 previews/                         báo cáo + ảnh kiểm tra máy commit lại sau mỗi lần dựng
 HUONG_DAN.md                      hướng dẫn cho người dùng

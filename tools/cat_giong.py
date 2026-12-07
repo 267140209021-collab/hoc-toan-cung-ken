@@ -47,6 +47,7 @@ def main():
     if loi and diem >= 0.6:
         shutil.copy(loi, W / "loi.txt")
         ghi = f"Lời mẫu: {loi.parent.name}/loi.txt (khớp {diem:.0%})"
+        (W / "video.txt").write_text(loi.parent.name, encoding="utf-8")   # để đặt tên file ra theo video
     else:
         ghi = "Không thấy loi.txt khớp với bản thu → chỉ rút khoảng lặng, không dò đọc lại."
     print(ghi)

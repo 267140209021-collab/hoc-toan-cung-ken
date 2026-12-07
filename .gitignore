@@ -3,3 +3,6 @@ dist/
 media/
 __pycache__/
 videos/*/giong_goc.flac
+
+# thư mục làm việc trên laptop (Antigravity): thả file thu, nhận file cắt, file Enhance, video xong
+_lam/

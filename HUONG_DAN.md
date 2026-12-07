@@ -180,8 +180,24 @@ Không có laptop: dùng Jules (jules.google.com) nối repo, giao việc tươn
    - tìm `loi.txt` của video khớp với bản thu (không cần nói file thuộc video nào);
    - bỏ các lần đọc sai/đọc dở, giữ lần đọc cuối; chỗ cắt lấp bằng tiếng nền phòng cho tự nhiên;
    - rút khoảng lặng dài hơn 1 giây và lặng đầu/cuối file.
-3. Vào **Releases → "Giọng đã cắt"** → tải **`<tên>_da_cat.wav`**. File `<tên>_da_cat.txt` (và Summary) ghi rõ đã cắt những giây nào.
+3. Vào **Releases → "Giọng đã cắt"** → tải file **mang tên thư mục video** (vd `19_ma_soi.wav`). File `<video>_bao_cao_cat.txt` (và Summary) ghi rõ đã cắt những giây nào.
 4. Đem file .wav qua Adobe Enhance → tải bản đã lọc vào thư mục video như bình thường.
 - File thô tự được xóa khỏi `cat_giong/` sau khi cắt (bạn vẫn còn bản gốc trên máy).
 - Video chưa có `loi.txt` thì máy chỉ rút khoảng lặng, không dò đọc lại được.
 - Đọc lại nên đọc **từ đầu câu hoặc đầu vế**; đọc lại 1–2 chữ máy có thể để nguyên.
+
+
+## Dùng Antigravity trên laptop (ít thao tác nhất)
+
+Mở repo trong Antigravity, gõ các lệnh tắt (Antigravity đọc `AGENTS.md` nên biết phải làm gì):
+
+| Gõ | Việc |
+|---|---|
+| `tạo` + dán các đoạn lời | tạo thư mục video + `loi.txt` |
+| `cắt` | cắt giọng mọi file trong `_lam/1_thu_am/` → file đã cắt ở `_lam/2_da_cat/` (tên theo video) |
+| `dựng` | đưa giọng trong `_lam/3_enhance/` vào video, tự viết scene, dựng, tự sửa lỗi, tải về `_lam/4_xong/` |
+| `sửa 19_ma_soi: <ý kiến>` | sửa video theo ý kiến rồi dựng lại |
+| `tình hình` | xem video nào thiếu gì |
+
+Việc của bạn: thu âm → thả file vào `_lam/1_thu_am/` → gõ `cắt` → Enhance các file trong `_lam/2_da_cat/`
+(giữ đầu tên file) → lưu vào `_lam/3_enhance/` → gõ `dựng` → đăng video trong `_lam/4_xong/`.
