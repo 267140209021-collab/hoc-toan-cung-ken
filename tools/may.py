@@ -42,6 +42,26 @@ def khong_dau(s):
     return re.sub(r"[^A-Za-z0-9_-]+", "_", "".join(c for c in s if unicodedata.category(c) != "Mn")).strip("_")
 
 
+def ten_repo():
+    return re.sub(r"\.git$", "", re.sub(r".*github\.com[:/]", "", chay("git", "remote", "get-url", "origin")))
+
+
+def tai_san(tag):
+    """Danh sách file trong mục Releases (dùng REST API, chạy được mọi nơi)."""
+    r = subprocess.run(["gh", "api", f"repos/{ten_repo()}/releases/tags/{tag}"], cwd=GOC,
+                       capture_output=True, text=True, encoding="utf-8")
+    return json.loads(r.stdout)["assets"] if r.returncode == 0 else []
+
+
+def tai_ve(tai, thu_muc):
+    thu_muc.mkdir(parents=True, exist_ok=True)
+    with open(thu_muc / tai["name"], "wb") as f:
+        r = subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
+                            f"repos/{ten_repo()}/releases/assets/{tai['id']}"], cwd=GOC, stdout=f)
+    if r.returncode != 0:
+        raise SystemExit(f"Không tải được {tai['name']}")
+
+
 def day_len(thong_diep):
     chay("git", "add", "-A")
     if not chay("git", "status", "--porcelain"):
@@ -88,13 +108,11 @@ def lenh_cat():
     # tải các file vừa làm (tên theo video)
     CAT.mkdir(parents=True, exist_ok=True)
     bat_dau = json.loads(chay("gh", "run", "view", str(rid), "--json", "createdAt"))["createdAt"]
-    repo = chay("gh", "repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner", kiem=False) or \
-        re.sub(r"\.git$", "", re.sub(r".*github\.com[:/]", "", chay("git", "remote", "get-url", "origin")))
-    tai_san = json.loads(chay("gh", "api", f"repos/{repo}/releases/tags/giong-da-cat"))["assets"]
-    ten_ra = sorted(a["name"][:-4] for a in tai_san if a["name"].endswith(".wav") and a["updated_at"] >= bat_dau)
-    for t in ten_ra:
-        for duoi in (".wav", "_bao_cao_cat.txt"):
-            chay("gh", "release", "download", "giong-da-cat", "-p", t + duoi, "-D", str(CAT), "--clobber")
+    ds = [a for a in tai_san("giong-da-cat") if a["updated_at"] >= bat_dau]
+    ten_ra = sorted(a["name"][:-4] for a in ds if a["name"].endswith(".wav"))
+    for a in ds:
+        if a["name"].endswith((".wav", "_bao_cao_cat.txt")):
+            tai_ve(a, CAT)
     da = THU / "da_gui"
     da.mkdir(exist_ok=True)
     for f in tep:
@@ -165,9 +183,13 @@ def lenh_tai(video):
     tag = "video-" + khong_dau(video)
     ra = XONG / video
     ra.mkdir(parents=True, exist_ok=True)
-    for mau in ("*final*.mp4", "*.mp4", "*bia*", "*caption*"):
-        subprocess.run(["gh", "release", "download", tag, "-p", mau, "-D", str(ra), "--clobber"],
-                       cwd=GOC, capture_output=True)
+    import fnmatch
+    ds = tai_san(tag)
+    co_final = any(fnmatch.fnmatch(a["name"], "*final*.mp4") for a in ds)
+    for a in ds:
+        mp4 = a["name"].endswith(".mp4") and ("final" in a["name"] or not co_final)
+        if mp4 or fnmatch.fnmatch(a["name"], "*bia*") or fnmatch.fnmatch(a["name"], "*caption*"):
+            tai_ve(a, ra)
     print(f"Đã tải về {ra}:")
     for f in sorted(ra.iterdir()):
         print("  ", f.name)
