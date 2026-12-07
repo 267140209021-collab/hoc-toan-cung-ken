@@ -16,5 +16,6 @@ jobs:
           pip install -q numpy faster-whisper
           ffmpeg -v error -y -i videos/_thu/tho.m4a -ac 1 -ar 16000 -c:a pcm_s16le t.wav
           MO_HINH=large-v3 python tools/phien_am.py t.wav pa.json
+          python -c "import json;d=json.load(open('pa.json'));d=d[next(iter(d))] if isinstance(d,dict) else d;[print('PA|%.2f|%.2f|%s'%(w['s'],w['e'],w['w'])) for s in d for w in s['words']]"
       - uses: actions/upload-artifact@v4
         with: {name: pa, path: pa.json}
