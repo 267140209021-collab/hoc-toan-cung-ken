@@ -1,0 +1,31 @@
+Sắp muộn giờ vào lớp rồi, Nam đang ở góc A và phải chạy tới cửa lớp B.
+Chạy thẳng băng qua bãi cỏ là gần nhất, nhưng cỏ làm chậm chân.
+Còn chạy hết đường bê tông rồi mới rẽ thì lại đi vòng.
+Vậy Nam nên chạy trên đường bê tông bao nhiêu mét rồi mới rẽ vào cỏ?
+Khoảng cách dọc đường bê tông từ A đến H là một trăm mét.
+Cửa lớp B nằm sâu trong bãi cỏ, cách đường bốn mươi mét.
+Trên đường bê tông, Nam chạy được năm mét mỗi giây.
+Nhưng vừa bước vào bãi cỏ, vận tốc tụt xuống chỉ còn ba mét mỗi giây.
+Nếu chạy thẳng qua bãi cỏ, Nam mất gần ba mươi sáu giây.
+Nếu chạy hết đường bê tông tới H rồi rẽ vuông góc, vẫn mất hơn ba mươi ba giây.
+Nhưng rẽ ở lưng chừng thì đồng hồ tụt xuống thấp hơn hẳn.
+Bạn đoán xem điểm rẽ M cách A bao nhiêu mét là nhanh nhất?
+Đề hỏi đoạn A M, nên đặt x bằng A M là phản xạ tự nhiên.
+Nhưng làm thế thì đoạn H M bằng một trăm trừ x, cho vào căn đạo hàm hơi rối.
+Thử đổi lại, đặt x là đoạn H M, phần đường bê tông Nam không chạy.
+Lúc này đoạn chạy trên đường bê tông là một trăm trừ x.
+Còn đoạn qua cỏ là cạnh huyền tam giác vuông cạnh x và bốn mươi.
+Tổng thời gian bằng quãng đường chia vận tốc của từng chặng cộng lại.
+Nhìn biểu thức trong căn đi, chỉ có x bình phương cộng bốn mươi bình.
+Lấy đạo hàm rồi cho bằng không, ta rút gọn được ngay một tỉ số.
+Đoạn x chia cạnh huyền M B đúng bằng ba phần năm, tức tỉ số hai vận tốc.
+Khoan đã, không cần bình phương lên giải phương trình đâu.
+Nhìn tam giác vuông B H M kìa, cạnh x trên cạnh huyền bằng ba phần năm.
+Tam giác vuông tỉ lệ ba, bốn, năm đấy.
+Cạnh bốn mươi ứng với bốn phần, nên x bằng ba mươi mét.
+Đừng vội khoanh ba mươi nhé, đề hỏi đoạn chạy trên đường bê tông.
+Lấy một trăm trừ ba mươi, Nam cần chạy bảy mươi mét trên đường rồi mới rẽ.
+Tổng thời gian lúc này khoảng ba mươi phẩy sáu bảy giây, nhanh nhất có thể.
+Hỏi khó hơn chút: nếu A H chỉ dài hai mươi mét, mọi số khác giữ nguyên.
+Lúc đó Nam cần chạy trên đường bê tông bao nhiêu mét?
+Bình luận nhé!

@@ -1,0 +1,35 @@
+BÁO CÁO BỐ CỤC: 21_chay_co (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s02 TRỄ NHỊP 0.6s: hình của câu s02 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s02 (1.9s) CHỮ NHỎ (cỡ ~30): "Băng thẳng bãi cỏ: ngắn nhưng chậm"
+s03 TRỄ NHỊP 1.2s: hình của câu s03 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s04 TRỄ NHỊP 2.0s: hình của câu s04 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s05 TRỄ NHỊP 2.8s: hình của câu s05 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s06 TRỄ NHỊP 2.8s: hình của câu s06 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s07 TRỄ NHỊP 3.0s: hình của câu s07 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s08 TRỄ NHỊP 3.2s: hình của câu s08 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s09 TRỄ NHỊP 3.5s: hình của câu s09 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s09 (6.7s) ĐÈ NHAU (chồng 0.31×0.20): "A" y[0.36;0.92]  với  "M" y[0.68;1.03]
+s10 TRỄ NHỊP 4.5s: hình của câu s10 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s10 (7.5s) ĐÈ NHAU (chồng 0.31×0.22): "H" y[0.43;0.94]  với  "M" y[0.68;1.03]
+s11 TRỄ NHỊP 5.3s: hình của câu s11 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s12 TRỄ NHỊP 6.2s: hình của câu s12 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s13 TRỄ NHỊP 6.6s: hình của câu s13 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s14 TRỄ NHỊP 7.3s: hình của câu s14 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s14 (10.1s) ĐÈ NHAU (chồng 0.32×0.25): "H" y[0.43;0.94]  với  "100-x" y[0.23;0.71]
+s15 TRỄ NHỊP 8.2s: hình của câu s15 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s16 TRỄ NHỊP 8.9s: hình của câu s16 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s17 TRỄ NHỊP 9.3s: hình của câu s17 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s18 TRỄ NHỊP 9.2s: hình của câu s18 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s19 TRỄ NHỊP 10.1s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s20 TRỄ NHỊP 10.4s: hình của câu s20 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 TRỄ NHỊP 11.3s: hình của câu s21 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 (15.0s) TRÀN VÙNG AN TOÀN (dưới 0.23): "\frac{x}{MB} = \frac{3}{5}" — x[-2.19;2.19] y[-6.93;-4.66]
+s22 TRỄ NHỊP 11.8s: hình của câu s22 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s23 TRỄ NHỊP 12.4s: hình của câu s23 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s24 TRỄ NHỊP 12.8s: hình của câu s24 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s25 TRỄ NHỊP 7.7s: hình của câu s25 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s27 TRỄ NHỊP 0.6s: hình của câu s27 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s29 (92.7s) TRÀN VÙNG AN TOÀN (phải 0.49): "Nếu AH chỉ dài 20 m," — x[-2.17;4.64] y[0.10;0.80]
+s30 (95.3s) TRÀN VÙNG AN TOÀN (phải 0.78): "Nam cần chạy trên đường bê tông" — x[-2.47;4.93] y[-0.76;-0.25]
