@@ -1,0 +1,32 @@
+BÁO CÁO BỐ CỤC: 20_tin_don (draft)
+Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
+
+s03 TRỄ NHỊP 0.4s: hình của câu s03 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s09 TRỄ NHỊP 0.3s: hình của câu s09 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s10 TRỄ NHỊP 1.0s: hình của câu s10 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s11 TRỄ NHỊP 2.4s: hình của câu s11 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s12 TRỄ NHỊP 3.2s: hình của câu s12 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s13 TRỄ NHỊP 4.6s: hình của câu s13 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s13 (77.0s) CHỮ NHỎ (cỡ ~29): "Tin giữ nguyên ⇔ số đứa nói dối CH…"
+s14 TRỄ NHỊP 5.2s: hình của câu s14 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s15 TRỄ NHỊP 6.7s: hình của câu s15 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s16 TRỄ NHỊP 7.7s: hình của câu s16 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s16 (80.5s) CHỮ NHỎ (cỡ ~26): "3 nhánh 2 dối, mỗi nhánh:"
+s16 (80.5s) CHỮ NHỎ (cỡ ~27): "\frac{2}{3}\left(\frac{1}{3}\right…"
+s17 TRỄ NHỊP 8.8s: hình của câu s17 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s17 (82.1s) TRÀN VÙNG AN TOÀN (trái 0.57): "\frac{8}{27} + 3\cdot\frac{2}{27} …" — x[-4.72;0.72] y[0.08;1.62]
+s18 TRỄ NHỊP 10.3s: hình của câu s18 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s18 (82.7s) TRÀN VÙNG AN TOÀN (phải 0.60): "3\cdot\frac{4}{27} + \frac{1}{27} …" — x[-0.75;4.75] y[0.08;1.62]
+s18 (82.7s) ĐÈ NHAU (chồng 1.43×1.50): "\frac{8}{27} + 3\cdot\frac{2}{27} …" y[0.08;1.62]  với  "3\cdot\frac{4}{27} + \frac{1}{27} …" y[0.08;1.62]
+s19 TRỄ NHỊP 11.0s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s20 TRỄ NHỊP 11.7s: hình của câu s20 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 TRỄ NHỊP 12.6s: hình của câu s21 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s21 (84.8s) CHỮ NHỎ (cỡ ~28): "Ban đầu CÓ"
+s21 (85.3s) CHỮ NHỎ (cỡ ~28): "Ban đầu KHÔNG"
+s22 TRỄ NHỊP 13.5s: hình của câu s22 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s23 TRỄ NHỊP 14.6s: hình của câu s23 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s24 TRỄ NHỊP 15.8s: hình của câu s24 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s25 TRỄ NHỊP 17.6s: hình của câu s25 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s26 TRỄ NHỊP 18.1s: hình của câu s26 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+s26 (91.3s) CHỮ NHỎ (cỡ ~30): "xác suất sự thật ban đầu đúng là Có"
+s27 TRỄ NHỊP 18.6s: hình của câu s27 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
