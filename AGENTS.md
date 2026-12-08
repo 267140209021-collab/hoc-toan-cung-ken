@@ -16,6 +16,8 @@ tự viết lệnh git/gh dài (tốn lượt, dễ sai). Thư mục làm việc
 | **`sửa <video>: <ý kiến>`** | Sửa `scene.py` theo ý kiến (giữ luật mục 3 + skill), kiểm tra trước, push, `python tools/may.py cho_dung <video>`, rồi `python tools/may.py tai <video>`. |
 | **`tình hình`** | `python tools/may.py tinh_hinh` rồi tóm tắt: video nào thiếu gì, bước tiếp theo. |
 | **`tải <video>`** | `python tools/may.py tai <video>` → `_lam/4_xong/<video>/`. |
+| **`nhạc <video>: <ý>`** | Sửa `meta.json` của video: `"nhac": false` (bỏ nhạc), `"nhac": "<tên bài trong nhac/>"` (đổi bài), `"am_luong_nhac"` (to/nhỏ, mặc định 0.22). Push rồi `cho_dung` + `tai`. |
+| **`bìa <video>: <ý>`** | Sửa mục `"bia"` trong `meta.json` (câu móc `dong` ngắn, giật tít, ≤ 12 chữ; `[[...]]` nền vàng cho ý chính; `hoi` là câu thách thức người xem). Push rồi `cho_dung` + `tai`. |
 
 Thư mục `_lam/` chưa có thì tạo: `_lam/1_thu_am`, `_lam/2_da_cat`, `_lam/3_enhance`, `_lam/4_xong`.
 
