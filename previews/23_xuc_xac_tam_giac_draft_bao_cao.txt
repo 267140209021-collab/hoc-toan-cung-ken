@@ -1,38 +1,4 @@
 BÁO CÁO BỐ CỤC: 23_xuc_xac_tam_giac (draft)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-s03 (70.5s) CHỮ NHỎ (cỡ ~29): "(1, 2, 5) → quá ngắn, không khép n…"
-s06 TRỄ NHỊP 0.3s: hình của câu s06 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s07 TRỄ NHỊP 1.4s: hình của câu s07 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s07 (81.9s) ĐÈ NHAU (chồng 0.27×0.13): "6 \times 6 \times 6 = 216" y[5.07;5.83]  với  "c" y[4.88;5.24]
-s08 TRỄ NHỊP 2.0s: hình của câu s08 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s08 (82.6s) CHỮ NHỎ (cỡ ~29): "a+b>c,\;\; b+c>a,\;\; c+a>b"
-s09 TRỄ NHỊP 2.6s: hình của câu s09 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s09 (82.9s) CHỮ NHỎ (cỡ ~28): "3 điều kiện cùng lúc → đếm thẳng r…"
-s10 TRỄ NHỊP 2.6s: hình của câu s10 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s10 (83.6s) CHỮ NHỎ (cỡ ~30): "Đếm ngược: KHÔNG thành tam giác"
-s11 TRỄ NHỊP 3.2s: hình của câu s11 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s12 TRỄ NHỊP 3.6s: hình của câu s12 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s12 (84.6s) CHỮ NHỎ (cỡ ~27): "a \ge b+c \;\;\Big|\;\; b \ge a+c …"
-s13 TRỄ NHỊP 4.2s: hình của câu s13 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s13 (85.0s) CHỮ NHỎ (cỡ ~28): "2 khả năng xảy ra cùng lúc được kh…"
-s14 TRỄ NHỊP 4.6s: hình của câu s14 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s14 (85.6s) CHỮ NHỎ (cỡ ~28): "a \ge b+c \Rightarrow a > b,\; a >…"
-s15 TRỄ NHỊP 5.2s: hình của câu s15 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s16 TRỄ NHỊP 5.9s: hình của câu s16 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s17 TRỄ NHỊP 7.3s: hình của câu s17 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s18 TRỄ NHỊP 7.6s: hình của câu s18 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s19 TRỄ NHỊP 8.2s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s20 TRỄ NHỊP 8.7s: hình của câu s20 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s21 TRỄ NHỊP 10.5s: hình của câu s21 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s22 TRỄ NHỊP 11.5s: hình của câu s22 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s23 TRỄ NHỊP 12.2s: hình của câu s23 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s24 TRỄ NHỊP 12.8s: hình của câu s24 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s24 (94.2s) CHỮ NHỎ (cỡ ~29): "3 khối chóp bị loại:"
-s25 TRỄ NHỊP 13.7s: hình của câu s25 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s25 (95.0s) CHỮ NHỎ (cỡ ~28): "Phần lõi còn lại:"
-s26 TRỄ NHỊP 14.5s: hình của câu s26 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s27 TRỄ NHỊP 16.4s: hình của câu s27 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s28 TRỄ NHỊP 18.0s: hình của câu s28 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s28 (100.0s) CHỮ NHỎ (cỡ ~25): "Xác suất tạo thành tam giác là bao…"
-s29 TRỄ NHỊP 19.5s: hình của câu s29 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+Không phát hiện lỗi bố cục.
