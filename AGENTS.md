@@ -74,6 +74,8 @@ tools/
 cat_giong/                        hộp thả file thu thô (trên laptop dùng `python tools/may.py cat`)
 tools/may.py                      trợ lý laptop: cat / dua_giong / cho_dung / tai / tinh_hinh (xem mục 0)
 _lam/                             thư mục làm việc trên laptop, không đẩy lên GitHub
+nhac/                             nhạc nền chill CC0 (build.py tự ghép nhỏ dưới giọng, chọn bài cố định theo tên video;
+                                  meta.json: "nhac": false tắt, "nhac": "cat_caffe" chọn bài, "am_luong_nhac": 0.16)
 skill/ken-video/SKILL.md          skill cho Gemini (người dùng dán vào Gemini)
 previews/                         báo cáo + ảnh kiểm tra máy commit lại sau mỗi lần dựng
 HUONG_DAN.md                      hướng dẫn cho người dùng

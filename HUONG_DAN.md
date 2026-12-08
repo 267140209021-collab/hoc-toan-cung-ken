@@ -201,3 +201,10 @@ Mở repo trong Antigravity, gõ các lệnh tắt (Antigravity đọc `AGENTS.m
 
 Việc của bạn: thu âm → thả file vào `_lam/1_thu_am/` → gõ `cắt` → Enhance các file trong `_lam/2_da_cat/`
 (giữ đầu tên file) → lưu vào `_lam/3_enhance/` → gõ `dựng` → đăng video trong `_lam/4_xong/`.
+
+
+## Nhạc nền
+Video tự có nhạc lofi nhẹ dưới giọng (8 bài CC0 trong `nhac/`, đổi bài theo từng video), đăng thẳng từ laptop được.
+- Không muốn nhạc: thêm `"nhac": false` vào meta.json.
+- Chọn bài: `"nhac": "cat_caffe"` (tên file trong `nhac/`). To/nhỏ: `"am_luong_nhac": 0.25` (mặc định 0.16).
+- Hoặc bảo Antigravity: `sửa 19_ma_soi: nhạc nhỏ hơn` / `đổi bài nhạc`.
