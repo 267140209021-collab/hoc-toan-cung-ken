@@ -19,7 +19,7 @@ jobs:
           TRANG=https://opengameart.org/content/lofi-compilation
           curl -sL -A "Mozilla/5.0" "$TRANG" -o trang.html
           grep -q "CC0" trang.html || { echo "::error::Không thấy giấy phép CC0 trên trang, dừng."; exit 1; }
-          grep -oE 'https://opengameart.org/sites/default/files/[^"]+\.mp3' trang.html | sort -u > ds.txt
+          grep -oE "https://opengameart.org/sites/default/files/[^\"' <>]+\.mp3" trang.html | grep -v "/styles/\|audio_preview" | sort -u > ds.txt
           cat ds.txt
           [ -s ds.txt ] || { echo "::error::Không tìm thấy file mp3"; exit 1; }
           mkdir -p nhac tam
