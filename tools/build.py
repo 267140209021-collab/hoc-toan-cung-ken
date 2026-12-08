@@ -29,6 +29,31 @@ def has_audio(path):
     return bool(r.stdout.strip())
 
 
+def do_dai(path):
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                       capture_output=True, text=True)
+    try:
+        return float(r.stdout.strip())
+    except ValueError:
+        return 60.0
+
+
+def chon_nhac(root, meta, name):
+    """Bài nhạc nền cho video: meta "nhac" = tên bài, false = không nhạc; mặc định chọn cố định theo tên video."""
+    if meta.get("nhac") is False:
+        return None
+    ds = sorted((root / "nhac").glob("*.mp3"))
+    if not ds:
+        return None
+    muon = meta.get("nhac")
+    if isinstance(muon, str):
+        for f in ds:
+            if f.stem == muon or f.name == muon:
+                return f
+    import zlib
+    return ds[zlib.crc32(name.encode("utf-8")) % len(ds)]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video_dir")
@@ -76,12 +101,27 @@ def main():
                      "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,"
                      "loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,"
                      "apad=pad_dur=3")
-        if has_audio(src):
-            loc = (loc_giong + ",asplit=2[g][sc];[0:a]aresample=48000,volume=1.6[fx];"
-                   "[fx][sc]sidechaincompress=threshold=0.03:ratio=4:attack=10:release=300[fxd];"
-                   "[g][fxd]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]")
-        else:
-            loc = loc_giong + ",alimiter=limit=0.95[a]"
+        # Nhạc nền chill (nhac/*.mp3, CC0): nhỏ dưới giọng, tự hạ thêm khi đang nói, vào/ra nhẹ.
+        # Tắt: "nhac": false trong meta.json; chọn bài: "nhac": "<tên file không đuôi>".
+        bai = chon_nhac(root, meta, name)
+        co_fx = has_audio(src)
+        nhanh = ["[g]"]
+        if co_fx:
+            nhanh.append("[fxd]")
+        loc = loc_giong + f",asplit={1 + co_fx + bool(bai)}[g]" + ("[sc]" if co_fx else "") + ("[sc2]" if bai else "") + ";"
+        if co_fx:
+            loc += ("[0:a]aresample=48000,volume=1.6[fx];"
+                    "[fx][sc]sidechaincompress=threshold=0.03:ratio=4:attack=10:release=300[fxd];")
+        if bai:
+            dai = do_dai(src)
+            cmd = cmd[:6] + ["-stream_loop", "-1", "-i", bai] + cmd[6:]
+            loc += (f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume={float(meta.get('am_luong_nhac', 0.16))},"
+                    f"afade=t=in:d=1.5,afade=t=out:st={max(0.0, dai - 2.5):.2f}:d=2.5[nh0];"
+                    "[nh0][sc2]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=500[nh];")
+            nhanh.append("[nh]")
+            print(f"Nhạc nền: {Path(bai).name}")
+        tron = f"amix=inputs={len(nhanh)}:normalize=0:duration=first," if len(nhanh) > 1 else "anull,"
+        loc += "".join(nhanh) + tron + "alimiter=limit=0.95[a]"
         cmd += ["-filter_complex", loc, "-map", "0:v", "-map", "[a]", "-shortest",
                 "-c:a", "aac", "-b:a", "192k", "-ar", "48000"]
     elif has_audio(src):
