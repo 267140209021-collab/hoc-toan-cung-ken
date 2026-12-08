@@ -233,15 +233,16 @@ class TinDonBaBan(KenVideo):
         self.play(FadeIn(td_phai), Write(td_a), Write(td_b), run_time=0.65)
 
         self.den("s19")
-        # 2 cột biểu đồ trực quan ở nửa dưới
-        day_y = -4.65
-        c1 = Rectangle(width=1.6, height=2.15 * (14 / 15), color=LUC, fill_color=LUC, fill_opacity=0.85, stroke_width=2)
+        # Dọn công thức tổng cũ để nửa dưới thoáng cho 2 cột biểu đồ
+        self.play(FadeOut(VGroup(tong_giu, tong_dao)), run_time=0.25)
+        day_y = -4.55
+        c1 = Rectangle(width=1.6, height=2.6 * (14 / 15), color=LUC, fill_color=LUC, fill_opacity=0.85, stroke_width=2)
         c1.move_to([-1.6, day_y + c1.height / 2, 0])
-        c2 = Rectangle(width=1.6, height=2.15 * (13 / 15), color=DO, fill_color=DO, fill_opacity=0.85, stroke_width=2)
+        c2 = Rectangle(width=1.6, height=2.6 * (13 / 15), color=DO, fill_color=DO, fill_opacity=0.85, stroke_width=2)
         c2.move_to([1.6, day_y + c2.height / 2, 0])
         l1 = tex(r"\frac{14}{27}", co=44, mau=LUC).next_to(c1, UP, buff=0.18)
         l2 = tex(r"\frac{13}{27}", co=44, mau=DO).next_to(c2, UP, buff=0.18)
-        suyt = chu("Suýt soát bằng nhau!", co=44, mau=VANG, dam=True).move_to(DOWN * 5.45)
+        suyt = chu("Suýt soát bằng nhau!", co=44, mau=VANG, dam=True).move_to(DOWN * 5.35)
         self.am("bup")
         self.play(
             GrowFromEdge(c1, DOWN), GrowFromEdge(c2, DOWN),
