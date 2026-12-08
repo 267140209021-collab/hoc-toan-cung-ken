@@ -50,8 +50,11 @@ def chon_nhac(root, meta, name):
         for f in ds:
             if f.stem == muon or f.name == muon:
                 return f
+    # video đánh số liền nhau → bài nối tiếp nhau, không trùng bài giữa các video cạnh nhau
+    import re
     import zlib
-    return ds[zlib.crc32(name.encode("utf-8")) % len(ds)]
+    so = re.match(r"\d+", name)
+    return ds[(int(so.group()) if so else zlib.crc32(name.encode("utf-8"))) % len(ds)]
 
 
 def main():
@@ -115,7 +118,7 @@ def main():
         if bai:
             dai = do_dai(src)
             cmd = cmd[:6] + ["-stream_loop", "-1", "-i", bai] + cmd[6:]
-            loc += (f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume={float(meta.get('am_luong_nhac', 0.16))},"
+            loc += (f"[2:a]aresample=48000,aformat=channel_layouts=stereo,volume={float(meta.get('am_luong_nhac', 0.22))},"
                     f"afade=t=in:d=1.5,afade=t=out:st={max(0.0, dai - 2.5):.2f}:d=2.5[nh0];"
                     "[nh0][sc2]sidechaincompress=threshold=0.02:ratio=5:attack=20:release=500[nh];")
             nhanh.append("[nh]")
