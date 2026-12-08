@@ -25,10 +25,17 @@ jobs:
           mkdir -p nhac tam
           while IFS= read -r U; do
             TEN=$(basename "$U" | python3 -c 'import sys,urllib.parse,re;s=urllib.parse.unquote(sys.stdin.read().strip());print(re.sub(r"[^A-Za-z0-9]+","_",s.rsplit(".",1)[0]).strip("_").lower())')
-            curl -sL -A "Mozilla/5.0" "$U" -o "tam/$TEN.mp3"
-            ffmpeg -nostdin -v error -y -i "tam/$TEN.mp3" -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -ac 2 -c:a libmp3lame -b:a 160k "nhac/$TEN.mp3"
-            echo "nhac/$TEN.mp3 $(du -h "nhac/$TEN.mp3" | cut -f1)"
+            TEN=${TEN%_0}
+            # chỉ lấy 8 bài thuộc bộ "lofi Compilation" của TAD (trang còn link bài của tác giả khác)
+            case "$TEN" in cue|bartender|cat_caffe|rainy_forest|countryside|oceanside|florist|morning_rain) ;; *) continue ;; esac
+            if curl -sfL -A "Mozilla/5.0" "$U" -o "tam/$TEN.mp3" && \
+               ffmpeg -nostdin -v error -y -i "tam/$TEN.mp3" -af "loudnorm=I=-16:TP=-1.5:LRA=11" -ar 48000 -ac 2 -c:a libmp3lame -b:a 160k "nhac/$TEN.mp3"; then
+              echo "nhac/$TEN.mp3 $(du -h "nhac/$TEN.mp3" | cut -f1)"
+            else
+              echo "Bỏ qua $U"; rm -f "nhac/$TEN.mp3"
+            fi
           done < ds.txt
+          ls nhac/*.mp3
           {
             echo "Nhạc nền: \"lofi Compilation\" của TAD — OpenGameArt, giấy phép CC0 (public domain)."
             echo "Nguồn: $TRANG"
