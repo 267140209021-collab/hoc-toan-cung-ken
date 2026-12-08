@@ -160,7 +160,7 @@ class TinDonBaBan(KenVideo):
         self.den("s13")
         self.play(FadeOut(hoi_2d), run_time=0.2)
         chot_chan = khoi(
-            ["Tin giữ nguyên ⇔ số đứa nói dối CHẴN", "(0 đứa hoặc 2 đứa)"],
+            ["Tin giữ nguyên khi", "số đứa nói dối CHẴN (0 hoặc 2)"],
             co=42, mau=LUC, dam=True,
         ).move_to(DOWN * 2.2)
         self.hien(chot_chan, am="ding", run_time=0.45)
@@ -201,12 +201,11 @@ class TinDonBaBan(KenVideo):
 
         self.den("s16")
         self.play(*[Indicate(n_giu[i], color=VANG) for i in (1, 2, 3)], run_time=0.35)
-        ct_2d = hang(
-            chu("3 nhánh 2 dối, mỗi nhánh:", co=38, mau=TRANG),
-            tex(r"\frac{2}{3}\left(\frac{1}{3}\right)^2 = \frac{2}{27}", co=40, mau=VANG),
-        ).next_to(ct_0d, DOWN, buff=0.45)
+        ct_2d_t = chu("3 nhánh có 2 dối, mỗi nhánh:", co=40, mau=TRANG).next_to(ct_0d, DOWN, buff=0.45)
+        ct_2d_f = tex(r"\frac{2}{3}\left(\frac{1}{3}\right)^2 = \frac{2}{27}", co=44, mau=VANG).next_to(ct_2d_t, DOWN, buff=0.3)
+        ct_2d = VGroup(ct_2d_t, ct_2d_f)
         self.am("pop")
-        self.play(FadeIn(ct_2d[0]), Write(ct_2d[1]), run_time=0.65)
+        self.play(FadeIn(ct_2d_t), Write(ct_2d_f), run_time=0.65)
 
         self.den("s17")
         self.play(FadeOut(VGroup(tieu, ct_0d, ct_2d)), run_time=0.25)
@@ -220,25 +219,29 @@ class TinDonBaBan(KenVideo):
             *[n_dao[i].animate.move_to([2.0, 4.45 - i * 0.85, 0]) for i in range(4)],
             run_time=0.6,
         )
-        tong_giu = tex(r"\frac{8}{27} + 3\cdot\frac{2}{27} = \frac{14}{27}", co=38, mau=LUC).move_to([-2.0, 0.85, 0])
+        tg_a = tex(r"\frac{8}{27} + 3\cdot\frac{2}{27}", co=36, mau=TRANG).move_to([-2.0, 0.95, 0])
+        tg_b = tex(r"= \frac{14}{27}", co=44, mau=LUC).next_to(tg_a, DOWN, buff=0.22)
+        tong_giu = VGroup(tg_a, tg_b)
         self.am("ding")
-        self.play(Write(tong_giu), run_time=0.65)
+        self.play(Write(tg_a), Write(tg_b), run_time=0.65)
 
         self.den("s18")
-        tong_dao = tex(r"3\cdot\frac{4}{27} + \frac{1}{27} = \frac{13}{27}", co=38, mau=DO).move_to([2.0, 0.85, 0])
+        td_a = tex(r"3\cdot\frac{4}{27} + \frac{1}{27}", co=36, mau=TRANG).move_to([2.0, 0.95, 0])
+        td_b = tex(r"= \frac{13}{27}", co=44, mau=DO).next_to(td_a, DOWN, buff=0.22)
+        tong_dao = VGroup(td_a, td_b)
         self.am("pop")
-        self.play(FadeIn(td_phai), Write(tong_dao), run_time=0.65)
+        self.play(FadeIn(td_phai), Write(td_a), Write(td_b), run_time=0.65)
 
         self.den("s19")
         # 2 cột biểu đồ trực quan ở nửa dưới
-        day_y = -4.45
-        c1 = Rectangle(width=1.6, height=2.65 * (14 / 15), color=LUC, fill_color=LUC, fill_opacity=0.85, stroke_width=2)
+        day_y = -4.65
+        c1 = Rectangle(width=1.6, height=2.15 * (14 / 15), color=LUC, fill_color=LUC, fill_opacity=0.85, stroke_width=2)
         c1.move_to([-1.6, day_y + c1.height / 2, 0])
-        c2 = Rectangle(width=1.6, height=2.65 * (13 / 15), color=DO, fill_color=DO, fill_opacity=0.85, stroke_width=2)
+        c2 = Rectangle(width=1.6, height=2.15 * (13 / 15), color=DO, fill_color=DO, fill_opacity=0.85, stroke_width=2)
         c2.move_to([1.6, day_y + c2.height / 2, 0])
         l1 = tex(r"\frac{14}{27}", co=44, mau=LUC).next_to(c1, UP, buff=0.18)
         l2 = tex(r"\frac{13}{27}", co=44, mau=DO).next_to(c2, UP, buff=0.18)
-        suyt = chu("Suýt soát bằng nhau!", co=44, mau=VANG, dam=True).move_to(DOWN * 5.25)
+        suyt = chu("Suýt soát bằng nhau!", co=44, mau=VANG, dam=True).move_to(DOWN * 5.45)
         self.am("bup")
         self.play(
             GrowFromEdge(c1, DOWN), GrowFromEdge(c2, DOWN),
@@ -255,16 +258,16 @@ class TinDonBaBan(KenVideo):
 
         self.den("s21")
         nh1 = hang(
-            the("Ban đầu CÓ", LUC, NEN, co=32),
-            chu("→ giữ nguyên:", co=36, mau=TRANG),
-            tex(r"\frac{1}{2}\cdot\frac{14}{27}", co=40, mau=LUC),
-            buff=0.18,
+            the("CÓ", LUC, NEN, co=36),
+            chu("→ giữ nguyên:", co=38, mau=TRANG),
+            tex(r"\frac{1}{2}\cdot\frac{14}{27}", co=42, mau=LUC),
+            buff=0.2,
         ).next_to(c_khang, DOWN, buff=0.75)
         nh2 = hang(
-            the("Ban đầu KHÔNG", DO, NEN, co=32),
-            chu("→ bị đảo:", co=36, mau=TRANG),
-            tex(r"\frac{1}{2}\cdot\frac{13}{27}", co=40, mau=DO),
-            buff=0.18,
+            the("KHÔNG", DO, NEN, co=36),
+            chu("→ bị đảo:", co=38, mau=TRANG),
+            tex(r"\frac{1}{2}\cdot\frac{13}{27}", co=42, mau=DO),
+            buff=0.2,
         ).next_to(nh1, DOWN, buff=0.45)
         self.am("pop")
         self.play(FadeIn(nh1, shift=UP * 0.15), run_time=0.45)
@@ -317,7 +320,7 @@ class TinDonBaBan(KenVideo):
         bon_ban = VGroup(*[tao_nguoi(t, -2.7 + i * 1.8, y=3.6, mau=XANH) for i, t in enumerate("ABCD")])
         self.play(LaggedStart(*[FadeIn(n, scale=0.8) for n in bon_ban], lag_ratio=0.1), run_time=0.55)
         hoi = khoi(
-            ["Nếu tin truyền qua 4 đứa bạn,", "xác suất sự thật ban đầu đúng là Có", "còn bao nhiêu?"],
+            ["Nếu tin truyền qua 4 đứa bạn,", "xác suất sự thật ban đầu", "đúng là Có còn bao nhiêu?"],
             co=46, dam=True,
         ).next_to(bon_ban, DOWN, buff=0.9)
         self.hien(hoi, am="bup", run_time=0.45)

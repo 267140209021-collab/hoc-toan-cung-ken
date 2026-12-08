@@ -84,7 +84,7 @@ class NguoiYeuCuRapPhim(KenVideo):
         self.am("bup")
         self.play(Create(set_do), run_time=0.22)
         self.play(FadeOut(set_do), run_time=0.18)
-        de = khoi(["P(không cặp nào ngồi cạnh nhau) = ?"], co=42, mau=VANG, dam=True).move_to(DOWN * 1.1)
+        de = khoi(["P(không cặp nào", "ngồi cạnh nhau) = ?"], co=46, mau=VANG, dam=True).move_to(DOWN * 1.25)
         self.hien(de, am="pop", run_time=0.35)
 
         self.den("s04")
@@ -139,7 +139,7 @@ class NguoiYeuCuRapPhim(KenVideo):
         self.play(FadeOut(self.kh1), run_time=0.2)
         self.xep_ngoi([0, 2, 4, 1, 3, 5], run_time=0.45)
         gach = Cross(vo_ly, stroke_color=DO, stroke_width=6)
-        ro_rang = chu("Vô lý! Vẫn có cách không ai cạnh nhau", co=38, mau=LUC, dam=True).next_to(vo_ly, DOWN, buff=0.45)
+        ro_rang = khoi(["Vô lý! Vẫn có cách xếp", "không cặp nào cạnh nhau"], co=42, mau=LUC, dam=True).next_to(vo_ly, DOWN, buff=0.42)
         self.am("ding")
         self.play(Create(gach), FadeIn(ro_rang), run_time=0.45)
 
@@ -149,7 +149,7 @@ class NguoiYeuCuRapPhim(KenVideo):
         self.xep_ngoi([0, 1, 2, 3, 4, 5], run_time=0.4)
         self.kh1 = khung_buoc(0, DO)
         self.kh2 = khung_buoc(2, VANG)
-        trung = chu("Lỗi: đã trừ trùng cách dính nhiều cặp!", co=40, mau=DO, dam=True).move_to(DOWN * 1.25)
+        trung = khoi(["Lỗi: đã trừ trùng", "cách dính nhiều cặp!"], co=42, mau=DO, dam=True).move_to(DOWN * 1.35)
         self.am("bup")
         self.play(Create(self.kh1), Create(self.kh2), FadeIn(trung), run_time=0.5)
 
@@ -168,7 +168,7 @@ class NguoiYeuCuRapPhim(KenVideo):
         self.hien(nl, am="ding", run_time=0.4)
 
         self.den("s15")
-        ct_bt = chu("Tổng  −  (1 cặp)  +  (2 cặp)  −  (3 cặp)", co=38, mau=TRANG, dam=True).next_to(nl, DOWN, buff=0.5)
+        ct_bt = khoi(["Tổng − (dính 1 cặp)", "+ (dính 2 cặp) − (dính 3 cặp)"], co=42, mau=TRANG, dam=True).next_to(nl, DOWN, buff=0.45)
         self.hien(ct_bt, am="pop", run_time=0.4)
 
         # --- Dính 2 cặp ---
@@ -224,7 +224,7 @@ class NguoiYeuCuRapPhim(KenVideo):
     def ket_qua_va_ket(self):
         self.den("s22")
         self.sang()
-        tieu = chu("Xác suất không cặp nào ngồi cạnh nhau", co=42, mau=XAM).move_to(UP * 5.2)
+        tieu = khoi(["Xác suất không cặp nào", "ngồi cạnh nhau"], co=44, mau=XAM).move_to(UP * 5.05)
         kq = tex(r"P = \frac{240}{720} = \frac{1}{3}", co=64, mau=VANG).next_to(tieu, DOWN, buff=0.85)
         self.hien(tieu, am="pop", run_time=0.3)
         self.am("cao_trao")
@@ -266,9 +266,9 @@ class NguoiYeuCuRapPhim(KenVideo):
         ])
         self.play(FadeIn(bon_ghe), FadeIn(bon_ng), run_time=0.5)
         hoi = khoi(
-            ["Nếu chỉ có 2 cặp người yêu cũ", "ngồi vào hàng 4 ghế,", "xác suất không cặp nào kề nhau là bao nhiêu?"],
+            ["Nếu chỉ có 2 cặp người yêu cũ", "ngồi vào hàng 4 ghế,", "xác suất không cặp nào kề nhau", "là bao nhiêu?"],
             co=44, dam=True,
-        ).next_to(bon_ghe, DOWN, buff=0.85)
+        ).next_to(bon_ghe, DOWN, buff=0.75)
         self.hien(hoi, am="bup", run_time=0.45)
 
         self.den("s25")

@@ -10,7 +10,7 @@ ISO_S = 0.43
 U_A = ISO_S * np.array([-np.cos(PI / 6), -np.sin(PI / 6), 0.0])   # trục a: trái-dưới
 U_B = ISO_S * np.array([np.cos(PI / 6), -np.sin(PI / 6), 0.0])    # trục b: phải-dưới
 U_C = ISO_S * np.array([0.0, 1.0, 0.0])                           # trục c: lên trên
-TAM_LP = UP * 2.15
+TAM_LP = UP * 1.85
 
 
 def iso_pt(a, b, c, tam=TAM_LP, n=6):
@@ -132,7 +132,7 @@ class XucXacTamGiac(KenVideo):
             chu("1", co=34, mau=VANG, dam=True).next_to(c_1, UP, buff=0.14),
             chu("2", co=34, mau=VANG, dam=True).next_to(c_2, UP, buff=0.14),
         )
-        bad_txt = chu("(1, 2, 5) → quá ngắn, không khép nổi!", co=40, mau=DO, dam=True).move_to(DOWN * 1.45)
+        bad_txt = khoi(["(1, 2, 5) → quá ngắn,", "không khép nổi tam giác!"], co=42, mau=DO, dam=True).move_to(DOWN * 1.55)
         self.am("bup")
         self.play(
             Transform(xx, xx_bad),
@@ -153,7 +153,7 @@ class XucXacTamGiac(KenVideo):
     def lap_phuong_va_bien_co_doi(self):
         self.den("s06")
         self.sang()
-        kg = tex(r"6 \times 6 \times 6 = 216", co=56, mau=VANG).move_to(UP * 5.45)
+        kg = tex(r"6 \times 6 \times 6 = 216", co=56, mau=VANG).move_to(UP * 5.85)
         self.am("ding")
         self.play(Write(kg), run_time=0.65)
 
@@ -161,46 +161,53 @@ class XucXacTamGiac(KenVideo):
         khung = tao_khung_lp(TAM_LP, n=6, mau=XANH)
         la = tex("a", co=40, mau=VANG).next_to(iso_pt(6, 0, 0), DL, buff=0.18)
         lb = tex("b", co=40, mau=VANG).next_to(iso_pt(0, 6, 0), DR, buff=0.18)
-        lc = tex("c", co=40, mau=VANG).next_to(iso_pt(0, 0, 6), UP, buff=0.15)
+        lc = tex("c", co=40, mau=VANG).next_to(iso_pt(0, 0, 6), UP, buff=0.14)
         self.am("vut")
         self.play(FadeIn(khung), FadeIn(VGroup(la, lb, lc)), run_time=0.65)
 
         self.den("s08")
-        bdt = tex(r"a+b>c,\;\; b+c>a,\;\; c+a>b", co=40, mau=LUC).move_to(DOWN * 1.45)
+        bdt = VGroup(
+            tex(r"a+b>c,\quad b+c>a", co=42, mau=LUC),
+            tex(r"c+a>b", co=42, mau=LUC),
+        ).arrange(DOWN, buff=0.25).move_to(DOWN * 2.0)
         self.play(Write(bdt), run_time=0.7)
 
         self.den("s09")
-        roi = chu("3 điều kiện cùng lúc → đếm thẳng rất rối", co=40, mau=DO).next_to(bdt, DOWN, buff=0.45)
+        roi = khoi(["3 điều kiện cùng lúc", "→ đếm thẳng rất rối"], co=42, mau=DO).next_to(bdt, DOWN, buff=0.45)
         self.hien(roi, am="bup", run_time=0.35)
 
         self.den("s10")
         self.play(FadeOut(VGroup(bdt, roi)), run_time=0.25)
-        doi = chu("Đếm ngược: KHÔNG thành tam giác", co=44, mau=DO, dam=True).move_to(DOWN * 1.35)
+        doi = khoi(["Đếm ngược lại:", "KHÔNG thành tam giác"], co=42, mau=DO, dam=True).move_to(DOWN * 1.85)
         self.hien(doi, am="pop", run_time=0.35)
 
         self.den("s11")
-        dk_ko = chu("1 cạnh ≥ tổng 2 cạnh kia", co=44, mau=VANG, dam=True).next_to(doi, DOWN, buff=0.42)
+        dk_ko = chu("1 cạnh ≥ tổng 2 cạnh kia", co=42, mau=VANG, dam=True).next_to(doi, DOWN, buff=0.38)
         self.hien(dk_ko, am="pop", run_time=0.35)
 
         self.den("s12")
-        ba_nhom = tex(r"a \ge b+c \;\;\Big|\;\; b \ge a+c \;\;\Big|\;\; c \ge a+b", co=38, mau=TRANG).next_to(dk_ko, DOWN, buff=0.45)
+        ba_nhom = VGroup(
+            tex(r"a \ge b+c \quad|\quad b \ge a+c", co=40, mau=TRANG),
+            tex(r"c \ge a+b", co=40, mau=TRANG),
+        ).arrange(DOWN, buff=0.22).next_to(dk_ko, DOWN, buff=0.38)
         self.play(Write(ba_nhom), run_time=0.65)
 
         self.den("s13")
-        hoi_trung = chu("2 khả năng xảy ra cùng lúc được không?", co=38, mau=XANH).next_to(ba_nhom, DOWN, buff=0.45)
+        self.play(FadeOut(VGroup(doi, dk_ko)), ba_nhom.animate.move_to(DOWN * 1.85), run_time=0.25)
+        hoi_trung = khoi(["2 khả năng có xảy ra", "cùng lúc được không?"], co=42, mau=XANH).next_to(ba_nhom, DOWN, buff=0.45)
         self.hien(hoi_trung, am="pop", run_time=0.35)
 
         self.den("s14")
         self.play(FadeOut(hoi_trung), run_time=0.2)
-        ko_the = hang(
-            chu("Không!", co=42, mau=DO, dam=True),
-            tex(r"a \ge b+c \Rightarrow a > b,\; a > c", co=38, mau=TRANG),
-        ).next_to(ba_nhom, DOWN, buff=0.45)
+        ko_the = VGroup(
+            chu("Không thể!", co=44, mau=DO, dam=True),
+            tex(r"a \ge b+c \Rightarrow a > b,\; a > c", co=40, mau=TRANG),
+        ).arrange(DOWN, buff=0.25).next_to(ba_nhom, DOWN, buff=0.42)
         self.hien(ko_the, am="bup", run_time=0.4)
 
         self.den("s15")
-        self.play(FadeOut(VGroup(doi, dk_ko, ko_the)), ba_nhom.animate.move_to(DOWN * 1.45), run_time=0.3)
-        roi_nhau = khoi(["3 nhóm hoàn toàn rời nhau", "→ đếm 1 nhóm rồi nhân 3"], co=44, mau=LUC, dam=True).next_to(ba_nhom, DOWN, buff=0.5)
+        self.play(FadeOut(ko_the), run_time=0.25)
+        roi_nhau = khoi(["3 nhóm hoàn toàn rời nhau", "→ đếm 1 nhóm rồi nhân 3"], co=44, mau=LUC, dam=True).next_to(ba_nhom, DOWN, buff=0.48)
         self.hien(roi_nhau, am="ding", run_time=0.45)
 
     # ---------- Lát cắt theo a + Tách 3 khối chóp bậc thang (s16 - s25) ----------
@@ -307,9 +314,9 @@ class XucXacTamGiac(KenVideo):
         self.den("s24")
         self.play(FadeOut(VGroup(tong_day, ba_lam)), run_time=0.2)
         mat_105 = hang(
-            chu("3 khối chóp bị loại:", co=40, mau=DO, dam=True),
+            chu("3 khối chóp:", co=40, mau=DO, dam=True),
             tex(r"3 \times 35 = 105", co=46, mau=DO),
-        ).move_to(DOWN * 2.1)
+        ).move_to(DOWN * 2.45)
         self.am("vut")
         self.play(
             chop1.animate.shift(U_A * 0.8),
@@ -321,7 +328,7 @@ class XucXacTamGiac(KenVideo):
 
         self.den("s25")
         con_111 = hang(
-            chu("Phần lõi còn lại:", co=40, mau=LUC, dam=True),
+            chu("Phần lõi:", co=40, mau=LUC, dam=True),
             tex(r"216 - 105 = 111", co=46, mau=LUC),
         ).next_to(mat_105, DOWN, buff=0.45)
         self.am("ding")
@@ -368,9 +375,9 @@ class XucXacTamGiac(KenVideo):
         ]).arrange(RIGHT, buff=0.6).move_to(UP * 3.55)
         self.play(LaggedStart(*[FadeIn(x, scale=0.8) for x in xx4], lag_ratio=0.12), run_time=0.5)
         hoi = khoi(
-            ["Đổi thành 3 con xúc xắc 4 mặt", "(từ 1 đến 4).", "Xác suất tạo thành tam giác là bao nhiêu?"],
+            ["Đổi thành 3 xúc xắc 4 mặt", "(từ 1 đến 4).", "Xác suất lập thành tam giác", "là bao nhiêu?"],
             co=44, dam=True,
-        ).next_to(xx4, DOWN, buff=0.85)
+        ).next_to(xx4, DOWN, buff=0.75)
         self.hien(hoi, am="bup", run_time=0.45)
 
         self.den("s29")

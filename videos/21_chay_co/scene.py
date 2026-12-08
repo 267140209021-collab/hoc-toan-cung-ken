@@ -45,8 +45,8 @@ class ChayQuaBaiCo(KenVideo):
         self.d_a = Dot(PT_A, radius=0.11, color=VANG)
         self.d_h = Dot(PT_H, radius=0.09, color=XAM)
         self.d_b = Dot(PT_B, radius=0.12, color=DO)
-        self.l_a = tex("A", co=40, mau=VANG).next_to(self.d_a, DOWN, buff=0.22)
-        self.l_h = tex("H", co=38, mau=XAM).next_to(self.d_h, DOWN, buff=0.22)
+        self.l_a = tex("A", co=36, mau=VANG).next_to(self.d_a, DOWN, buff=0.18).shift(LEFT * 0.12)
+        self.l_h = tex("H", co=36, mau=XAM).next_to(self.d_h, DR, buff=0.12)
         self.l_b = tex("B", co=40, mau=DO).next_to(self.d_b, UP, buff=0.18)
         self.nam = Dot(PT_A, radius=0.15, color=VANG)
 
@@ -60,14 +60,14 @@ class ChayQuaBaiCo(KenVideo):
         self.den("s02")
         thang = DashedLine(PT_A, PT_B, color=DO, stroke_width=4)
         self.play(Create(thang), run_time=0.45)
-        chu_co = chu("Băng thẳng bãi cỏ: ngắn nhưng chậm", co=40, mau=DO).move_to(DOWN * 1.4)
+        chu_co = khoi(["Băng thẳng bãi cỏ:", "ngắn nhưng chậm"], co=44, mau=DO).move_to(DOWN * 1.55)
         self.hien(chu_co, am="pop", run_time=0.35)
 
         self.den("s03")
         self.play(FadeOut(VGroup(thang, chu_co)), run_time=0.2)
         vong = VGroup(Line(PT_A, PT_H, color=XANH, stroke_width=5), Line(PT_H, PT_B, color=XANH, stroke_width=5))
         self.play(Create(vong), run_time=0.5)
-        chu_bt = chu("Chạy hết bê tông: nhanh nhưng vòng", co=40, mau=XANH).move_to(DOWN * 1.4)
+        chu_bt = khoi(["Chạy hết bê tông:", "nhanh nhưng vòng"], co=44, mau=XANH).move_to(DOWN * 1.55)
         self.hien(chu_bt, am="pop", run_time=0.35)
 
         self.den("s04")
@@ -77,7 +77,7 @@ class ChayQuaBaiCo(KenVideo):
         self.duong_am = always_redraw(lambda: Line(PT_A, pt_m(self.hm.get_value()), color=VANG, stroke_width=6))
         self.duong_mb = always_redraw(lambda: Line(pt_m(self.hm.get_value()), PT_B, color=VANG, stroke_width=6))
         self.dot_m = always_redraw(lambda: Dot(pt_m(self.hm.get_value()), radius=0.11, color=VANG))
-        self.lab_m = always_redraw(lambda: chu("M", co=34, mau=VANG, dam=True).next_to(pt_m(self.hm.get_value()), DOWN, buff=0.22))
+        self.lab_m = always_redraw(lambda: chu("M", co=34, mau=VANG, dam=True).next_to(pt_m(self.hm.get_value()), UP, buff=0.22))
         self.add(self.duong_am, self.duong_mb, self.dot_m, self.lab_m)
         self.play(self.hm.animate.set_value(25.0), run_time=0.5)
         self.play(self.hm.animate.set_value(55.0), run_time=0.45)
@@ -159,7 +159,7 @@ class ChayQuaBaiCo(KenVideo):
 
         self.den("s18")
         self.play(FadeOut(dat_x), run_time=0.2)
-        self.ct_t = tex(r"t(x) = \frac{100-x}{5} + \frac{\sqrt{x^2 + 40^2}}{3}", co=46, mau=TRANG).move_to(DOWN * 1.65)
+        self.ct_t = tex(r"t(x) = \frac{100-x}{5} + \frac{\sqrt{x^2 + 40^2}}{3}", co=44, mau=TRANG).move_to(DOWN * 1.2)
         self.am("pop")
         self.play(Write(self.ct_t), run_time=0.8)
 
@@ -169,10 +169,11 @@ class ChayQuaBaiCo(KenVideo):
 
         self.den("s20")
         self.play(FadeOut(gon), run_time=0.2)
-        self.ct_dh = tex(r"t'(x) = -\frac{1}{5} + \frac{x}{3\sqrt{x^2 + 40^2}} = 0", co=40, mau=XANH).next_to(self.ct_t, DOWN, buff=0.45)
+        self.ct_dh = tex(r"t'(x) = -\frac{1}{5} + \frac{x}{3\sqrt{x^2 + 40^2}} = 0", co=40, mau=XANH).next_to(self.ct_t, DOWN, buff=0.4)
         self.play(Write(self.ct_dh), run_time=0.8)
 
         self.den("s21")
+        self.play(FadeOut(self.ct_t), self.ct_dh.animate.move_to(DOWN * 1.2), run_time=0.3)
         self.ti_so = tex(r"\frac{x}{MB} = \frac{3}{5}", co=56, mau=VANG).next_to(self.ct_dh, DOWN, buff=0.5)
         self.am("ding")
         self.play(Write(self.ti_so), run_time=0.6)
@@ -181,8 +182,8 @@ class ChayQuaBaiCo(KenVideo):
     def tam_giac_345_va_ket(self):
         self.den("s22")
         self.play(
-            FadeOut(VGroup(self.ct_t, self.ct_dh)),
-            self.ti_so.animate.move_to(DOWN * 1.45),
+            FadeOut(self.ct_dh),
+            self.ti_so.animate.move_to(DOWN * 1.85),
             run_time=0.35,
         )
         khong_bp = chu("Không cần bình phương!", co=44, mau=LUC, dam=True).next_to(self.ti_so, DOWN, buff=0.45)
@@ -255,11 +256,11 @@ class ChayQuaBaiCo(KenVideo):
             chu("BH = 40 m", co=36, mau=TRANG).next_to(Line(p_h2, p_b2), RIGHT, buff=0.18),
         )
         self.play(FadeIn(hinh_kt), run_time=0.5)
-        hoi1 = chu("Nếu AH chỉ dài 20 m,", co=48, dam=True).next_to(hinh_kt, DOWN, buff=0.8)
+        hoi1 = chu("Nếu AH chỉ dài 20 m,", co=48, dam=True).next_to(hinh_kt, DOWN, buff=0.8).set_x(0)
         self.hien(hoi1, am="bup", run_time=0.35)
 
         self.den("s30")
-        hoi2 = khoi(["Nam cần chạy trên đường bê tông", "bao nhiêu mét?"], co=48, mau=VANG, dam=True).next_to(hoi1, DOWN, buff=0.35)
+        hoi2 = khoi(["Nam cần chạy trên đường bê tông", "bao nhiêu mét?"], co=46, mau=VANG, dam=True).next_to(hoi1, DOWN, buff=0.35).set_x(0)
         self.hien(hoi2, am="pop", run_time=0.4)
 
         self.den("s31")

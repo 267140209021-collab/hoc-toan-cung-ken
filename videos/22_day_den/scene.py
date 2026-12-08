@@ -96,7 +96,7 @@ class DayDenSanKhau(KenVideo):
         d_tam = Line(pos_cot(0), pos_cot(10), color=VANG, stroke_width=5)
         trai_tam = [self.cot[i].animate.set_color(LUC) for i in range(1, 10)]
         phai_tam = [self.cot[i].animate.set_color(DO) for i in range(11, 20)]
-        roi = chu("Vị trí đổi → số cách cắt đổi → rất rối!", co=40, mau=DO, dam=True).next_to(chu_mep, DOWN, buff=0.45)
+        roi = khoi(["Vị trí đổi → số cách cắt đổi", "→ chia trường hợp rất rối!"], co=40, mau=DO, dam=True).next_to(chu_mep, DOWN, buff=0.45)
         self.am("bup")
         self.play(Transform(d_mep, d_tam), *trai_tam, *phai_tam, FadeIn(roi), run_time=0.65)
 
@@ -230,9 +230,9 @@ class DayDenSanKhau(KenVideo):
 
         self.den("s22")
         hoi = khoi(
-            ["Chọn 3 cặp cột rời nhau", "để căng 3 dây đèn thẳng.", "Xác suất cả 3 dây đôi một cắt nhau?"],
+            ["Chọn 3 cặp cột rời nhau", "để căng 3 dây đèn thẳng.", "Xác suất cả 3 dây đôi một", "cắt nhau là bao nhiêu?"],
             co=44, dam=True,
-        ).next_to(vong_k, DOWN, buff=0.75)
+        ).next_to(vong_k, DOWN, buff=0.65)
         self.hien(hoi, am="bup", run_time=0.45)
 
         self.den("s23")

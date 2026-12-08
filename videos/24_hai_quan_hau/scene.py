@@ -128,7 +128,7 @@ class HaiQuanHau(KenVideo):
         self.den("s03")
         self.play(FadeOut(self.q2), self.q1.animate.move_to(pos_o(3, 3)), run_time=0.35)
         self.to_khong_che(3, 3, giu_vong=False, run_time=0.45)
-        an_nhau = chu("Cùng hàng, cùng cột, hoặc cùng đường chéo", co=38, mau=VANG).move_to(DOWN * 1.4)
+        an_nhau = khoi(["Cùng hàng, cùng cột,", "hoặc cùng đường chéo"], co=42, mau=VANG).move_to(DOWN * 1.55)
         self.hien(an_nhau, am="pop", run_time=0.35)
 
         self.den("s04")
@@ -196,7 +196,7 @@ class HaiQuanHau(KenVideo):
         self.den("s13")
         self.play(self.q1.animate.move_to(pos_o(0, 4)), run_time=0.3)
         self.to_khong_che(0, 4, giu_vong=True, run_time=0.35)
-        bu_nhau = chu("Tia chéo ngắn đi = tia kia dài thêm → vẫn 21!", co=38, mau=LUC, dam=True).move_to(DOWN * 1.45)
+        bu_nhau = khoi(["Tia chéo ngắn đi = tia kia dài thêm", "→ luôn đúng 21 ô!"], co=40, mau=LUC, dam=True).move_to(DOWN * 1.6)
         self.hien(bu_nhau, am="ding", run_time=0.35)
 
         self.den("s14")
@@ -227,8 +227,11 @@ class HaiQuanHau(KenVideo):
 
         self.den("s19")
         self.play(FadeOut(VGroup(v1, v2, v3, v4, quy_luat)), run_time=0.25)
-        tong1 = tex(r"28\cdot 21 + 20\cdot 23 + 12\cdot 25 + 4\cdot 27", co=38, mau=TRANG).move_to(DOWN * 1.45)
-        tong2 = tex(r"= 1456", co=56, mau=VANG).next_to(tong1, DOWN, buff=0.4)
+        tong1 = VGroup(
+            tex(r"28\cdot 21 + 20\cdot 23", co=44, mau=TRANG),
+            tex(r"+ 12\cdot 25 + 4\cdot 27", co=44, mau=TRANG),
+        ).arrange(DOWN, buff=0.25).move_to(DOWN * 1.75)
+        tong2 = tex(r"= 1456", co=56, mau=VANG).next_to(tong1, DOWN, buff=0.35)
         self.am("ding")
         self.play(Write(tong1), run_time=0.65)
         self.play(Write(tong2), run_time=0.45)
@@ -250,7 +253,7 @@ class HaiQuanHau(KenVideo):
         self.q2.move_to(pos_o(5, 5))
         m1 = CurvedArrow(pos_o(2, 2) + RIGHT * 0.2, pos_o(5, 5) + UP * 0.2, angle=-0.35, color=DO, stroke_width=4)
         m2 = CurvedArrow(pos_o(5, 5) + LEFT * 0.2, pos_o(2, 2) + DOWN * 0.2, angle=-0.35, color=VANG, stroke_width=4)
-        dem2 = chu("2 quân giống nhau → mỗi cặp bị đếm 2 lần!", co=38, mau=DO, dam=True).move_to(DOWN * 1.55)
+        dem2 = khoi(["2 quân Hậu giống nhau", "→ mỗi cặp bị đếm 2 lần!"], co=42, mau=DO, dam=True).move_to(DOWN * 1.7)
         self.am("bup")
         self.play(FadeIn(self.q2), Create(m1), Create(m2), FadeIn(dem2), run_time=0.6)
 
@@ -285,7 +288,7 @@ class HaiQuanHau(KenVideo):
         self.play(Write(xap_xi), Create(khung), Create(vach), FadeIn(mot_ba), run_time=0.55)
         self.add(thanh)
         self.play(thanh.animate.stretch_to_fit_width(6.8 * (13 / 36)).align_to(khung, LEFT), run_time=0.75)
-        hon = chu("Hơn một phần ba một chút!", co=44, mau=VANG, dam=True).next_to(mot_ba, DOWN, buff=0.45)
+        hon = chu("Hơn một phần ba một chút!", co=44, mau=VANG, dam=True).next_to(mot_ba, DOWN, buff=0.45).set_x(0)
         self.hien(hon, am="ding", run_time=0.35)
 
         self.den("s25")
