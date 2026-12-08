@@ -1,5 +1,4 @@
 BÁO CÁO BỐ CỤC: 20_tin_don (draft)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-s19 (68.0s) ĐÈ NHAU (chồng 0.83×1.07): "= \frac{14}{27}" y[-1.79;0.00]  với  "\frac{14}{27}" y[-2.46;-0.67]
-s19 (68.0s) ĐÈ NHAU (chồng 0.83×0.91): "= \frac{13}{27}" y[-1.78;-0.00]  với  "\frac{13}{27}" y[-2.61;-0.83]
+Không phát hiện lỗi bố cục.
