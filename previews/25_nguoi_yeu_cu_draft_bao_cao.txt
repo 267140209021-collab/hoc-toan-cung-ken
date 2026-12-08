@@ -1,22 +1,4 @@
 BÁO CÁO BỐ CỤC: 25_nguoi_yeu_cu (draft)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-s02 TRỄ NHỊP 0.6s: hình của câu s02 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s03 (6.5s) CHỮ NHỎ (cỡ ~29): "P(không cặp nào ngồi cạnh nhau) = ?"
-s11 (75.3s) CHỮ NHỎ (cỡ ~28): "Vô lý! Vẫn có cách không ai cạnh n…"
-s12 (79.3s) CHỮ NHỎ (cỡ ~29): "Lỗi: đã trừ trùng cách dính nhiều …"
-s13 TRỄ NHỊP 0.6s: hình của câu s13 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s15 TRỄ NHỊP 0.4s: hình của câu s15 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s15 (82.3s) CHỮ NHỎ (cỡ ~29): "Tổng − (1 cặp) + (2 cặp) − (3 cặp)"
-s16 TRỄ NHỊP 0.8s: hình của câu s16 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s17 TRỄ NHỊP 1.5s: hình của câu s17 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s18 TRỄ NHỊP 2.2s: hình của câu s18 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s19 TRỄ NHỊP 2.8s: hình của câu s19 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s20 TRỄ NHỊP 3.3s: hình của câu s20 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s21 TRỄ NHỊP 3.9s: hình của câu s21 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s22 TRỄ NHỊP 5.6s: hình của câu s22 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s22 (88.0s) CHỮ NHỎ (cỡ ~28): "Xác suất không cặp nào ngồi cạnh n…"
-s23 TRỄ NHỊP 7.5s: hình của câu s23 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s24 TRỄ NHỊP 8.4s: hình của câu s24 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
-s24 (91.5s) CHỮ NHỎ (cỡ ~23): "xác suất không cặp nào kề nhau là …"
-s25 TRỄ NHỊP 9.1s: hình của câu s25 (phần 0.0) xuất hiện muộn hơn lời — rút ngắn run_time các hiệu ứng trước đó
+Không phát hiện lỗi bố cục.
