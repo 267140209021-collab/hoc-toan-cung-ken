@@ -1,5 +1,4 @@
 BÁO CÁO BỐ CỤC: 22_day_den (draft)
 Vùng an toàn: x trong [-4; 4], y trong [-6,5; 6,5]. Mỗi dòng: câu đang đọc (giây) — lỗi.
 
-s06 (16.3s) CHỮ NHỎ (cỡ ~30): "Vị trí đổi → số cách cắt đổi → rất…"
-s22 (62.4s) CHỮ NHỎ (cỡ ~29): "Xác suất cả 3 dây đôi một cắt nhau?"
+Không phát hiện lỗi bố cục.
